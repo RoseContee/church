@@ -1,0 +1,155 @@
+import {
+    StyleSheet
+} from 'react-native'
+
+export default styles = StyleSheet.create({
+    sidebar: {
+        position: 'absolute',
+        height: '100%',
+        zIndex: 1,
+        shadowColor: '#c8ac7a',
+        shadowOffset: {width: 10, height: 0},
+        shadowOpacity: 0.3,
+        shadowRadius: 5,
+    },
+    sidebarOverlay: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        backgroundColor: '#000',
+        opacity: 0.3,
+    },
+    sidebarContainer: {
+        backgroundColor: '#3a3a3c',
+        height: '100%',
+    },
+    headerBackground: {
+        position: 'absolute',
+        left: 0,
+    },
+    logo: {
+        position: 'absolute',
+        top: 0,
+        width: '100%',
+        alignItems: 'center',
+    },
+    headerTitle: {
+        fontFamily: '☞Gilroy-Heavy',
+        fontSize: 30,
+        fontWeight: 'bold',
+        color: '#fff'
+    },
+    bottomBar: {
+        position: 'absolute',
+        left: 0,
+        bottom: 0,
+        flexDirection: 'row',
+        justifyContent: 'space-around',
+        alignItems: 'center',
+        backgroundColor: '#fff',
+    },
+    icon25: {
+        width: 25,
+        height: 25,
+    },
+    icon40: {
+        width: 40,
+        height: 40,
+    },
+    icon50: {
+        width: 50,
+        height: 50,
+    },
+    copyright: {
+        fontFmaily: '☞Gilroy-Medium',
+        color: '#c8ac7a',
+        fontSize: 10,
+        textAlign: 'center',
+    },
+    hr: {
+        borderTopColor: '#c8ac7a',
+        borderTopWidth: 1,
+    },
+    btn: {
+        borderColor: '#c8ac7a',
+        borderWidth: 1,
+        borderRadius: 50,
+    },
+    btnText: {
+        color: '#c8ac7a',
+    },
+    btnActive: {
+        backgroundColor: '#c8ac7a',
+        borderWidth: 0,
+    },
+    btnActiveText: {
+        color: '#761c13',
+    },
+    textPrimary: {
+        color: '#761c13',
+    },
+    textActive: {
+        color: '#c8ac7a',
+    },
+    bgPrimary: {
+        backgroundColor: '#761c13'
+    },
+    bgActive: {
+        backgroundColor: '#c8ac7a'
+    },
+    bgBlack: {
+        backgroundColor: '#000'
+    },
+    borderPrimary: {
+        borderColor: '#761c13',
+        borderWidth: 1,
+    },
+    borderActive: {
+        borderColor: '#c8ac7a',
+        borderWidth: 1,
+    },
+    fs10: {
+        fontSize: 10
+    },
+    fs12: {
+        fontSize: 12,
+    },
+    br5: {
+        borderRadius: 5,
+    },
+    br30: {
+        borderRadius: 30,
+    },
+    br50: {
+        borderRadius: 50,
+    },
+    absolute: {
+        position: 'absolute',
+    },
+    curriculumYearInput: {
+        backgroundColor: '#fff',
+        color: '#761c13',
+        padding: 0,
+        textAlign: 'center',
+        borderRadius: 50
+    },
+    colorBorder: {
+        borderColor: '#c8ac7a',
+        borderWidth: 3,
+    },
+    backgroundVideo: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        width: '100%',
+        height: '100%',
+    },
+
+
+    testBorder: {
+        borderColor: '#fff',
+        borderWidth: 2,
+    },
+})

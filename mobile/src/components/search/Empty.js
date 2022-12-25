@@ -1,0 +1,24 @@
+import React from 'react'
+import { View, Text } from 'react-native'
+import ImageIcon from 'react-native-scalable-image'
+import Hr from '../Hr'
+
+import triangleExclamation from '../../assets/images/icons/triangle-exclamation.png'
+
+import BootstrapStyleSheet from 'react-native-bootstrap-styles'
+const bootstrapStyleSheet = new BootstrapStyleSheet()
+const { styles: s, constants: c } = bootstrapStyleSheet
+import styles from '../../libs/styles'
+
+export default () => {
+    return (
+        <View>
+            <Hr />
+            <View style={[s.flexRow, s.justifyContentCenter, s.mt5]}>
+                <ImageIcon source={triangleExclamation} width={150} />
+            </View>
+            <Text style={[styles.textActive, s.textCenter, {fontSize: 50}]}>Oppsss!</Text>
+            <Text style={[s.h4, s.fontWeightBold, s.textCenter, styles.textActive]}>TRY ANOTHER KEYWORD</Text>
+        </View>
+    )
+}
