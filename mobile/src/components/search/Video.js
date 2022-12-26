@@ -1,8 +1,6 @@
 import React from 'react'
 import {
     View,
-    TouchableOpacity,
-    Image,
     Text
 } from 'react-native'
 import ImageIcon from 'react-native-scalable-image'
@@ -20,7 +18,6 @@ const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
 export default ({ navigation, route, onPlay }) => {
-
     const favorite = route && route.indexOf('Favorite') === 0
     const download = route && route.indexOf('Download') === 0
 
@@ -39,22 +36,16 @@ export default ({ navigation, route, onPlay }) => {
                     <View style={[s.flexRow, s.justifyContentEnd]}>
                         {
                             !download &&
-                            <TouchableOpacity style={s.p1}>
-                                <Image source={downloadIcon} style={styles.icon25} />
-                            </TouchableOpacity>
+                            <ImageIcon source={downloadIcon} height={25} style={[s.mr2]} />
                         }
                         {
                             (favorite || download) &&
-                            <TouchableOpacity style={[s.p1, s.pr0]}>
-                                <Image source={trashIcon} style={styles.icon25} />
-                            </TouchableOpacity>
+                            <ImageIcon source={trashIcon} height={25} />
                             ||
-                            <TouchableOpacity style={[s.p1, s.pr0]}>
-                                <Image source={favoritIcon} style={styles.icon25} />
-                            </TouchableOpacity>
+                            <ImageIcon source={favoritIcon} height={25} />
                         }
                     </View>
-                    <View style={[s.flexRow, s.justifyContentEnd, s.mtAuto]}>
+                    <View style={[s.flexRow, s.justifyContentEnd, s.mtAuto, s.mb1]}>
                         {
                             download &&
                             <ImageIcon source={playIcon} width={50} onPress={() => onPlay()} />

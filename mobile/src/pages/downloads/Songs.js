@@ -1,10 +1,10 @@
 import React, { useState } from 'react'
 import {
+    useWindowDimensions,
     View,
     Image,
     TouchableOpacity,
-    Text,
-    Dimensions
+    Text
 } from 'react-native'
 import SoundPlayer from 'react-native-video'
 import ImageIcon from 'react-native-scalable-image'
@@ -31,9 +31,9 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
-const imageWidth = Dimensions.get('window').width - c.SPACER * 1.5 * 2
-
 const PlayingScreen = () => {
+    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
+
     const [play, changePlayVal] = useState(true)
     const [stoped, changeStopedVal] = useState(false)
     const [shuffle, changeShuffleVal] = useState(false)
@@ -86,7 +86,7 @@ const PlayingScreen = () => {
     }
 
     return (
-        <View style={[s.mt4]}>
+        <View style={[s.mt4, !portrait && [s.row, s.flexRow]]}>
             <SoundPlayer style={[s.dNone]}
                 source={testAudio}
                 ref={ref => this.player = ref}
@@ -97,53 +97,59 @@ const PlayingScreen = () => {
                 onSeek={e => onSeek(e)}
                 onEnd={() => onEnd()}
             />
-            <ImageIcon source={playBackground} width={imageWidth} />
-            <View style={[s.flexRow, s.justifyContentBetween, s.mt3]}>
-                <View>
-                    <Text style={[s.h6, s.fontWeightBold, styles.textActive, s.mb0]}>
+            <View style={[!portrait && [s.col, s.py2], s.flexRow, s.justifyContentCenter]}>
+                <ImageIcon source={playBackground} width={portrait ? vw100 - c.SPACER * 1.5 * 2 : (vw100 - c.SPACER * 3 * 2) / 2 - c.SPACER * 1.5 * 2} />
+            </View>
+            <View style={[!portrait && [s.col, s.alignItemsCenter], s.flexRow]}>
+                <View style={s.py2}>
+                    <View style={[s.flexRow, s.justifyContentBetween, s.mt3]}>
+                        <View>
+                            <Text style={[s.h6, s.fontWeightBold, styles.textActive, s.pr2, s.mb0]}>
+                                Jesus Heals Simon's Mother-in-Law
+                            </Text>
+                            <Text style={[s.textWhite]}>Grade 1</Text>
+                        </View>
+                        <View>
+                            <Text style={[s.textWhite]}>SEPTEMBER</Text>
+                            <Text style={[s.textWhite]}>FIRST SUNDAY</Text>
+                        </View>
+                    </View>
+                    <Text style={[s.h3, s.fontWeightBold, s.textWhite, s.textCenter, s.mt4, s.mb3]}>
                         Jesus Heals Simon's Mother-in-Law
                     </Text>
-                    <Text style={[s.textWhite]}>Grade 1</Text>
-                </View>
-                <View>
-                    <Text style={[s.textWhite]}>SEPTEMBER</Text>
-                    <Text style={[s.textWhite]}>FIRST SUNDAY</Text>
-                </View>
-            </View>
-            <Text style={[s.h3, s.fontWeightBold, s.textWhite, s.textCenter, s.mt4, s.mb3]}>
-                Jesus Heals Simon's Mother-in-Law
-            </Text>
-            <View style={[{height: 10}]}>
-                <View style={[{width: '100%', backgroundColor: '#57585a', paddingTop: 4, borderRadius: 5, marginTop: 3}]}
-                    onLayout={e => changeTimeLengthVal(e.nativeEvent.layout.width)}
-                    onTouchEnd={e => seekTime(e)}
-                />
-                <View style={[{position: 'absolute', top: 0, width: `${currentPosition}%`, backgroundColor: '#c8ac7a', paddingTop: 4, borderTopLeftRadius: 5, borderBottomLeftRadius: 5, marginTop: 3}]}
-                    onTouchEnd={e => seekTime(e)}
-                />
-                <View style={[{position: 'absolute', left: `${currentPosition}%`, width: 10, height: 10, borderRadius: 50, backgroundColor: '#fff'}]} />
-            </View>
-            <View style={[s.flexRow, s.justifyContentCenter, s.alignItemsCenter, s.mt3]}>
-                <View style={[s.flexRow, s.justifyContentCenter, {width: 50, height: 20}]}>
-                    <TouchableOpacity style={[{width: 30, height: 20}]} onPress={() => changeShuffleVal(!shuffle)}>
-                        <Image source={shuffle ? shuffleActiveIcon : shuffleIcon} style={[s.w100, s.h100]} />
-                    </TouchableOpacity>
-                </View>
-                <View style={[s.flexRow, s.justifyContentCenter, {width: 60, height: 20}]}>
-                    <ImageIcon source={prevIcon} height={20} onPress={() => {}} />
-                </View>
-                <View style={[s.flexRow, s.justifyContentCenter, {width: 70, height: 60}]}>
-                    <TouchableOpacity style={[{width: 60, height: 60}]} onPress={() => togglePlay()}>
-                        <Image source={play ? pauseIcon : playIcon} style={[s.w100, s.h100]} />
-                    </TouchableOpacity>
-                </View>
-                <View style={[s.flexRow, s.justifyContentCenter, {width: 60, height: 20}]}>
-                    <ImageIcon source={nextIcon} height={20} onPress={() => {}} />
-                </View>
-                <View style={[s.flexRow, s.justifyContentCenter, {width: 50, height: 20}]}>
-                    <TouchableOpacity style={[{width: 40, height: 20}]} onPress={() => changeRepeatVal((repeat + 1) % 3)}>
-                        <Image source={!repeat && repeatIcon || repeat === 1 && repeatActiveIcon || repeatActiveOneIcon} style={[s.w100, s.h100]} />
-                    </TouchableOpacity>
+                    <View style={[{height: 10}]}>
+                        <View style={[{width: '100%', backgroundColor: '#57585a', paddingTop: 4, borderRadius: 5, marginTop: 3}]}
+                            onLayout={e => changeTimeLengthVal(e.nativeEvent.layout.width)}
+                            onTouchEnd={e => seekTime(e)}
+                        />
+                        <View style={[{position: 'absolute', top: 0, width: `${currentPosition}%`, backgroundColor: '#c8ac7a', paddingTop: 4, borderTopLeftRadius: 5, borderBottomLeftRadius: 5, marginTop: 3}]}
+                            onTouchEnd={e => seekTime(e)}
+                        />
+                        <View style={[{position: 'absolute', left: `${currentPosition}%`, width: 10, height: 10, borderRadius: 50, backgroundColor: '#fff'}]} />
+                    </View>
+                    <View style={[s.flexRow, s.justifyContentCenter, s.alignItemsCenter, s.mt3]}>
+                        <View style={[s.flexRow, s.justifyContentCenter, {width: 50, height: 20}]}>
+                            <TouchableOpacity style={[{width: 30, height: 20}]} onPress={() => changeShuffleVal(!shuffle)}>
+                                <Image source={shuffle ? shuffleActiveIcon : shuffleIcon} style={[s.w100, s.h100]} />
+                            </TouchableOpacity>
+                        </View>
+                        <View style={[s.flexRow, s.justifyContentCenter, {width: 60, height: 20}]}>
+                            <ImageIcon source={prevIcon} height={20} onPress={() => {}} />
+                        </View>
+                        <View style={[s.flexRow, s.justifyContentCenter, {width: 70, height: 60}]}>
+                            <TouchableOpacity style={[{width: 60, height: 60}]} onPress={() => togglePlay()}>
+                                <Image source={play ? pauseIcon : playIcon} style={[s.w100, s.h100]} />
+                            </TouchableOpacity>
+                        </View>
+                        <View style={[s.flexRow, s.justifyContentCenter, {width: 60, height: 20}]}>
+                            <ImageIcon source={nextIcon} height={20} onPress={() => {}} />
+                        </View>
+                        <View style={[s.flexRow, s.justifyContentCenter, {width: 50, height: 20}]}>
+                            <TouchableOpacity style={[{width: 40, height: 20}]} onPress={() => changeRepeatVal((repeat + 1) % 3)}>
+                                <Image source={!repeat && repeatIcon || repeat === 1 && repeatActiveIcon || repeatActiveOneIcon} style={[s.w100, s.h100]} />
+                            </TouchableOpacity>
+                        </View>
+                    </View>
                 </View>
             </View>
         </View>

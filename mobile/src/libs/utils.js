@@ -15,20 +15,3 @@ export const timeFormat = number => {
     const hour = Math.floor(number / 60)
     return (hour ? `${hour}:` : '') + `${minute}:${second}`
 }
-
-const isPortrait = () => {
-    const dim = Dimensions.get('screen')
-    return dim.height >= dim.width
-}
-
-export const useOrientation = () => {
-    const [portrait, setPortrait] = useState(isPortrait())
-    useEffect(() => {
-        const callback = () => setPortrait(isPortrait())
-        Dimensions.addEventListener('change', callback)
-        return () => {
-            Dimensions.removeEventListener('change', callback)
-        }
-    }, [])
-    return portrait
-}

@@ -1,9 +1,9 @@
 import React from 'react'
 import {
+    useWindowDimensions,
     View,
     TouchableOpacity,
-    Text,
-    useWindowDimensions
+    Text
 } from 'react-native'
 import ImageIcon from 'react-native-scalable-image'
 import Layouts from '../components/Layouts'
@@ -24,12 +24,13 @@ import BootstrapStyleSheet from 'react-native-bootstrap-styles'
 const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
-import { useOrientation as portrait } from '../libs/utils'
 
 const MenuItem = ({ onPress, icon, text }) => {
+    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
+
     return (
         <TouchableOpacity onPress={onPress}
-            style={[s.alignItemsCenter, s.mt4, {width: (useWindowDimensions().width - c.SPACER * (portrait() ? 4 : 5 * 2)) / (portrait() ? 3 : 5)}]}
+            style={[s.alignItemsCenter, s.mt4, {width: (vw100 - c.SPACER * (portrait ? 4 : 5 * 2)) / (portrait ? 3 : 5)}]}
         >
             <ImageIcon source={icon} height={80} />
             <Text style={[styles.textActive, s.textCenter, s.small, s.mt2]}>{ text }</Text>
@@ -38,11 +39,12 @@ const MenuItem = ({ onPress, icon, text }) => {
 }
 
 export default ({ navigation, route }) => {
+    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
     const openPage = page => navigation.navigate(page)
     
     return (
         <Layouts navigation={navigation} route={route.name}>
-            <View style={[s.alignItemsCenter, portrait() ? s.my4 : {marginTop: -c.SPACER * 2}]}>
+            <View style={[s.alignItemsCenter, portrait ? s.my4 : {marginTop: -c.SPACER * 2}]}>
                 <ImageIcon source={logo} width={200} />
             </View>
             <View style={[s.flexRow, s.flexWrap, s.justifyContentCenter]}>

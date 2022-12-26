@@ -116,6 +116,12 @@ export default styles = StyleSheet.create({
     fs12: {
         fontSize: 12,
     },
+    fs20: {
+        fontSize: 20,
+    },
+    fs24: {
+        fontSize: 24,
+    },
     br5: {
         borderRadius: 5,
     },
@@ -145,6 +151,9 @@ export default styles = StyleSheet.create({
         left: 0,
         width: '100%',
         height: '100%',
+    },
+    textRight: {
+        textAlign: 'right',
     },
 
 

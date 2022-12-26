@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import {
+    useWindowDimensions,
     View,
     Text
 } from 'react-native'
@@ -17,9 +18,10 @@ import BootstrapStyleSheet from 'react-native-bootstrap-styles'
 const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
-import { useOrientation as portrait } from '../../libs/utils'
 
 export default ({ navigation, route }) => {
+    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
+
     const [type, changeTypeVal] = useState('all')
     const grades = [
         'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6',
@@ -61,15 +63,15 @@ export default ({ navigation, route }) => {
             <SearchBox placeholder={'St. Mary and Humility. Piercing or Tattooing'}
                 onPress={keyword => searchBooks(keyword)}
             />
-            <View style={[s.flexRow, s.alignItemsCenter, portrait() ? [s.justifyContentCenter, s.mt3] : [s.justifyContentStart, {marginTop: -c.SPACER}]]}>
-                <Text style={[s.textWhite, portrait() ? [styles.fs12, s.mr1] : [s.mr2]]}>Select Book:</Text>
-                <Button style={[portrait() ? s.mr1 : s.mr2]}
+            <View style={[s.flexRow, s.alignItemsCenter, portrait ? [s.justifyContentCenter, s.mt3] : [s.justifyContentStart, {marginTop: -c.SPACER}]]}>
+                <Text style={[s.textWhite, portrait ? [styles.fs12, s.mr1] : [s.mr2]]}>Select Book:</Text>
+                <Button style={[portrait ? s.mr1 : s.mr2]}
                     buttonColor={type === 'all' && styles.btnActive}
                     textColor={type === 'all' && styles.btnActiveText}
                     title={'All Books'}
                     onPress={() => changeTypeVal('all')}
                 />
-                <Button style={[portrait() ? s.mr1 : s.mr2]}
+                <Button style={[portrait ? s.mr1 : s.mr2]}
                     buttonColor={type === 'one' && styles.btnActive}
                     textColor={type === 'one' && styles.btnActiveText}
                     title={'One Book'}

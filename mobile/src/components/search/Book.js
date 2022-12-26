@@ -1,10 +1,9 @@
 import React from 'react'
 import {
     View,
-    TouchableOpacity,
-    Image,
     Text
 } from 'react-native'
+import ImageIcon from 'react-native-scalable-image'
 import Hr from '../Hr'
 
 import openIcon from '../../assets/images/icons/curriculum2.png'
@@ -26,18 +25,12 @@ export default ({ navigation, route }) => {
             <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentBetween, s.mb1]}>
                 <Text style={[s.h5, styles.textActive, s.mb0]}>Dogmatic Theology I</Text>
                 <View style={[s.flexRow]}>
-                    <TouchableOpacity style={s.p1}>
-                        <Image source={openIcon} style={styles.icon25} />
-                    </TouchableOpacity>
+                    <ImageIcon source={openIcon} height={25} style={[s.mr2]} />
                     {
-                        favorite ?
-                            <TouchableOpacity style={s.p1}>
-                                <Image source={trashIcon} style={styles.icon25} />
-                            </TouchableOpacity>
-                        :
-                            <TouchableOpacity style={[s.p1, s.pr0]}>
-                                <Image source={favoritIcon} style={styles.icon25} />
-                            </TouchableOpacity>
+                        favorite &&
+                        <ImageIcon source={trashIcon} height={25} />
+                        ||
+                        <ImageIcon source={favoritIcon} height={25} />
                     }
                 </View>
             </View>

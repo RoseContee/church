@@ -1,12 +1,10 @@
 import React from 'react'
 import {
+    useWindowDimensions,
     View,
-    TouchableOpacity,
-    Image,
-    Text,
-    useWindowDimensions
+    Text
 } from 'react-native'
-import ColorImage from 'react-native-scalable-image'
+import ImageIcon from 'react-native-scalable-image'
 import Hr from '../Hr'
 
 import openIcon from '../../assets/images/icons/curriculum2.png'
@@ -20,40 +18,37 @@ const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
 export default ({ navigation, route }) => {
+    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
     const favorite = route && route.indexOf('Favorite') === 0
 
     return (
         <View>
             <Hr />
             <View style={[s.row, s.pl2]}>
-                <View style={[s.col2, s.justifyContentCenter, s.alignItemsCenter]}>
-                    <ColorImage source={colorImg} width={useWindowDimensions().width / 10 * 2}
+                <View style={[s.col3, s.justifyContentCenter, s.alignItemsCenter]}>
+                    <ImageIcon source={colorImg} width={vw100 / 12 * 3 - (portrait ? 0 : c.SPACER)}
                         style={[styles.colorBorder]}
                     />
                 </View>
-                <View style={[s.col7]}>
-                    <View style={[{display: 'flex', flexDirection: 'column'}]}>
-                        <Text style={[s.h5, styles.textActive, s.mb0]}>JESUS HEALS SIMON'S MOTHER-IN-LAW</Text>
-                        <Text style={[s.small, s.textWhite]}>Grade 1</Text>
-                        <Text style={[s.textWhite, s.mb0, {marginTop: 'auto'}]}>SEPTEMBER</Text>
-                        <Text style={[s.textWhite, s.mb0]}>FIRST SUNDAY</Text>
-                    </View>
+                <View style={[s.col6, s.dFlex, s.flexColumn]}>
+                    <Text style={[portrait ? s.h5 : s.h2, styles.textActive, s.mb0]}>JESUS HEALS SIMON'S MOTHER-IN-LAW</Text>
+                    <Text style={[portrait ? s.small : styles.fs20, s.textWhite]}>Grade 1</Text>
+                    <Text style={[!portrait && styles.fs24, s.textWhite, s.mtAuto]}>SEPTEMBER</Text>
+                    <Text style={[!portrait && styles.fs24, s.textWhite]}>FIRST SUNDAY</Text>
                 </View>
-                <View style={[s.col3, s.flexRow, s.justifyContentEnd]}>
-                    <TouchableOpacity style={s.p1}>
-                        <Image source={openIcon} style={styles.icon25} />
-                    </TouchableOpacity>
-                    {
-                        favorite ?
-                            <TouchableOpacity style={[s.p1, s.pr0]}>
-                                <Image source={trashIcon} style={styles.icon25} />
-                            </TouchableOpacity>
-                        :
-                            <TouchableOpacity style={[s.p1, s.pr0]}>
-                                <Image source={favoritIcon} style={styles.icon25} />
-                            </TouchableOpacity>
-                    }
-                    <Text style={[s.h6, s.small, s.textWhite, s.mtAuto, s.mb0]}>Page#: <Text>100</Text></Text>
+                <View style={[s.col3, s.dFlex, s.flexColumn]}>
+                    <View style={[s.flexRow, s.justifyContentEnd]}>
+                        <ImageIcon source={openIcon} height={25} style={[s.mr2]} />
+                        {
+                            favorite &&
+                            <ImageIcon source={trashIcon} height={25} />
+                            ||
+                            <ImageIcon source={favoritIcon} height={25} />
+                        }
+                    </View>
+                    <Text style={[portrait ? s.small : styles.fs20, s.textWhite, styles.textRight, s.mtAuto]}>
+                        Page#: <Text>100</Text>
+                    </Text>
                 </View>
             </View>
         </View>

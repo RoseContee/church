@@ -2,9 +2,9 @@ import React from 'react'
 import {
     View,
     TouchableOpacity,
-    Image,
     Text
 } from 'react-native'
+import ImageIcon from 'react-native-scalable-image'
 import RadioButton from './RadioButton'
 import CheckBox from './CheckBox'
 
@@ -28,11 +28,11 @@ export default ({ id, title, type, book, books, onPress }) => {
                 <Text style={[s.h5, styles.textPrimary, s.mb0]}>{ title }</Text>
             </View>
             <View style={[s.flexRow]}>
-                <TouchableOpacity style={s.p2}>
-                    <Image source={openIcon} style={styles.icon25} />
+                <TouchableOpacity style={[s.m2, s.mr0]}>
+                    <ImageIcon source={openIcon} height={25} />
                 </TouchableOpacity>
-                <TouchableOpacity style={s.p2}>
-                    <Image source={favoritIcon} style={styles.icon25} />
+                <TouchableOpacity style={[s.m2]}>
+                    <ImageIcon source={favoritIcon} height={25} />
                 </TouchableOpacity>
             </View>
         </TouchableOpacity>

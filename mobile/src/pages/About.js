@@ -1,5 +1,6 @@
 import React from 'react'
 import {
+    useWindowDimensions,
     View,
     Text
 } from 'react-native'
@@ -13,9 +14,11 @@ const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
 
 export default ({ navigation }) => {
+    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
+
     return (
         <Layouts navigation={navigation} titleIcon={titleIcon} title={"ABOUT"}>
-            <View style={[s.my5]}></View>
+            <View style={[portrait ? s.my5 : s.my3]}></View>
             <Text style={[s.h5, s.fontWeightBold, s.textWhite]}>VERSION</Text>
             <Text style={[s.h5, styles.textActive]}>CPSSC 2.356V</Text>
             <Text style={[s.h5, s.fontWeightBold, s.textWhite, s.mt3]}>LAST UPDATE</Text>

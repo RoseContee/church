@@ -1,9 +1,9 @@
 import React, { useState } from 'react'
 import {
+    useWindowDimensions,
     View,
     TextInput,
-    TouchableOpacity,
-    useWindowDimensions
+    TouchableOpacity
 } from 'react-native'
 import ImageIcon from 'react-native-scalable-image'
 
@@ -13,12 +13,14 @@ import BootstrapStyleSheet from 'react-native-bootstrap-styles'
 const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
-import { useOrientation as portrait } from '../../libs/utils'
 
 export default ({ placeholder, style, onPress }) => {
+    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
+
     const [keyword, setKeywordVal] = useState('')
+
     return (
-        <View style={[style, !portrait() && {marginLeft: 'auto', width: useWindowDimensions().width / 2, marginTop: -c.SPACER * 1.5}]}>
+        <View style={[style, !portrait && {marginLeft: 'auto', width: vw100 / 2, marginTop: -c.SPACER * 1.5}]}>
             <TextInput style={[s.bgWhite, s.small, styles.br30, s.pl5, s.pr3]}
                 placeholder={placeholder || 'Search Keyword'}
                 value={keyword}

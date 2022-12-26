@@ -41,13 +41,15 @@ import BootstrapStyleSheet from 'react-native-bootstrap-styles'
 const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
-import { sleep, useOrientation as portrait } from '../libs/utils'
+import { sleep } from '../libs/utils'
 
 const sidebarWidth = 270, bottombarHeight = 80
 
 const SidebarMenuItem = ({ onPress, icon, text }) => {
+    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
+
     return (
-        <TouchableOpacity style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter, s.pt2, portrait() ? s.mt4 : s.mt2]}
+        <TouchableOpacity style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter, s.pt2, portrait ? s.mt4 : s.mt2]}
             onPress={() => onPress()}
         >
             <View style={[s.flexRow, s.alignItemsCenter]}>
@@ -69,9 +71,9 @@ const BottomMenuItem = ({ onPress, icon, text }) => {
 }
 
 export default ({ children, navigation, route, goBack, titleIcon, title }) => {
+    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
+    const mainPage = route === 'Home'
     const openPage = page => navigation.navigate(page)
-
-    const vw100 = useWindowDimensions().width, vh100 = useWindowDimensions().height
 
     const [sidebarPosition, changeSidebarPositionVal] = useState(-sidebarWidth)
     const toggleMenu = async () => {
@@ -86,10 +88,8 @@ export default ({ children, navigation, route, goBack, titleIcon, title }) => {
         } while (-sidebarWidth < position && position < 0)
     }
 
-    const mainPage = route === 'Home'
-
     return (
-        <ImageBackground source={portrait() ? backgroundPortrait : backgroundLandscape} resizeMode="cover">
+        <ImageBackground source={portrait ? backgroundPortrait : backgroundLandscape} resizeMode="cover">
             { /* Sidebar Menu Start */ }
             <DropShadow style={[styles.sidebar, {left: sidebarPosition}, sidebarPosition === -sidebarWidth && s.dNone]}>
                 <View style={[styles.sidebarOverlay, {width: vw100 + sidebarWidth}]}></View>
@@ -99,7 +99,7 @@ export default ({ children, navigation, route, goBack, titleIcon, title }) => {
                             <FontAwesomeIcon icon={faTimes} style={styles.textActive} size={30} />
                         </TouchableOpacity>
                     </View>
-                    <View style={[s.flexRow, s.justifyContentCenter, portrait() && s.mt4]}>
+                    <View style={[s.flexRow, s.justifyContentCenter, portrait && s.mt4]}>
                         <ImageIcon source={sidebarLogo} width={180} />
                     </View>
                     <View style={[s.pl5, s.pr3, s.mt3]}>
@@ -121,15 +121,15 @@ export default ({ children, navigation, route, goBack, titleIcon, title }) => {
             { /* Sidebar Menu End */ }
             <SafeAreaView style={[{marginLeft: sidebarPosition + sidebarWidth}]}>
                 <ScrollView style={[s.h100, {width: vw100}]}>
-                    <View style={[s.pt4, portrait() ? s.px4 : s.px5]}>
+                    <View style={[s.pt4, portrait ? s.px4 : s.px5]}>
                         { /* Header Start */ }
                         {
                             !mainPage &&
-                            <ImageIcon source={portrait() ? backgroundPortraitHeader : backgroundLandscapeHeader}
-                                width={vw100} style={[styles.headerBackground, {top: portrait() ? -45 : -2}]}
+                            <ImageIcon source={portrait ? backgroundPortraitHeader : backgroundLandscapeHeader}
+                                width={vw100} style={[styles.headerBackground, {top: portrait ? -45 : -2}]}
                             />
                         }
-                        <View style={[mainPage ? (s.flexRow, s.justifyContentEnd) : {height: portrait() ? 70 : 40}]}>
+                        <View style={[mainPage ? (s.flexRow, s.justifyContentEnd) : {height: portrait ? 70 : 40}]}>
                             {
                                 !mainPage &&
                                 <View style={[styles.logo]}>
@@ -145,13 +145,13 @@ export default ({ children, navigation, route, goBack, titleIcon, title }) => {
                                 }
                                 <View style={[s.flexRow, s.alignItemsCenter]}>
                                     {
-                                        ['Curriculum', 'CurriculumSearch'].includes(route) && !portrait() &&
+                                        ['Curriculum', 'CurriculumSearch'].includes(route) && !portrait &&
                                         <TouchableOpacity style={s.mr2} onPress={() => openPage('Curriculum')}>
                                             <ImageIcon source={route === 'Curriculum' ? bookActiveIcon : bookIcon} height={28} />
                                         </TouchableOpacity>
                                     }
                                     {
-                                        ['Curriculum', 'CurriculumSearch'].includes(route) && !portrait() &&
+                                        ['Curriculum', 'CurriculumSearch'].includes(route) && !portrait &&
                                         <TouchableOpacity style={s.mr2} onPress={() => openPage('CurriculumSearch')}>
                                             <ImageIcon source={route === 'CurriculumSearch' ? searchActiveIcon : searchIcon} height={28} />
                                         </TouchableOpacity>
@@ -173,7 +173,7 @@ export default ({ children, navigation, route, goBack, titleIcon, title }) => {
                                     <Text style={[styles.headerTitle, s.ml2]}>{ title }</Text>
                                 </View>
                                 {
-                                    ['Curriculum', 'CurriculumSearch'].includes(route) && portrait() &&
+                                    ['Curriculum', 'CurriculumSearch'].includes(route) && portrait &&
                                     <View style={[s.flexRow]}>
                                         <TouchableOpacity style={s.mr2} onPress={() => openPage('Curriculum')}>
                                             <ImageIcon source={route === 'Curriculum' ? bookActiveIcon : bookIcon} height={28} />
