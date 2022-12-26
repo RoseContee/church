@@ -102,6 +102,9 @@ export default styles = StyleSheet.create({
     bgBlack: {
         backgroundColor: '#000'
     },
+    bgTransparent: {
+        backgroundColor: 'transparent'
+    },
     borderPrimary: {
         borderColor: '#761c13',
         borderWidth: 1,
@@ -158,7 +161,7 @@ export default styles = StyleSheet.create({
 
 
     testBorder: {
-        borderColor: '#fff',
+        borderColor: '#000',
         borderWidth: 2,
     },
 })

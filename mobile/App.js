@@ -6,6 +6,7 @@ import Splash from './src/pages/Splash'
 import Home from './src/pages/Home'
 import Curriculum from './src/pages/curriculum/Menu'
 import CurriculumSearch from './src/pages/curriculum/Search'
+import ViewBook from './src/pages/curriculum/Pdf'
 import ServantsPrep from './src/pages/ServantsPrep'
 import HymnsOfPraise from './src/pages/HymnsOfPraise'
 import Contemporary from './src/pages/Contemporary'
@@ -55,6 +56,7 @@ export default () => {
                 <Stack.Screen name="FavoriteSongs" component={FavoriteSongs} options={{ headerShown: false }} />
                 <Stack.Screen name="FavoriteColoring" component={FavoriteColoring} options={{ headerShown: false }} />
                 <Stack.Screen name="About" component={About} options={{ headerShown: false }} />
+                <Stack.Screen name="ViewBook" component={ViewBook} options={{ headerShown: false }} />
             </Stack.Navigator>
         </NavigationContainer>
     )

@@ -16,7 +16,7 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
-export default ({ id, title, type, book, books, onPress }) => {
+export default ({ id, title, type, book, books, onPress, openBook, addFavorite }) => {
     return (
         <TouchableOpacity
             style={[styles.bgActive, styles.br5, s.flexRow, s.alignItemsCenter, s.justifyContentBetween, s.py1, s.pl3, s.pr2, s.mb1]}
@@ -27,13 +27,9 @@ export default ({ id, title, type, book, books, onPress }) => {
                 {type === 'multiple' && <CheckBox checked={books.includes(id)} />}
                 <Text style={[s.h5, styles.textPrimary, s.mb0]}>{ title }</Text>
             </View>
-            <View style={[s.flexRow]}>
-                <TouchableOpacity style={[s.m2, s.mr0]}>
-                    <ImageIcon source={openIcon} height={25} />
-                </TouchableOpacity>
-                <TouchableOpacity style={[s.m2]}>
-                    <ImageIcon source={favoritIcon} height={25} />
-                </TouchableOpacity>
+            <View style={[s.flexRow, s.py2]}>
+                <ImageIcon source={openIcon} height={25} style={[s.mr2]} onPress={() => openBook()} />
+                <ImageIcon source={favoritIcon} height={25} onPress={() => addFavorite()} />
             </View>
         </TouchableOpacity>
     )

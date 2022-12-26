@@ -54,7 +54,7 @@ export default ({ navigation, route }) => {
                 <Text style={[s.h4, s.fontWeightBold, s.textWhite]}>Books</Text>
                 {grades.map((grade, index) => {
                     return (
-                        <Grade key={index} title={grade} />
+                        <Grade key={index} title={grade} openBook={() => navigation.navigate('ViewBook')} />
                     )
                 })}
             </View>

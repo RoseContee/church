@@ -139,34 +139,40 @@ export default ({ children, navigation, route, goBack, titleIcon, title }) => {
                             <View style={[s.flexRow, mainPage ? s.justifyContentEnd : s.justifyContentBetween, s.alignItemsCenter, s.mt1]}>
                                 {
                                     !mainPage &&
-                                    <TouchableOpacity onPress={() => goBack ? goBack() : navigation.goBack()}>
-                                        <ImageIcon source={backIcon} height={25} style={[]} />
-                                    </TouchableOpacity>
+                                    <ImageIcon source={backIcon} height={25} style={[]}
+                                        onPress={() => goBack ? goBack() : navigation.goBack()}
+                                    />
                                 }
                                 <View style={[s.flexRow, s.alignItemsCenter]}>
                                     {
                                         ['Curriculum', 'CurriculumSearch'].includes(route) && !portrait &&
-                                        <TouchableOpacity style={s.mr2} onPress={() => openPage('Curriculum')}>
-                                            <ImageIcon source={route === 'Curriculum' ? bookActiveIcon : bookIcon} height={28} />
-                                        </TouchableOpacity>
+                                        <ImageIcon source={route === 'Curriculum' ? bookActiveIcon : bookIcon} height={28} style={s.mr2}
+                                            onPress={() => openPage('Curriculum')}
+                                        />
                                     }
                                     {
                                         ['Curriculum', 'CurriculumSearch'].includes(route) && !portrait &&
-                                        <TouchableOpacity style={s.mr2} onPress={() => openPage('CurriculumSearch')}>
-                                            <ImageIcon source={route === 'CurriculumSearch' ? searchActiveIcon : searchIcon} height={28} />
-                                        </TouchableOpacity>
+                                        <ImageIcon source={route === 'CurriculumSearch' ? searchActiveIcon : searchIcon} height={28} style={s.mr2}
+                                            onPress={() => openPage('CurriculumSearch')}
+                                        />
                                     }
-                                    <TouchableOpacity style={s.mr2} onPress={() => openPage('Favorites')} >
-                                        <ImageIcon source={heartIcon} height={30}/>
-                                    </TouchableOpacity>
-                                    <TouchableOpacity onPress={() => toggleMenu()}>
-                                        <ImageIcon source={menuIcon} height={25} />
-                                    </TouchableOpacity>
+                                    {
+                                        route === 'ViewBook' && !portrait &&
+                                        <ImageIcon source={browserIcon} height={28} style={s.mr2}
+                                            onPress={() => {}}
+                                        />
+                                    }
+                                    <ImageIcon source={heartIcon} height={30} style={s.mr2}
+                                        onPress={() => openPage('Favorites')}
+                                    />
+                                    <ImageIcon source={menuIcon} height={25}
+                                        onPress={() => toggleMenu()}
+                                    />
                                 </View>
                             </View>
                         </View>
                         {
-                            !mainPage &&
+                            !mainPage && route !== 'ViewBook' &&
                             <View style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter]}>
                                 <View style={[s.flexRow, s.alignItemsCenter]}>
                                     <ImageIcon source={titleIcon} height={26} />
@@ -175,24 +181,21 @@ export default ({ children, navigation, route, goBack, titleIcon, title }) => {
                                 {
                                     ['Curriculum', 'CurriculumSearch'].includes(route) && portrait &&
                                     <View style={[s.flexRow]}>
-                                        <TouchableOpacity style={s.mr2} onPress={() => openPage('Curriculum')}>
-                                            <ImageIcon source={route === 'Curriculum' ? bookActiveIcon : bookIcon} height={28} />
-                                        </TouchableOpacity>
-                                        <TouchableOpacity onPress={() => openPage('CurriculumSearch')}>
-                                            <ImageIcon source={route === 'CurriculumSearch' ? searchActiveIcon : searchIcon} height={28} />
-                                        </TouchableOpacity>
+                                        <ImageIcon source={route === 'Curriculum' ? bookActiveIcon : bookIcon} height={28} style={s.mr2}
+                                            onPress={() => openPage('Curriculum')}
+                                        />
+                                        <ImageIcon source={route === 'CurriculumSearch' ? searchActiveIcon : searchIcon} height={28}
+                                            onPress={() => openPage('CurriculumSearch')}
+                                        />
                                     </View>
                                 }
-                                {/* <TouchableOpacity style={s.ml2}>
-                                    <ImageIcon source={browserIcon} height={28} />
-                                </TouchableOpacity> */}
                             </View>
                         }
                         { /* Header End */ }
 
                         { children }
 
-                        <View style={[{paddingBottom: bottombarHeight}, mainPage && s.dNone]}></View>
+                        <View style={[{paddingBottom: bottombarHeight}, (mainPage || route === 'ViewBook') && s.dNone]}></View>
 
                     </View>
                 </ScrollView>
