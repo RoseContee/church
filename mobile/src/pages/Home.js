@@ -40,24 +40,6 @@ const MenuItem = ({ onPress, icon, text }) => {
 }
 
 export default ({ navigation, route }) => {
-    const requestStoragePermission = async () => {
-        try {
-            const granted = await PermissionsAndroid.request(
-                PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE, {
-                    buttonNegative: "Cancel",
-                    buttonPositive: "OK"
-            })
-            if (granted === PermissionsAndroid.RESULTS.GRANTED) {
-                console.log('GRANTED')
-            } else {
-                console.log('DENIED')
-            }
-        } catch (err) {
-            console.warn(err)
-        }
-    }
-    requestStoragePermission()
-
     const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
     const openPage = page => navigation.navigate(page)
     
