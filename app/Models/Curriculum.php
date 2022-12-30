@@ -13,10 +13,10 @@ class Curriculum extends Model
      * @var array
      */
     protected $fillable = [
-        'book_id', 'document', 'chapter', 'section', 'page', 'paragraph'
+        'book_id', 'chapter', 'section', 'page', 'paragraph'
     ];
 
     public function book() {
-        return $this->belongsTo('App\Models\Book');
+        return $this->belongsTo(Book::class);
     }
 }

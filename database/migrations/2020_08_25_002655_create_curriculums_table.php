@@ -16,7 +16,6 @@ class CreateCurriculumsTable extends Migration
         Schema::create('curriculums', function (Blueprint $table) {
             $table->id();
             $table->integer('book_id');
-            $table->string('document');
             $table->string('chapter')->nullable();
             $table->string('section')->nullable();
             $table->integer('page');

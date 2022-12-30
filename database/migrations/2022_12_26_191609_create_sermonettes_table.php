@@ -17,7 +17,6 @@ class CreateSermonettesTable extends Migration
             $table->id();
             $table->string('title');
             $table->string('link');
-            $table->string('path')->nullable();
             $table->timestamps();
         });
     }

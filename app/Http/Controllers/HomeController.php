@@ -36,7 +36,9 @@ class HomeController extends Controller
     }
 
     public function getPage(Request $request) {
-        $year = Year::where('book_id', $request['book'])->where('years', 'like', '%,'.$request['year'].',%')->first();
+        $year = Year::where('book_id', $request['book'])
+            ->where('years', 'like', '%,'.$request['year'].',%')
+            ->first();
         if ($year) {
             return response(['page' => $year['page']]);
         }
@@ -78,7 +80,7 @@ class HomeController extends Controller
         $keyword = preg_replace('/\s+/', ' ', $request['keyword']);
         $type = $request['type'];
         //DB::enableQueryLog();
-        $query = Curriculum::orderBy('book_id')->orderBy('page');
+        $query = Curriculum::with(['book'])->orderBy('book_id')->orderBy('page');
         if ($type == 'one') {
             $query = $query->where('book_id', $request['book']);
         } else if ($type == 'multiple') {

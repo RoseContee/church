@@ -32,7 +32,7 @@
                 <div class="d-flex position-relative">
                     <input type="text" name="keyword" class="form-control search-keyword" data-id="0" id="search-keyword-0" required
                            placeholder="Example 1: St. Mary and Humility. Example 2: Piercing or Tattooing" spellcheck="true"
-                           value="{{ old('keyword',$keyword) }}">
+                           value="{{ old('keyword', $keyword) }}">
                     <img class="search-icon" src="{{ asset('public/assets/frontend/images/search-icon.png') }}" width="24" height="24">
                     <a href="javascript:void(0);" class="search-clear"
                        @if (empty(old('keyword', $keyword))) style="display: none;" @endif>X</a>
@@ -185,7 +185,7 @@
                         ?>
                         <div class="search-result-item">
                             <div class="book-title">
-                                <h5 class="text-danger">{{ $result['document'] }}</h5>
+                                <h5 class="text-danger">{{ $result['book']['title'] }}</h5>
                                 <span><a href="javascript:void(0);" data-href="{{ $link }}" data-page="{{ $result['page'] }}"
                                          target="_blank" class="pdf-book">PDF Page# {{ $result['page'] }}</a></span>
                             </div>

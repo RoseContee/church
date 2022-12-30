@@ -16,12 +16,11 @@ class CreateSongsTable extends Migration
         Schema::create('songs', function (Blueprint $table) {
             $table->id();
             $table->integer('book_id');
-            $table->string('document');
             $table->string('chapter')->nullable();
             $table->string('section')->nullable();
+            $table->string('lesson')->nullable();
             $table->string('title');
             $table->string('link');
-            $table->string('path')->nullable();
             $table->timestamps();
         });
     }

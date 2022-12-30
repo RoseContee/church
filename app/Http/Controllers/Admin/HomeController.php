@@ -296,7 +296,6 @@ class HomeController extends Controller
                     if ((empty($text) || $i + 1 == count($lines)) && !empty($paragraph)) {
                         $curriculum = new Curriculum();
                         $curriculum['book_id'] = $book_id;
-                        $curriculum['document'] = $title;
                         $curriculum['chapter'] = $chapter;
                         $curriculum['section'] = $section;
                         $curriculum['page'] = $page + 1;

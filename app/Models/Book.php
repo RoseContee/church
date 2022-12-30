@@ -14,4 +14,24 @@ class Book extends Model
     protected $fillable = [
         'category_id', 'title', 'e_book', 'pdf',
     ];
+
+    public function curriculums() {
+        return $this->hasMany(Curriculum::class);
+    }
+
+    public function years() {
+        return $this->hasMany(Year::class);
+    }
+
+    public function colorings() {
+        return $this->hasMany(Coloring::class);
+    }
+
+    public function songs() {
+        return $this->hasMany(Song::class);
+    }
+
+    public function videos() {
+        return $this->hasMany(Video::class);
+    }
 }

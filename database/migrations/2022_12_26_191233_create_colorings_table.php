@@ -16,12 +16,11 @@ class CreateColoringsTable extends Migration
         Schema::create('colorings', function (Blueprint $table) {
             $table->id();
             $table->integer('book_id');
-            $table->string('document');
             $table->string('chapter')->nullable();
             $table->string('section')->nullable();
+            $table->string('lesson')->nullable();
             $table->integer('page');
             $table->string('real_page', 5)->nullable();
-            $table->string('path');
             $table->timestamps();
         });
     }

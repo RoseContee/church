@@ -5,6 +5,7 @@ import {
     Text
 } from 'react-native'
 import ImageIcon from 'react-native-scalable-image'
+import Pdf from 'react-native-pdf'
 import Hr from '../Hr'
 
 import openIcon from '../../assets/images/icons/curriculum2.png'
@@ -26,8 +27,17 @@ export default ({ navigation, route }) => {
             <Hr />
             <View style={[s.row, s.pl2]}>
                 <View style={[s.col3, s.justifyContentCenter, s.alignItemsCenter]}>
-                    <ImageIcon source={colorImg} width={vw100 / 12 * 3 - (portrait ? 0 : c.SPACER)}
+                    {/* <ImageIcon source={colorImg} width={vw100 / 12 * 3 - (portrait ? 0 : c.SPACER)}
                         style={[styles.colorBorder]}
+                    /> */}
+                    <Pdf source={{uri: 'file:///storage/emulated/0/Download/Grade_1.pdf'}}
+                        fitPolicy={0} enablePaging={true}
+                        style={[
+                            styles.bgTransparent,
+                            {width: vw100 / 12 * 3 - (portrait ? 0 : c.SPACER), height: (vw100 / 12 * 3 - (portrait ? 0 : c.SPACER)) * 1.4},
+                            styles.colorBorder
+                        ]}
+                        page={37}
                     />
                 </View>
                 <View style={[s.col6, s.dFlex, s.flexColumn]}>

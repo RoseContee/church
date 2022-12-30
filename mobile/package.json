@@ -19,6 +19,7 @@
     "axios": "^1.2.1",
     "react": "18.1.0",
     "react-native": "0.70.6",
+    "react-native-autocomplete-input": "^5.2.0",
     "react-native-blob-util": "^0.17.0",
     "react-native-bootstrap-styles": "^4.5.0-r",
     "react-native-drop-shadow": "^0.0.6",
