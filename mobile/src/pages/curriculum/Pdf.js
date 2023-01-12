@@ -29,7 +29,7 @@ export default ({ navigation, route }) => {
                 ||
                 <View style={s.mt4} />
             }
-            <Pdf source={{uri: 'file:///storage/emulated/0/Download/Grade_1.pdf'}}
+            <Pdf source={{uri: 'https://copticssc.org/public/uploads/pdfs/Grade_1.pdf'}}
                 fitPolicy={0} spacing={3}
                 style={[
                     styles.bgTransparent,

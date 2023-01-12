@@ -11,7 +11,6 @@ import Hr from '../Hr'
 import openIcon from '../../assets/images/icons/curriculum2.png'
 import favoritIcon from '../../assets/images/icons/favorite.png'
 import trashIcon from '../../assets/images/icons/trash.png'
-import colorImg from '../../assets/media/color.png'
 
 import BootstrapStyleSheet from 'react-native-bootstrap-styles'
 const bootstrapStyleSheet = new BootstrapStyleSheet()
@@ -27,10 +26,8 @@ export default ({ navigation, route }) => {
             <Hr />
             <View style={[s.row, s.pl2]}>
                 <View style={[s.col3, s.justifyContentCenter, s.alignItemsCenter]}>
-                    {/* <ImageIcon source={colorImg} width={vw100 / 12 * 3 - (portrait ? 0 : c.SPACER)}
-                        style={[styles.colorBorder]}
-                    /> */}
-                    <Pdf source={{uri: 'file:///storage/emulated/0/Download/Grade_1.pdf'}}
+                    {/* file:///storage/emulated/0/Download/Grade_1.pdf */}
+                    <Pdf source={{uri: 'https://copticssc.org/public/uploads/pdfs/Grade_1.pdf'}}
                         fitPolicy={0} enablePaging={true}
                         style={[
                             styles.bgTransparent,
