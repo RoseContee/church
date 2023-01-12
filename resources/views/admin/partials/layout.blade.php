@@ -60,8 +60,8 @@
                 <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
                     <!-- Add icons to the links using the .nav-icon class
                          with font-awesome or any other icon font library -->
-                    <li class="nav-item @if($menu == 'Book') menu-open @endif">
-                        <a href="#" class="nav-link @if($menu == 'Book') active @endif">
+                    <li class="nav-item @if($menu == 'Books') menu-open @endif">
+                        <a href="#" class="nav-link @if($menu == 'Books') active @endif">
                             <i class="nav-icon fas fa-book"></i>
                             <p>
                                 Books
@@ -70,43 +70,43 @@
                         </a>
                         <ul class="nav nav-treeview">
                             <li class="nav-item">
-                                <a href="{{ route('admin.books', 1) }}"
-                                   class="nav-link @if(!empty($submenu) && $submenu == '1') active @endif">
+                                <a href="{{ route('admin.books.index', 1) }}"
+                                   class="nav-link @if(($submenu ?? '') == '1') active @endif">
                                     <i class="fas fa-server nav-icon"></i>
                                     <p>Sunday School</p>
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a href="{{ route('admin.books', 2) }}"
-                                   class="nav-link @if(!empty($submenu) && $submenu == '2') active @endif">
+                                <a href="{{ route('admin.books.index', 2) }}"
+                                   class="nav-link @if(($submenu ?? '') == '2') active @endif">
                                     <i class="fas fa-server nav-icon"></i>
                                     <p>Servant's Prep</p>
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a href="{{ route('admin.books', 3) }}"
-                                   class="nav-link @if(!empty($submenu) && $submenu == '3') active @endif">
+                                <a href="{{ route('admin.books.index', 3) }}"
+                                   class="nav-link @if(($submenu ?? '') == '3') active @endif">
                                     <i class="fas fa-server nav-icon"></i>
                                     <p>Hymns of Praise</p>
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a href="{{ route('admin.books', 4) }}"
-                                   class="nav-link @if(!empty($submenu) && $submenu == '4') active @endif">
+                                <a href="{{ route('admin.books.index', 4) }}"
+                                   class="nav-link @if(($submenu ?? '') == '4') active @endif">
                                     <i class="fas fa-server nav-icon"></i>
                                     <p>Contemporary Issues</p>
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a href="{{ route('admin.books', 5) }}"
-                                   class="nav-link @if(!empty($submenu) && $submenu == '5') active @endif">
+                                <a href="{{ route('admin.books.index', 5) }}"
+                                   class="nav-link @if(($submenu ?? '') == '5') active @endif">
                                     <i class="fas fa-server nav-icon"></i>
                                     <p>Church Agape Sessions</p>
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a href="{{ route('admin.books', 6) }}"
-                                   class="nav-link @if(!empty($submenu) && $submenu == '6') active @endif">
+                                <a href="{{ route('admin.books.index', 6) }}"
+                                   class="nav-link @if(($submenu ?? '') == '6') active @endif">
                                     <i class="fas fa-server nav-icon"></i>
                                     <p>Spiritual Subjects</p>
                                 </a>
@@ -114,9 +114,39 @@
                         </ul>
                     </li>
                     <li class="nav-item">
-                        <a href="{{ route('admin.setting') }}" class="nav-link @if($menu == 'Setting') active @endif">
+                        <a href="{{ route('admin.years.index') }}" class="nav-link @if($menu == 'Years') active @endif">
+                            <i class="nav-icon fas fa-calendar"></i>
+                            <p>Years</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.coloring.index') }}" class="nav-link @if($menu == 'Coloring') active @endif">
+                            <i class="nav-icon fas fa-image"></i>
+                            <p>Coloring</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.songs.index') }}" class="nav-link @if($menu == 'Songs') active @endif">
+                            <i class="nav-icon fas fa-music"></i>
+                            <p>Songs</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.videos.index') }}" class="nav-link @if($menu == 'Videos') active @endif">
+                            <i class="nav-icon fas fa-video"></i>
+                            <p>Videos</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.sermonettes.index') }}" class="nav-link @if($menu == 'Sermonettes') active @endif">
+                            <i class="nav-icon fas fa-play-circle"></i>
+                            <p>Sermonettes</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.settings') }}" class="nav-link @if($menu == 'Settings') active @endif">
                             <i class="nav-icon fas fa-tools"></i>
-                            <p>Setting</p>
+                            <p>Settings</p>
                         </a>
                     </li>
                     <li class="nav-item">
@@ -168,12 +198,12 @@
         });
     });
 
-    @if ($info_message = session('info_message'))
-        toastr.success('{{ $info_message }}');
+    @if ($message = session('info_message'))
+        toastr.success('{{ $message }}');
     @endif
 
-    @if ($error_message = session('error_message'))
-        toastr.error('{{ $error_message }}');
+    @if ($message = session('error_message'))
+        toastr.error('{{ $message }}');
     @endif
 </script>
 

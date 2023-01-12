@@ -1,6 +1,9 @@
-@extends('admin.layout')
+@extends('admin.partials.layout')
 
-@section('title', 'Book List')
+@section('title', 'Books List')
+
+@section('style')
+@endsection
 
 @section('content')
 <!-- Content Wrapper. Contains page content -->
@@ -15,7 +18,7 @@
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="#">Home</a></li>
-                        <li class="breadcrumb-item active">Book</li>
+                        <li class="breadcrumb-item active">Books</li>
                     </ol>
                 </div><!-- /.col -->
             </div><!-- /.row -->
@@ -25,25 +28,16 @@
 
     <!-- Main content -->
     <section class="content">
-        @if($message = session('info_message'))
-            <div class="alert alert-info alert-dismissible">
-                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">x</button>
-                {!! $message !!}
-            </div>
-        @endif
-        @if($message = session('error_message'))
-            <div class="alert alert-danger alert-dismissible">
-                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">x</button>
-                {!! $message !!}
-            </div>
-        @endif
+
+        @include('admin.partials.messages')
+
         <div class="row">
             <div class="col-12">
                 <div class="card">
                     {{--<div class="card-header">
                         <div class="row">
                             <div class="col-md-12">
-                                <a href="{{ route('admin.add-book', $submenu) }}" class="btn btn-primary"><i class="fas fa-plus"></i> New Book</a>
+                                <a href="{{ route('admin.books.create', $submenu) }}" class="btn btn-primary"><i class="fas fa-plus"></i> New Book</a>
                             </div>
                         </div>
                     </div>--}}
@@ -71,8 +65,12 @@
                                         @endif
                                     </td>
                                     <td class="text-center">
-                                        <a class="btn btn-success ml-1 mb-1" href="{{ route('admin.update-book', $book['id']) }}"><i class="fas fa-edit"></i></a>
-                                        {{--<a class="btn btn-danger ml-1 mb-1" href="javascript:void(0);" onclick="deleteBook({{ $book['id'] }})"><i class="fas fa-trash"></i></a>--}}
+                                        <a class="btn btn-success ml-1 mb-1" href="{{ route('admin.books.edit', $book['id']) }}">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        {{--<a class="btn btn-danger ml-1 mb-1" href="javascript:void(0);" onclick="deleteBook({{ $book['id'] }})">
+                                            <i class="fas fa-trash"></i>
+                                        </a>--}}
                                     </td>
                                 </tr>
                             @endforeach
@@ -102,7 +100,7 @@
 
 {{--<div class="modal fade" id="deleteModal">
     <div class="modal-dialog">
-        <form action="{{ route('admin.delete-book') }}" method="POST">
+        <form action="{{ route('admin.books.destroy') }}" method="POST">
             @csrf
             <input type="hidden" name="book_id">
             <div class="modal-content">
@@ -130,9 +128,6 @@
     <!-- /.modal-dialog -->
 </div>
 <!-- /.modal -->--}}
-@endsection
-
-@section('style')
 @endsection
 
 @section('script')

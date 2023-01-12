@@ -13,17 +13,17 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', 'HomeController@index')->name('index');
-Route::get('index.html', 'HomeController@index')->name('index.html');
-Route::get('curriculum.html', 'HomeController@curriculum')->name('curriculum.html');
-Route::get('get-page', 'HomeController@getPage')->name('get-page');
+Route::get('/'                      , 'HomeController@index')->name('index');
+Route::get('index.html'             , 'HomeController@index')->name('index.html');
+Route::get('curriculum.html'        , 'HomeController@curriculum')->name('curriculum.html');
+Route::get('get-page'               , 'HomeController@getPage')->name('get-page');
 Route::get('spiritual-subjects.html', 'HomeController@spiritualSubjects')->name('spiritual-subjects.html');
-Route::get('search.html', 'HomeController@search')->name('search.html');
-Route::post('search.html', 'HomeController@postSearch');
-Route::get('contact-us.html', 'HomeController@contactUS')->name('contact-us.html');
-Route::post('contact-us.html', 'HomeController@postContactUS');
-Route::get('about-us.html', 'HomeController@aboutUS')->name('about-us.html');
-Route::post('subscribe', 'HomeController@subscribe')->name('subscribe');
+Route::get('search.html'            , 'HomeController@search')->name('search.html');
+Route::post('search.html'           , 'HomeController@postSearch');
+Route::get('contact-us.html'        , 'HomeController@contactUS')->name('contact-us.html');
+Route::post('contact-us.html'       , 'HomeController@postContactUS');
+Route::get('about-us.html'          , 'HomeController@aboutUS')->name('about-us.html');
+Route::post('subscribe'             , 'HomeController@subscribe')->name('subscribe');
 
 
 Route::group([
@@ -33,33 +33,42 @@ Route::group([
     Route::group([
         'middleware' => ['guest'],
     ], function() {
-        Route::get('login', 'AuthController@getLogin')->name('admin.login');
-        Route::post('login', 'AuthController@postLogin');
+        Route::get('login'                  , 'AuthController@getLogin')->name('admin.login');
+        Route::post('login'                 , 'AuthController@postLogin');
 
-        Route::get('forgot-password', 'AuthController@getForgot')->name('admin.forgot-password');
-        Route::post('forgot-password', 'AuthController@postForgot');
+        Route::get('forgot-password'        , 'AuthController@getForgot')->name('admin.forgot-password');
+        Route::post('forgot-password'       , 'AuthController@postForgot');
 
-        Route::get('reset-password/{name}', 'AuthController@getReset')->name('admin.reset-password');
-        Route::post('reset-password/{name}', 'AuthController@postReset');
+        Route::get('reset-password/{name}'  , 'AuthController@getReset')->name('admin.reset-password');
+        Route::post('reset-password/{name}' , 'AuthController@postReset');
     });
 
     Route::group([
         'middleware' => ['auth'],
     ], function() {
-        Route::get('/', 'HomeController@index')->name('admin');
+        Route::get('/', function() {
+            return redirect()->route('admin.books.index', 1);
+        })->name('admin');
 
-        Route::get('books/{category_id}', 'HomeController@index')->name('admin.books');
+        Route::get('books/{category_id}/list'   , 'BooksController@index')->name('admin.books.index');
+        Route::get('books/{category_id}/add'    , 'BooksController@create')->name('admin.books.create');
+        Route::post('books/{category_id}/add'   , 'BooksController@store');
+        Route::get('books/{book_id}/edit'       , 'BooksController@edit')->name('admin.books.edit');
+        Route::post('books/{book_id}/edit'      , 'BooksController@update');
+        Route::post('delete-book'               , 'BooksController@destroy')->name('admin.books.destroy');
 
-        //Route::get('add-book/{category_id}', 'HomeController@getAddBook')->name('admin.add-book');
-        //Route::post('add-book/{category_id}', 'HomeController@postAddBook');
+        Route::resources([
+            'years'         => 'YearsController',
+            'coloring'      => 'ColoringController',
+            'songs'         => 'SongsController',
+            'videos'        => 'VideosController',
+            'sermonettes'   => 'SermonettesController',
+        ], [
+            'as' => 'admin'
+        ]);
 
-        Route::get('update-book/{book_id}', 'HomeController@getUpdateBook')->name('admin.update-book');
-        Route::post('update-book/{book_id}', 'HomeController@postUpdateBook');
-
-        Route::post('delete-book', 'HomeController@deleteBook')->name('admin.delete-book');
-
-        Route::get('setting', 'HomeController@getSetting')->name('admin.setting');
-        Route::post('setting', 'HomeController@postSetting');
+        Route::get('settings' , 'HomeController@getSettings')->name('admin.settings');
+        Route::post('settings', 'HomeController@postSettings');
 
         Route::get('logout', function() {
             Auth::logout();
