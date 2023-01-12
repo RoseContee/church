@@ -25,28 +25,28 @@
 
     <!-- Main content -->
     <section class="content">
-        @if(session('info_message'))
+        @if($message = session('info_message'))
             <div class="alert alert-info alert-dismissible">
                 <button type="button" class="close" data-dismiss="alert" aria-hidden="true">x</button>
-                <?php echo session('info_message') ?>
+                {!! $message !!}
             </div>
         @endif
-        @if(session('error_message'))
+        @if($message = session('error_message'))
             <div class="alert alert-danger alert-dismissible">
                 <button type="button" class="close" data-dismiss="alert" aria-hidden="true">x</button>
-                <?php echo session('error_message') ?>
+                {!! $message !!}
             </div>
         @endif
         <div class="row">
             <div class="col-12">
                 <div class="card">
-                    <div class="card-header">
+                    {{--<div class="card-header">
                         <div class="row">
                             <div class="col-md-12">
                                 <a href="{{ route('admin.add-book', $submenu) }}" class="btn btn-primary"><i class="fas fa-plus"></i> New Book</a>
                             </div>
                         </div>
-                    </div>
+                    </div>--}}
                     <div class="card-body">
                         <table id="books" class="table table-bordered table-striped table-responsive">
                             <thead>
@@ -72,7 +72,7 @@
                                     </td>
                                     <td class="text-center">
                                         <a class="btn btn-success ml-1 mb-1" href="{{ route('admin.update-book', $book['id']) }}"><i class="fas fa-edit"></i></a>
-                                        <a class="btn btn-danger ml-1 mb-1" href="javascript:void(0);" onclick="deleteBook({{ $book['id'] }})"><i class="fas fa-trash"></i></a>
+                                        {{--<a class="btn btn-danger ml-1 mb-1" href="javascript:void(0);" onclick="deleteBook({{ $book['id'] }})"><i class="fas fa-trash"></i></a>--}}
                                     </td>
                                 </tr>
                             @endforeach
@@ -100,7 +100,7 @@
 </div>
 <!-- /.content-wrapper -->
 
-<div class="modal fade" id="deleteModal">
+{{--<div class="modal fade" id="deleteModal">
     <div class="modal-dialog">
         <form action="{{ route('admin.delete-book') }}" method="POST">
             @csrf
@@ -129,7 +129,7 @@
     </div>
     <!-- /.modal-dialog -->
 </div>
-<!-- /.modal -->
+<!-- /.modal -->--}}
 @endsection
 
 @section('style')
@@ -148,9 +148,9 @@
         });
     });
 
-    function deleteBook(book_id) {
+    /*function deleteBook(book_id) {
         $('[name=book_id]').val(book_id);
         $('#deleteModal').modal('show');
-    }
+    }*/
 </script>
 @endsection

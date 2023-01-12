@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Book;
 use App\Models\Curriculum;
 use App\Models\Setting;
-use App\User;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -53,6 +53,9 @@ class HomeController extends Controller
             'pdf' => ['required', 'file', 'mimetypes:application/pdf'],
             'title' => ['required'],
         ];
+        if ($request['e_book']) {
+            $rule['e_book'] = ['url'];
+        }
         $validator = Validator::make($request->all(), $rule);
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation');
@@ -92,16 +95,19 @@ class HomeController extends Controller
             return back()->with('error_message', 'Cannot find book data');
         }
         $rule = [
-            'title' => ['required'],
+            //'title' => ['required'],
         ];
-        if (!empty($request['pdf'])) {
+        if ($request['pdf']) {
             $rule['pdf'] = ['required', 'file', 'mimetypes:application/pdf'];
+        }
+        if ($request['e_book']) {
+            $rule['e_book'] = ['url'];
         }
         $validator = Validator::make($request->all(), $rule);
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation');
         }
-        $book['title'] = $request['title'];
+        //$book['title'] = $request['title'];
         $book['e_book'] = $request['e_book'];
         $book->save();
 
@@ -211,7 +217,7 @@ class HomeController extends Controller
         $pages = explode($PAGE_SEPARATOR, $content);
 
         Curriculum::where('book_id', $book_id)->delete();
-        //Year::where('book_id', $book_id)->delete();
+        ////Year::where('book_id', $book_id)->delete();
 
         $menu = $menu_temp = [];
         $menu_start = 0; $last_chapter = $last_section = -1;

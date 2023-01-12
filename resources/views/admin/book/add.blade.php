@@ -58,7 +58,7 @@
                                     </div>
                                 </div>
 
-                                <div class="row">
+                                {{--<div class="row">
                                     <label for="title" class="col-sm-2 control-label">Title: <span class="required">*</span></label>
 
                                     <div class="col-sm-9 @if ($errors->has('title')) has-error @endif">
@@ -66,7 +66,7 @@
                                                 value="{{ old('title', empty($book) ? '' : $book['title']) }}">
                                         @if ($errors->has('title'))<span class="w-100 ml-2 small error">{{ $errors->first('title') }}</span>@endif
                                     </div>
-                                </div>
+                                </div>--}}
 
                                 <div class="row">
                                     <label for="e_book" class="col-sm-2 control-label">E-Book: </label>
@@ -103,7 +103,7 @@
 
 @section('script')
     <script type="text/javascript">
-        $(".custom-file-input").on("change", function () {
+        /*$(".custom-file-input").on("change", function () {
             var title, fileName = $(this).val().split("\\").pop();
             if (fileName == '') {
                 fileName = 'Choose file';
@@ -119,6 +119,6 @@
             return string.toLowerCase().replace(/\b[a-z]/g, function(letter) {
                 return letter.toUpperCase();
             });
-        }
+        }*/
     </script>
 @endsection

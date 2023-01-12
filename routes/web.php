@@ -50,8 +50,8 @@ Route::group([
 
         Route::get('books/{category_id}', 'HomeController@index')->name('admin.books');
 
-        Route::get('add-book/{category_id}', 'HomeController@getAddBook')->name('admin.add-book');
-        Route::post('add-book/{category_id}', 'HomeController@postAddBook');
+        //Route::get('add-book/{category_id}', 'HomeController@getAddBook')->name('admin.add-book');
+        //Route::post('add-book/{category_id}', 'HomeController@postAddBook');
 
         Route::get('update-book/{book_id}', 'HomeController@getUpdateBook')->name('admin.update-book');
         Route::post('update-book/{book_id}', 'HomeController@postUpdateBook');
