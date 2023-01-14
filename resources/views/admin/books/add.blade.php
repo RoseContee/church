@@ -62,8 +62,8 @@
                                     <label for="title" class="col-sm-2 control-label">Title: <span class="required">*</span></label>
 
                                     <div class="col-sm-9 @error('title') has-error @enderror">
-                                        <input type="text" name="title" id="title" class="form-control" placeholder="Book title" required
-                                                value="{{ old('title', empty($book) ? '' : $book['title']) }}">
+                                        <input type="text" name="title" id="title" class="form-control" required
+                                                value="{{ old('title', $book['title'] ?? '') }}" placeholder="Book title">
                                         @error('title')
                                             <span class="w-100 ml-2 small error">{{ $message }}</span>
                                         @enderror
@@ -74,8 +74,8 @@
                                     <label for="e_book" class="col-sm-2 control-label">E-Book: </label>
 
                                     <div class="col-sm-9 @error('e_book') has-error @enderror">
-                                        <input type="url" name="e_book" id="e_book" class="form-control" placeholder="E-Book link"
-                                                value="{{ old('e_book', empty($book) ? '' : $book['e_book']) }}">
+                                        <input type="url" name="e_book" id="e_book" class="form-control"
+                                                value="{{ old('e_book', $book['e_book'] ?? '') }}" placeholder="E-Book link">
                                         @error('e_book')
                                             <span class="w-100 ml-2 small error">{{ $message }}</span>
                                         @enderror
@@ -85,8 +85,8 @@
                         </div>
                         <!-- /.card-body -->
                         <div class="card-footer">
-                            <button type="submit" class="btn btn-primary mr-2">Save</button>
-                            <a href="{{ route('admin.books.index', $submenu) }}" class="btn btn-danger mr-2">Cancel</a>
+                            <button type="submit" class="btn btn-sm btn-primary mr-2">Save</button>
+                            <a href="{{ route('admin.books.index', $submenu) }}" class="btn btn-sm btn-danger">Cancel</a>
                         </div>
                         <!-- /.card-footer -->
                     </form>
@@ -104,22 +104,24 @@
 
 @section('script')
     <script type="text/javascript">
-        /*$(".custom-file-input").on("change", function () {
-            var title, fileName = $(this).val().split("\\").pop();
-            if (fileName == '') {
-                fileName = 'Choose file';
-                title = '';
-            } else {
-                title = ucword(fileName.split('.')[0].split('_').join(' '));
-            }
-            $(this).siblings(".custom-file-label").html(fileName);
-            $('#title').val(title);
-        });
+        /*$(function() {
+            $(".custom-file-input").on("change", function () {
+                var title, fileName = $(this).val().split("\\").pop()
+                if (fileName == '') {
+                    fileName = 'Choose file'
+                    title = ''
+                } else {
+                    title = ucword(fileName.split('.')[0].split('_').join(' '))
+                }
+                $(this).siblings(".custom-file-label").html(fileName)
+                $('#title').val(title)
+            })
+        })
 
         function ucword(string) {
             return string.toLowerCase().replace(/\b[a-z]/g, function(letter) {
-                return letter.toUpperCase();
-            });
+                return letter.toUpperCase()
+            })
         }*/
     </script>
 @endsection

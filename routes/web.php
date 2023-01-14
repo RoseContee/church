@@ -55,7 +55,26 @@ Route::group([
         Route::post('books/{category_id}/add'   , 'BooksController@store');
         Route::get('books/{book_id}/edit'       , 'BooksController@edit')->name('admin.books.edit');
         Route::post('books/{book_id}/edit'      , 'BooksController@update');
-        Route::post('delete-book'               , 'BooksController@destroy')->name('admin.books.destroy');
+
+        Route::get('years/download'             , 'YearsController@download')->name('admin.years.download');
+        Route::get('years/upload'               , 'YearsController@uploadForm')->name('admin.years.upload');
+        Route::post('years/upload'              , 'YearsController@upload');
+
+        Route::get('coloring/download'          , 'ColoringController@download')->name('admin.coloring.download');
+        Route::get('coloring/upload'            , 'ColoringController@uploadForm')->name('admin.coloring.upload');
+        Route::post('coloring/upload'           , 'ColoringController@upload');
+
+        Route::get('songs/download'             , 'SongsController@download')->name('admin.songs.download');
+        Route::get('songs/upload'               , 'SongsController@uploadForm')->name('admin.songs.upload');
+        Route::post('songs/upload'              , 'SongsController@upload');
+
+        Route::get('videos/download'            , 'VideosController@download')->name('admin.videos.download');
+        Route::get('videos/upload'              , 'VideosController@uploadForm')->name('admin.videos.upload');
+        Route::post('videos/upload'             , 'VideosController@upload');
+
+        Route::get('sermonettes/download'       , 'SermonettesController@download')->name('admin.sermonettes.download');
+        Route::get('sermonettes/upload'         , 'SermonettesController@uploadForm')->name('admin.sermonettes.upload');
+        Route::post('sermonettes/upload'        , 'SermonettesController@upload');
 
         Route::resources([
             'years'         => 'YearsController',
@@ -67,8 +86,8 @@ Route::group([
             'as' => 'admin'
         ]);
 
-        Route::get('settings' , 'HomeController@getSettings')->name('admin.settings');
-        Route::post('settings', 'HomeController@postSettings');
+        Route::get('settings'       , 'HomeController@getSettings')->name('admin.settings');
+        Route::post('settings'      , 'HomeController@postSettings');
 
         Route::get('logout', function() {
             Auth::logout();

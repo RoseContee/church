@@ -3,9 +3,209 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Book;
+use App\Models\Song;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\View;
 
 class SongsController extends Controller
 {
-    //
+    public function __construct() {
+        View::share('menu', 'Songs');
+    }
+
+    public function index() {
+        $songs = Song::with(['book'])
+            ->has('book')
+            ->orderBy('book_id')
+            ->get();
+        return view('admin.songs.index', [
+            'songs' => $songs,
+        ]);
+    }
+
+    public function download() {
+        $songs = Song::with(['book'])
+            ->has('book')
+            ->orderBy('book_id')
+            ->get();
+        $callback = function() use($songs) {
+            $file = fopen('php://output', 'w');
+            fputcsv($file, [
+                'Book', 'Chapter', 'Section', 'Lesson', 'Title', 'Link',
+            ]);
+            foreach ($songs as $song) {
+                fputcsv($file, [
+                    $song['book']['title'],
+                    $song['chapter'],
+                    $song['section'],
+                    $song['lesson'],
+                    $song['title'],
+                    $song['link'],
+                ]);
+            }
+            fclose($file);
+        };
+        $date = date('Y-m-d');
+        $fileName = "songs-$date.csv";
+        return response()->stream($callback, 200, [
+            'Content-type'        => 'text/csv',
+            'Content-Disposition' => "attachment; filename=$fileName",
+            'Pragma'              => 'no-cache',
+            'Cache-Control'       => 'must-revalidate, post-check=0, pre-check=0',
+            'Expires'             => '0'
+        ]);
+    }
+
+    public function uploadForm() {
+        return view('admin.upload-csv', [
+            'url'        => route('admin.songs.upload'),
+            'cancel_url' => route('admin.songs.index'),
+        ]);
+    }
+
+    public function upload(Request $request) {
+        $rule = [
+            'csv' => ['required', 'file', 'mimetypes:text/plain'],
+        ];
+        $validator = Validator::make($request->all(), $rule);
+        if ($validator->fails()) {
+            return back()->withErrors($validator)->with('error_message', 'Make sure all validation rules.');
+        }
+        $books = Book::pluck('id', 'title');
+        try {
+            DB::beginTransaction();
+            $ids = [];
+            $i = 0; $error = false;
+            $csv = $request->file('csv');
+            $filepath = $csv->getRealPath();
+            $csv_file = fopen($filepath, 'r');
+            while (($row = fgetcsv($csv_file)) !== FALSE) {
+                if (count($row) != 6) {
+                    $error = true; break;
+                }
+                if ($i++ == 0
+                    && !strcasecmp($row[0], 'Book')
+                    && !strcasecmp($row[1], 'Chapter')
+                    && !strcasecmp($row[2], 'Section')
+                    && !strcasecmp($row[3], 'Lesson')
+                    && !strcasecmp($row[4], 'Title')
+                    && !strcasecmp($row[5], 'Link')
+                ) continue;
+                if (empty($books[$row[0]]) || filter_var($row[5], FILTER_VALIDATE_URL) === false) {
+                    $error = true; break;
+                }
+                $book_id = $books[$row[0]]; $chapter = $row[1]; $section = $row[2];
+                $lesson = $row[3]; $title = $row[4]; $link = $row[5];
+                $song = Song::where('book_id', $book_id)
+                    ->where('chapter', $chapter)
+                    ->where('section', $section)
+                    ->where('lesson', $lesson)
+                    ->first();
+                if ($song) {
+                    $song['title'] = $title;
+                    $song['link']  = $link;
+                    $song->save();
+                } else {
+                    $song = Song::create([
+                        'book_id'   => $book_id,
+                        'chapter'   => $chapter,
+                        'section'   => $section,
+                        'lesson'    => $lesson,
+                        'title'     => $title,
+                        'link'      => $link,
+                    ]);
+                }
+                $ids[] = $song['id'];
+            }
+            fclose($csv_file);
+            if ($error) {
+                DB::rollBack();
+                return back()->with('error_message', 'Invalid csv file format.');
+            }
+            Song::whereNotIn('id', $ids)->delete();
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->with('error_message', 'Something went wrong.');
+        }
+        return redirect()->route('admin.songs.index')->with('success_message', 'Songs has been updated!');
+    }
+
+    public function create() {
+        $books = Book::get(['id', 'title']);
+        return view('admin.songs.add', [
+            'books' => $books,
+        ]);
+    }
+
+    public function store(Request $request) {
+        $rule = [
+            'book'      => ['required', 'exists:books,id'],
+            'chapter'   => ['nullable'],
+            'section'   => ['nullable'],
+            'lesson'    => ['required'],
+            'title'     => ['required'],
+            'link'      => ['required'],
+        ];
+        $validator = Validator::make($request->all(), $rule);
+        if ($validator->fails()) {
+            return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
+        }
+        $song               = new Song();
+        $song['book_id']    = $request['book'];
+        $song['chapter']    = $request['chapter'];
+        $song['section']    = $request['section'];
+        $song['lesson']     = $request['lesson'];
+        $song['title']      = $request['title'];
+        $song['link']       = $request['link'];
+        $song->save();
+        return redirect()->route('admin.songs.index')->with('success_message', 'Successfully added!');
+    }
+
+    public function edit($id) {
+        $song = Song::find($id);
+        if (!$song) {
+            return back()->with('error_message', 'Cannot find song information.');
+        }
+        return view('admin.songs.add', [
+            'song' => $song,
+        ]);
+    }
+
+    public function update(Request $request, $id) {
+        $song = Song::find($id);
+        if (!$song) {
+            return back()->with('error_message', 'Cannot find song information.');
+        }
+        $rule = [
+            'chapter'   => ['nullable'],
+            'section'   => ['nullable'],
+            'lesson'    => ['required'],
+            'title'     => ['required'],
+            'link'      => ['required'],
+        ];
+        $validator = Validator::make($request->all(), $rule);
+        if ($validator->fails()) {
+            return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
+        }
+        $song['chapter']    = $request['chapter'];
+        $song['section']    = $request['section'];
+        $song['lesson']     = $request['lesson'];
+        $song['title']      = $request['title'];
+        $song['link']       = $request['link'];
+        $song->save();
+        return back()->with('success_message', 'Successfully updated!');
+    }
+
+    public function destroy($id) {
+        $song = Song::find($id);
+        if (!$song) {
+            return back()->with('error_message', 'Cannot find song information.');
+        }
+        $song->delete();
+        return back()->with('info_message', 'Successfully deleted!');
+    }
 }

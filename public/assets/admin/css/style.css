@@ -20,7 +20,9 @@
     padding-left: 1.5rem;
 }
 
-.has-error input.form-control, .has-error select.form-control, .has-error .input-group-append.input-group-text {
+.has-error input.form-control,
+.has-error select.form-control,
+.has-error .input-group-append.input-group-text {
     border-color: #ef4605;
 }
 

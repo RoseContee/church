@@ -22,10 +22,10 @@ class BooksController extends Controller
 
     public function index($category_id = 1) {
         if ($category_id < 1 || $category_id > 6) {
-            return back()->with('error_message', 'Cannot find book category');
+            return back()->with('error_message', 'Cannot find book category.');
         }
         $books = Book::where('category_id', $category_id)->get();
-        return view('admin.books.index')->with([
+        return view('admin.books.index', [
             'submenu'   => $category_id,
             'books'     => $books,
             'category'  => $this->categories[$category_id],
@@ -34,9 +34,9 @@ class BooksController extends Controller
 
     public function create($category_id) {
         if ($category_id < 1 || $category_id > 6) {
-            return back()->with('error_message', 'Cannot find book category');
+            return back()->with('error_message', 'Cannot find book category.');
         }
-        return view('admin.books.add')->with([
+        return view('admin.books.add', [
             'submenu'  => $category_id,
             'category' => $this->categories[$category_id],
         ]);
@@ -44,7 +44,7 @@ class BooksController extends Controller
 
     public function store($category_id, Request $request) {
         if ($category_id < 1 || $category_id > 6) {
-            return back()->with('error_message', 'Cannot find book category');
+            return back()->with('error_message', 'Cannot find book category.');
         }
         $rule = [
             'pdf'   => ['required', 'file', 'mimetypes:application/pdf'],
@@ -55,7 +55,7 @@ class BooksController extends Controller
         }
         $validator = Validator::make($request->all(), $rule);
         if ($validator->fails()) {
-            return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation');
+            return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
         $file = $request->file('pdf');
         $filename = $file->getClientOriginalName();
@@ -71,15 +71,15 @@ class BooksController extends Controller
 
         $this->parsePDF($book['id'], $filename, $book['title']);
 
-        return redirect()->route('admin.books.index', $category_id)->with('info_message', 'Successfully added');
+        return redirect()->route('admin.books.index', $category_id)->with('success_message', 'Successfully added!');
     }
 
     public function edit($book_id) {
         $book = Book::find($book_id);
         if (empty($book)) {
-            return back()->with('error_message', 'Cannot find book data');
+            return back()->with('error_message', 'Cannot find book data.');
         }
-        return view('admin.books.add')->with([
+        return view('admin.books.add', [
             'submenu'   => $book['category_id'],
             'book'      => $book,
         ]);
@@ -88,7 +88,7 @@ class BooksController extends Controller
     public function update($book_id, Request $request) {
         $book = Book::find($book_id);
         if (empty($book)) {
-            return back()->with('error_message', 'Cannot find book data');
+            return back()->with('error_message', 'Cannot find book data.');
         }
         $rule = [
             //'title' => ['required'],
@@ -101,7 +101,7 @@ class BooksController extends Controller
         }
         $validator = Validator::make($request->all(), $rule);
         if ($validator->fails()) {
-            return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation');
+            return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
         //$book['title'] = $request['title'];
         $book['e_book'] = $request['e_book'];
@@ -111,7 +111,7 @@ class BooksController extends Controller
             $file = $request->file('pdf');
             $filename = $file->getClientOriginalName();
             if (!($filename = Storage::putFileAs('pdfs', $file, $filename))) {
-                return back()->withInput()->with('error_message', 'Cannot upload file');
+                return back()->withInput()->with('error_message', 'Cannot upload file.');
             }
             if ($book['pdf'] != $filename) {
                 unlink(public_path().'/uploads/'.$book['pdf']);
@@ -121,14 +121,14 @@ class BooksController extends Controller
 
             $this->parsePDF($book['id'], $filename, $book['title']);
         }
-        return redirect()->route('admin.books.index', $book['category_id'])->with('info_message', 'Successfully updated');
+        return redirect()->route('admin.books.index', $book['category_id'])->with('success_message', 'Successfully updated!');
     }
 
     public function destroy(Request $request) {
         $book_id = $request['book_id'];
         Book::where('id', $book_id)->delete();
         Curriculum::where('book_id', $book_id)->delete();
-        return back()->with('info_message', 'Successfully deleted');
+        return back()->with('info_message', 'Successfully deleted!');
     }
 
     private function parsePDF($book_id, $file, $title) {

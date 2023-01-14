@@ -3,9 +3,209 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Book;
+use App\Models\Video;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\View;
 
 class VideosController extends Controller
 {
-    //
+    public function __construct() {
+        View::share('menu', 'Videos');
+    }
+
+    public function index() {
+        $videos = Video::with(['book'])
+            ->has('book')
+            ->orderBy('book_id')
+            ->get();
+        return view('admin.videos.index', [
+            'videos' => $videos,
+        ]);
+    }
+
+    public function download() {
+        $videos = Video::with(['book'])
+            ->has('book')
+            ->orderBy('book_id')
+            ->get();
+        $callback = function() use($videos) {
+            $file = fopen('php://output', 'w');
+            fputcsv($file, [
+                'Book', 'Chapter', 'Section', 'Lesson', 'Title', 'Link',
+            ]);
+            foreach ($videos as $video) {
+                fputcsv($file, [
+                    $video['book']['title'],
+                    $video['chapter'],
+                    $video['section'],
+                    $video['lesson'],
+                    $video['title'],
+                    $video['link'],
+                ]);
+            }
+            fclose($file);
+        };
+        $date = date('Y-m-d');
+        $fileName = "videos-$date.csv";
+        return response()->stream($callback, 200, [
+            'Content-type'        => 'text/csv',
+            'Content-Disposition' => "attachment; filename=$fileName",
+            'Pragma'              => 'no-cache',
+            'Cache-Control'       => 'must-revalidate, post-check=0, pre-check=0',
+            'Expires'             => '0'
+        ]);
+    }
+
+    public function uploadForm() {
+        return view('admin.upload-csv', [
+            'url'        => route('admin.videos.upload'),
+            'cancel_url' => route('admin.videos.index'),
+        ]);
+    }
+
+    public function upload(Request $request) {
+        $rule = [
+            'csv' => ['required', 'file', 'mimetypes:text/plain'],
+        ];
+        $validator = Validator::make($request->all(), $rule);
+        if ($validator->fails()) {
+            return back()->withErrors($validator)->with('error_message', 'Make sure all validation rules.');
+        }
+        $books = Book::pluck('id', 'title');
+        try {
+            DB::beginTransaction();
+            $ids = [];
+            $i = 0; $error = false;
+            $csv = $request->file('csv');
+            $filepath = $csv->getRealPath();
+            $csv_file = fopen($filepath, 'r');
+            while (($row = fgetcsv($csv_file)) !== FALSE) {
+                if (count($row) != 6) {
+                    $error = true; break;
+                }
+                if ($i++ == 0
+                    && !strcasecmp($row[0], 'Book')
+                    && !strcasecmp($row[1], 'Chapter')
+                    && !strcasecmp($row[2], 'Section')
+                    && !strcasecmp($row[3], 'Lesson')
+                    && !strcasecmp($row[4], 'Title')
+                    && !strcasecmp($row[5], 'Link')
+                ) continue;
+                if (empty($books[$row[0]]) || filter_var($row[5], FILTER_VALIDATE_URL) === false) {
+                    $error = true; break;
+                }
+                $book_id = $books[$row[0]]; $chapter = $row[1]; $section = $row[2];
+                $lesson = $row[3]; $title = $row[4]; $link = $row[5];
+                $video = Video::where('book_id', $book_id)
+                    ->where('chapter', $chapter)
+                    ->where('section', $section)
+                    ->where('lesson', $lesson)
+                    ->first();
+                if ($video) {
+                    $video['title'] = $title;
+                    $video['link']  = $link;
+                    $video->save();
+                } else {
+                    $video = Video::create([
+                        'book_id'   => $book_id,
+                        'chapter'   => $chapter,
+                        'section'   => $section,
+                        'lesson'    => $lesson,
+                        'title'     => $title,
+                        'link'      => $link,
+                    ]);
+                }
+                $ids[] = $video['id'];
+            }
+            fclose($csv_file);
+            if ($error) {
+                DB::rollBack();
+                return back()->with('error_message', 'Invalid csv file format.');
+            }
+            Video::whereNotIn('id', $ids)->delete();
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->with('error_message', 'Something went wrong.');
+        }
+        return redirect()->route('admin.videos.index')->with('success_message', 'Videos has been updated!');
+    }
+
+    public function create() {
+        $books = Book::get(['id', 'title']);
+        return view('admin.videos.add', [
+            'books' => $books,
+        ]);
+    }
+
+    public function store(Request $request) {
+        $rule = [
+            'book'      => ['required', 'exists:books,id'],
+            'chapter'   => ['nullable'],
+            'section'   => ['nullable'],
+            'lesson'    => ['required'],
+            'title'     => ['required'],
+            'link'      => ['required'],
+        ];
+        $validator = Validator::make($request->all(), $rule);
+        if ($validator->fails()) {
+            return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
+        }
+        $video              = new Video();
+        $video['book_id']   = $request['book'];
+        $video['chapter']   = $request['chapter'];
+        $video['section']   = $request['section'];
+        $video['lesson']    = $request['lesson'];
+        $video['title']     = $request['title'];
+        $video['link']      = $request['link'];
+        $video->save();
+        return redirect()->route('admin.videos.index')->with('success_message', 'Successfully added!');
+    }
+
+    public function edit($id) {
+        $video = Video::find($id);
+        if (!$video) {
+            return back()->with('error_message', 'Cannot find video information.');
+        }
+        return view('admin.videos.add', [
+            'video' => $video,
+        ]);
+    }
+
+    public function update(Request $request, $id) {
+        $video = Video::find($id);
+        if (!$video) {
+            return back()->with('error_message', 'Cannot find video information.');
+        }
+        $rule = [
+            'chapter'   => ['nullable'],
+            'section'   => ['nullable'],
+            'lesson'    => ['required'],
+            'title'     => ['required'],
+            'link'      => ['required'],
+        ];
+        $validator = Validator::make($request->all(), $rule);
+        if ($validator->fails()) {
+            return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
+        }
+        $video['chapter']   = $request['chapter'];
+        $video['section']   = $request['section'];
+        $video['lesson']    = $request['lesson'];
+        $video['title']     = $request['title'];
+        $video['link']      = $request['link'];
+        $video->save();
+        return back()->with('success_message', 'Successfully updated!');
+    }
+
+    public function destroy($id) {
+        $video = Video::find($id);
+        if (!$video) {
+            return back()->with('error_message', 'Cannot find video information.');
+        }
+        $video->delete();
+        return back()->with('info_message', 'Successfully deleted!');
+    }
 }

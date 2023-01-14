@@ -195,15 +195,15 @@
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
-        });
-    });
+        })
+    })
 
     @if ($message = session('info_message'))
-        toastr.success('{{ $message }}');
+        toastr.success('{{ $message }}')
     @endif
 
     @if ($message = session('error_message'))
-        toastr.error('{{ $message }}');
+        toastr.error('{{ $message }}')
     @endif
 </script>
 

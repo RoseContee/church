@@ -36,7 +36,7 @@
                 <div class="card">
                     {{--<div class="card-header">
                         <div class="row">
-                            <div class="col-md-12">
+                            <div class="col-12">
                                 <a href="{{ route('admin.books.create', $submenu) }}" class="btn btn-primary"><i class="fas fa-plus"></i> New Book</a>
                             </div>
                         </div>
@@ -49,14 +49,13 @@
                                 <th>Title</th>
                                 <th>PDF</th>
                                 <th>e-book</th>
-                                <th style="width: 100px">Action</th>
+                                <th style="width: 80px">Action</th>
                             </tr>
                             </thead>
                             <tbody>
-                            <?php $index = 1; ?>
-                            @foreach ($books as $book)
+                            @foreach ($books as $index => $book)
                                 <tr>
-                                    <td>{{ $index++ }}</td>
+                                    <td>{{ ++$index }}</td>
                                     <td>{{ $book['title'] }}</td>
                                     <td><a href="{{ asset('public/uploads/'.$book['pdf']) }}" target="_blank">PDF</a></td>
                                     <td>
@@ -65,10 +64,10 @@
                                         @endif
                                     </td>
                                     <td class="text-center">
-                                        <a class="btn btn-success ml-1 mb-1" href="{{ route('admin.books.edit', $book['id']) }}">
+                                        <a class="btn btn-success btn-sm" href="{{ route('admin.books.edit', $book['id']) }}">
                                             <i class="fas fa-edit"></i>
                                         </a>
-                                        {{--<a class="btn btn-danger ml-1 mb-1" href="javascript:void(0);" onclick="deleteBook({{ $book['id'] }})">
+                                        {{--<a class="btn btn-danger btn-sm" href="javascript:void(0);" onclick="deleteBook({{ $book['id'] }})">
                                             <i class="fas fa-trash"></i>
                                         </a>--}}
                                     </td>
@@ -100,9 +99,9 @@
 
 {{--<div class="modal fade" id="deleteModal">
     <div class="modal-dialog">
-        <form action="{{ route('admin.books.destroy') }}" method="POST">
+        <form action="" method="POST">
+            @method('DELETE')
             @csrf
-            <input type="hidden" name="book_id">
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title">Delete Book</h4>
@@ -140,12 +139,15 @@
                 { "searchable": false, "targets": [2, 3, 4] }
             ],
             "lengthMenu": [[50, 100, 200, 500], [50, 100, 200, 500]]
-        });
-    });
+        })
 
-    /*function deleteBook(book_id) {
-        $('[name=book_id]').val(book_id);
-        $('#deleteModal').modal('show');
-    }*/
+        $('#deleteModal').on('hide.bs.modal', function() {
+            $(this).find('form').attr('action', '')
+        })
+    })
+
+    {{--function deleteBook(book_id) {
+        $('#deleteModal').modal('show').find('form').attr('action', '{{ url('/admin/books') }}/' + id)
+    }--}}
 </script>
 @endsection
