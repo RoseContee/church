@@ -56,7 +56,7 @@ CREATE TABLE `colorings` (
   `book_id` int(11) NOT NULL,
   `chapter` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `section` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `lesson` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `lesson` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `page` int(11) NOT NULL,
   `real_page` varchar(5) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
@@ -209,7 +209,7 @@ CREATE TABLE `songs` (
   `book_id` int(11) NOT NULL,
   `chapter` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `section` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `lesson` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `lesson` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
   `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `link` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
@@ -269,7 +269,7 @@ CREATE TABLE `videos` (
   `book_id` int(11) NOT NULL,
   `chapter` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `section` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `lesson` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT '',
+  `lesson` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
   `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `link` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
@@ -325,4 +325,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2023-01-14 23:29:27
+-- Dump completed on 2023-01-15  0:03:54

@@ -18,7 +18,7 @@ class CreateColoringsTable extends Migration
             $table->integer('book_id');
             $table->string('chapter')->nullable();
             $table->string('section')->nullable();
-            $table->string('lesson')->nullable();
+            $table->string('lesson');
             $table->integer('page');
             $table->string('real_page', 5)->nullable();
             $table->timestamps();

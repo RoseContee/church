@@ -99,15 +99,15 @@ class ColoringController extends Controller
                 if (empty($books[$row[0]]) || is_int($row[4])) {
                     $error = true; break;
                 }
-                $book_id = $books[$row[0]]; $chapter = $row[1]; $section = $row[2];
+                $book_id = $books[$row[0]]; $chapter = $row[1] ?: null; $section = $row[2] ?: null;
                 $lesson = $row[3]; $page = $row[4]; $real_page = $row[5];
                 $coloring = Coloring::where('book_id', $book_id)
                     ->where('chapter', $chapter)
                     ->where('section', $section)
                     ->where('lesson', $lesson)
+                    ->where('page', $page)
                     ->first();
                 if ($coloring) {
-                    $coloring['page'] = $page;
                     $coloring['real_page'] = $real_page;
                     $coloring->save();
                 } else {

@@ -18,7 +18,7 @@ class CreateSongsTable extends Migration
             $table->integer('book_id');
             $table->string('chapter')->nullable();
             $table->string('section')->nullable();
-            $table->string('lesson')->nullable();
+            $table->string('lesson');
             $table->string('title');
             $table->string('link');
             $table->timestamps();

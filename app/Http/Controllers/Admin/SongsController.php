@@ -97,7 +97,7 @@ class SongsController extends Controller
                 if (empty($books[$row[0]]) || filter_var($row[5], FILTER_VALIDATE_URL) === false) {
                     $error = true; break;
                 }
-                $book_id = $books[$row[0]]; $chapter = $row[1]; $section = $row[2];
+                $book_id = $books[$row[0]]; $chapter = $row[1] ?: null; $section = $row[2] ?: null;
                 $lesson = $row[3]; $title = $row[4]; $link = $row[5];
                 $song = Song::where('book_id', $book_id)
                     ->where('chapter', $chapter)
