@@ -10,21 +10,20 @@ class Setting extends Model
         'meta_key', 'meta_value',
     ];
 
-    public static function getSetting($key = null)
+    public static function getSetting($key = null, $value = null)
     {
         if (is_array($key)) {
-            $setting = self::whereIn('meta_key', $key)->get();
+            $setting = self::whereIn('meta_key', $key)->pluck('meta_value', 'meta_key');
+            foreach ($key as $k) {
+                $setting[$k] = $setting[$k] ?? null;
+            }
         } else if (gettype($key) == 'string') {
             $setting = self::where('meta_key', $key)->first();
-            return $setting['meta_value'];
+            return $setting['meta_value'] ?? $value;
         } else {
-            $setting = self::get();
+            $setting = self::pluck('meta_value', 'meta_key');
         }
-        $result = [];
-        foreach ($setting as $s) {
-            $result[$s['meta_key']] = $s['meta_value'];
-        }
-        return $result;
+        return $setting;
     }
 
     public static function saveSetting($setting, $value = null)

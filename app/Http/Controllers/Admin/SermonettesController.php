@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Sermonette;
+use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -91,6 +92,7 @@ class SermonettesController extends Controller
                 DB::rollBack();
                 return back()->with('error_message', 'Invalid csv file format.');
             }
+            Setting::saveSetting('sermonettes_update', date('Y-m-d H:i:s'));
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
@@ -116,6 +118,7 @@ class SermonettesController extends Controller
         $sermonette['title'] = $request['title'];
         $sermonette['link']  = $request['link'];
         $sermonette->save();
+        Setting::saveSetting('sermonettes_update', date('Y-m-d H:i:s'));
         return redirect()->route('admin.sermonettes.index')->with('success_message', 'Successfully saved!');
     }
 
@@ -148,6 +151,7 @@ class SermonettesController extends Controller
             $sermonette['title'] = $request['title'];
             $sermonette['link']  = $request['link'];
             $sermonette->save();
+            Setting::saveSetting('sermonettes_update', date('Y-m-d H:i:s'));
         }
         return back()->with('success_message', 'Successfully updated!');
     }

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Book;
 use App\Models\Coloring;
+use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -128,6 +129,7 @@ class ColoringController extends Controller
                 return back()->with('error_message', 'Invalid csv file format.');
             }
             Coloring::whereNotIn('id', $ids)->delete();
+            Setting::saveSetting('coloring_update', date('Y-m-d H:i:s'));
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
@@ -164,6 +166,7 @@ class ColoringController extends Controller
         $coloring['page']       = $request['page'];
         $coloring['real_page']  = $request['pdf_page'];
         $coloring->save();
+        Setting::saveSetting('coloring_update', date('Y-m-d H:i:s'));
         return redirect()->route('admin.coloring.index')->with('success_message', 'Successfully added!');
     }
 
@@ -205,6 +208,7 @@ class ColoringController extends Controller
             $coloring['page']       = $request['page'];
             $coloring['real_page']  = $request['pdf_page'];
             $coloring->save();
+            Setting::saveSetting('coloring_update', date('Y-m-d H:i:s'));
         }
         return back()->with('success_message', 'Successfully updated!');
     }

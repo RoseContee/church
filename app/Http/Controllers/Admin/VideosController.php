@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Book;
+use App\Models\Setting;
 use App\Models\Video;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -126,6 +127,7 @@ class VideosController extends Controller
                 return back()->with('error_message', 'Invalid csv file format.');
             }
             Video::whereNotIn('id', $ids)->delete();
+            Setting::saveSetting('videos_update', date('Y-m-d H:i:s'));
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
@@ -162,6 +164,7 @@ class VideosController extends Controller
         $video['title']     = $request['title'];
         $video['link']      = $request['link'];
         $video->save();
+        Setting::saveSetting('videos_update', date('Y-m-d H:i:s'));
         return redirect()->route('admin.videos.index')->with('success_message', 'Successfully added!');
     }
 
@@ -203,6 +206,7 @@ class VideosController extends Controller
             $video['title'] = $request['title'];
             $video['link'] = $request['link'];
             $video->save();
+            Setting::saveSetting('videos_update', date('Y-m-d H:i:s'));
         }
         return back()->with('success_message', 'Successfully updated!');
     }

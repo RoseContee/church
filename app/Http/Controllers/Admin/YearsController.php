@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Book;
+use App\Models\Setting;
 use App\Models\Year;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -114,6 +115,7 @@ class YearsController extends Controller
                 DB::rollBack();
                 return back()->with('error_message', 'Invalid csv file format.');
             }
+            Setting::saveSetting('years_update', date('Y-m-d H:i:s'));
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
@@ -149,6 +151,7 @@ class YearsController extends Controller
         $year['years']   = ','.implode(',', $years).',';
         $year['page']    = $request['page'];
         $year->save();
+        Setting::saveSetting('years_update', date('Y-m-d H:i:s'));
         return redirect()->route('admin.years.index')->with('success_message', 'Successfully added!');
     }
 
@@ -187,6 +190,7 @@ class YearsController extends Controller
             $year['years']  = $years;
             $year['page']   = $request['page'];
             $year->save();
+            Setting::saveSetting('years_update', date('Y-m-d H:i:s'));
         }
         return back()->with('success_message', 'Successfully updated!');
     }

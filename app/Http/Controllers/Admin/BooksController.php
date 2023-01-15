@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Book;
 use App\Models\Curriculum;
+use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
@@ -68,9 +69,8 @@ class BooksController extends Controller
         $book['pdf']         = $filename;
         $book['e_book']      = $request['e_book'];
         $book->save();
-
         $this->parsePDF($book['id'], $filename, $book['title']);
-
+        Setting::saveSetting('books_update', date('Y-m-d H:i:s'));
         return redirect()->route('admin.books.index', $category_id)->with('success_message', 'Successfully added!');
     }
 
@@ -103,10 +103,13 @@ class BooksController extends Controller
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
-        //$book['title'] = $request['title'];
+        $updated = false;
+        /*if ($book['title'] != $request['title']) {
+            $book['title'] = $request['title'];
+            $updated = true;
+        }*/
         $book['e_book'] = $request['e_book'];
         $book->save();
-
         if ($request->hasFile('pdf')) {
             $file = $request->file('pdf');
             $filename = $file->getClientOriginalName();
@@ -118,8 +121,11 @@ class BooksController extends Controller
             }
             $book['pdf'] = $filename;
             $book->save();
-
             $this->parsePDF($book['id'], $filename, $book['title']);
+            $updated = true;
+        }
+        if ($updated) {
+            Setting::saveSetting('books_update', date('Y-m-d H:i:s'));
         }
         return redirect()->route('admin.books.index', $book['category_id'])->with('success_message', 'Successfully updated!');
     }
