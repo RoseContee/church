@@ -7,6 +7,7 @@ use App\Models\Book;
 use App\Models\Curriculum;
 use App\Models\Setting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\View;
@@ -70,6 +71,11 @@ class BooksController extends Controller
         $book['e_book']      = $request['e_book'];
         $book->save();
         $this->parsePDF($book['id'], $filename, $book['title']);
+        DB::connection('sqlite')->table('books')
+            ->insert([
+                'title' => $request['title'],
+                'link' => asset('public/uploads/'.$book['pdf']),
+            ]);
         Setting::saveSetting('books_update', date('Y-m-d H:i:s'));
         return redirect()->route('admin.books.index', $category_id)->with('success_message', 'Successfully added!');
     }
@@ -125,6 +131,12 @@ class BooksController extends Controller
             $updated = true;
         }
         if ($updated) {
+            DB::connection('sqlite')->table('books')
+                ->where('id', $book_id)
+                ->update([
+                    //'title' => $request['title'],
+                    'link' => asset('public/uploads/'.$book['pdf']),
+                ]);
             Setting::saveSetting('books_update', date('Y-m-d H:i:s'));
         }
         return redirect()->route('admin.books.index', $book['category_id'])->with('success_message', 'Successfully updated!');
@@ -134,6 +146,13 @@ class BooksController extends Controller
         $book_id = $request['book_id'];
         Book::where('id', $book_id)->delete();
         Curriculum::where('book_id', $book_id)->delete();
+        DB::connection('sqlite')->table('books')
+            ->where('id', $book_id)
+            ->delete();
+        DB::connection('sqlite')->table('curriculums')
+            ->where('book_id', $book_id)
+            ->delete();
+        Setting::saveSetting('books_update', date('Y-m-d H:i:s'));
         return back()->with('info_message', 'Successfully deleted!');
     }
 
@@ -153,6 +172,9 @@ class BooksController extends Controller
         $pages = explode($PAGE_SEPARATOR, $content);
 
         Curriculum::where('book_id', $book_id)->delete();
+        DB::connection('sqlite')->table('curriculums')
+            ->where('book_id', $book_id)
+            ->delete();
         ////Year::where('book_id', $book_id)->delete();
 
         $menu = $menu_temp = [];
@@ -244,6 +266,15 @@ class BooksController extends Controller
                         $curriculum['real_page'] = $real_page;
                         $curriculum['paragraph'] = $paragraph;
                         $curriculum->save();
+                        DB::connection('sqlite')->table('curriculums')
+                            ->insert([
+                                'book_id'   => $book_id,
+                                'chapter'   => $chapter,
+                                'section'   => $section,
+                                'page'      => $page + 1,
+                                'real_page' => $real_page,
+                                'paragraph' => $paragraph
+                            ]);
 
                         $paragraph = '';
                     }

@@ -49,7 +49,7 @@
                                 <th>Title</th>
                                 <th>PDF</th>
                                 <th>e-book</th>
-                                <th style="width: 80px">Action</th>
+                                <th style="width: 60px">Action</th>
                             </tr>
                             </thead>
                             <tbody>

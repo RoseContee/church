@@ -80,7 +80,7 @@ class ColoringController extends Controller
         $books = Book::pluck('id', 'title');
         try {
             DB::beginTransaction();
-            $ids = [];
+            $ids = $ids_sqlite = [];
             $i = 0; $error = false;
             $csv = $request->file('csv');
             $filepath = $csv->getRealPath();
@@ -122,6 +122,29 @@ class ColoringController extends Controller
                     ]);
                 }
                 $ids[] = $coloring['id'];
+                $coloring = DB::connection('sqlite')->table('colorings')
+                    ->where('book_id', $book_id)
+                    ->where('chapter', $chapter)
+                    ->where('section', $section)
+                    ->where('lesson', $lesson)
+                    ->where('page', $page)
+                    ->first();
+                if ($coloring) {
+                    $coloring->real_page = $real_page;
+                    $coloring->save();
+                    $coloring_id = $coloring->id;
+                } else {
+                    $coloring_id = DB::connection('sqlite')->table('colorings')
+                        ->insertGetId([
+                            'book_id'   => $book_id,
+                            'chapter'   => $chapter,
+                            'section'   => $section,
+                            'lesson'    => $lesson,
+                            'page'      => $page,
+                            'real_page' => $real_page,
+                        ]);
+                }
+                $ids_sqlite[] = $coloring_id;
             }
             fclose($csv_file);
             if ($error) {
@@ -129,6 +152,9 @@ class ColoringController extends Controller
                 return back()->with('error_message', 'Invalid csv file format.');
             }
             Coloring::whereNotIn('id', $ids)->delete();
+            DB::connection('sqlite')->table('colorings')
+                ->whereNotIn('id', $ids_sqlite)
+                ->delete();
             Setting::saveSetting('coloring_update', date('Y-m-d H:i:s'));
             DB::commit();
         } catch (\Exception $e) {
@@ -166,6 +192,15 @@ class ColoringController extends Controller
         $coloring['page']       = $request['page'];
         $coloring['real_page']  = $request['pdf_page'];
         $coloring->save();
+        DB::connection('sqlite')->table('colorings')
+            ->insert([
+                'book_id'   => $request['book'],
+                'chapter'   => $request['chapter'],
+                'section'   => $request['section'],
+                'lesson'    => $request['lesson'],
+                'page'      => $request['page'],
+                'real_page' => $request['pdf_page'],
+            ]);
         Setting::saveSetting('coloring_update', date('Y-m-d H:i:s'));
         return redirect()->route('admin.coloring.index')->with('success_message', 'Successfully added!');
     }
@@ -208,6 +243,15 @@ class ColoringController extends Controller
             $coloring['page']       = $request['page'];
             $coloring['real_page']  = $request['pdf_page'];
             $coloring->save();
+            DB::connection('sqlite')->table('colorings')
+                ->where('id', $id)
+                ->update([
+                    'chapter'   => $request['chapter'],
+                    'section'   => $request['section'],
+                    'lesson'    => $request['lesson'],
+                    'page'      => $request['page'],
+                    'real_page' => $request['pdf_page'],
+                ]);
             Setting::saveSetting('coloring_update', date('Y-m-d H:i:s'));
         }
         return back()->with('success_message', 'Successfully updated!');
@@ -219,6 +263,10 @@ class ColoringController extends Controller
             return back()->with('error_message', 'Cannot find coloring information.');
         }
         $coloring->delete();
+        DB::connection('sqlite')->table('colorings')
+            ->where('id', $id)
+            ->delete();
+        Setting::saveSetting('coloring_update', date('Y-m-d H:i:s'));
         return back()->with('info_message', 'Successfully deleted!');
     }
 }

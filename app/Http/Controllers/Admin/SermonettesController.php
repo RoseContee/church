@@ -67,6 +67,7 @@ class SermonettesController extends Controller
         try {
             DB::beginTransaction();
             Sermonette::truncate();
+            DB::connection('sqlite')->table('sermonettes')->truncate();
             $i = 0; $error = false;
             $csv = $request->file('csv');
             $filepath = $csv->getRealPath();
@@ -86,6 +87,11 @@ class SermonettesController extends Controller
                     'title' => $row[0],
                     'link'  => $row[1],
                 ]);
+                DB::connection('sqlite')->table('sermonettes')
+                    ->insert([
+                        'title' => $row[0],
+                        'link'  => $row[1],
+                    ]);
             }
             fclose($csv_file);
             if ($error) {
@@ -118,6 +124,11 @@ class SermonettesController extends Controller
         $sermonette['title'] = $request['title'];
         $sermonette['link']  = $request['link'];
         $sermonette->save();
+        DB::connection('sqlite')->table('sermonettes')
+            ->insert([
+                'title' => $request['title'],
+                'link'  => $request['link'],
+            ]);
         Setting::saveSetting('sermonettes_update', date('Y-m-d H:i:s'));
         return redirect()->route('admin.sermonettes.index')->with('success_message', 'Successfully saved!');
     }
@@ -151,6 +162,12 @@ class SermonettesController extends Controller
             $sermonette['title'] = $request['title'];
             $sermonette['link']  = $request['link'];
             $sermonette->save();
+            DB::connection('sqlite')->table('sermonettes')
+                ->where('id', $id)
+                ->update([
+                    'title' => $request['title'],
+                    'link'  => $request['link'],
+                ]);
             Setting::saveSetting('sermonettes_update', date('Y-m-d H:i:s'));
         }
         return back()->with('success_message', 'Successfully updated!');
@@ -162,6 +179,9 @@ class SermonettesController extends Controller
             return back()->with('error_message', 'Cannot find sermonette information.');
         }
         $sermonette->delete();
+        DB::connection('sqlite')->table('sermonettes')
+            ->where('id', $id)
+            ->delete();
         return back()->with('info_message', 'Successfully deleted!');
     }
 }
