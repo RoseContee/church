@@ -144,7 +144,7 @@ class YearsController extends Controller
             $validator->errors()->add('years', 'The years should be integers separated by comma.');
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
-        $year = new Year();
+        $year            = new Year();
         $year['book_id'] = $request['book'];
         $year['years']   = ','.implode(',', $years).',';
         $year['page']    = $request['page'];
@@ -180,9 +180,14 @@ class YearsController extends Controller
             $validator->errors()->add('years', 'The years should be integers separated by comma.');
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
-        $year['years']  = ','.implode(',', $years).',';
-        $year['page']   = $request['page'];
-        $year->save();
+        $years = ','.implode(',', $years).',';
+        if ($year['years'] != $years
+            || $year['page'] != $request['page']
+        ) {
+            $year['years']  = $years;
+            $year['page']   = $request['page'];
+            $year->save();
+        }
         return back()->with('success_message', 'Successfully updated!');
     }
 

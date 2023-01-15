@@ -12,18 +12,82 @@ class SettingsTableSeeder extends Seeder
      */
     public function run()
     {
+        $now = now();
         DB::table('settings')->insert([
             'meta_key' => 'contact_email',
             'meta_value' => 'copticssc@gmail.com',
-            'created_at' => date('Y-m-d H:i:s'),
-            'updated_at' => date('Y-m-d H:i:s'),
+            'created_at' => $now,
+            'updated_at' => $now,
         ]);
-	
+
         DB::table('settings')->insert([
             'meta_key' => 'video_tutorial',
             'meta_value' => 'https://www.youtube.com/watch?v=C9yWsXjMMy8',
-            'created_at' => date('Y-m-d H:i:s'),
-            'updated_at' => date('Y-m-d H:i:s'),
+            'created_at' => $now,
+            'updated_at' => $now,
+        ]);
+
+        DB::table('settings')->insert([
+            'meta_key' => 'twitter_link',
+            'meta_value' => 'https://twitter.com',
+            'created_at' => $now,
+            'updated_at' => $now,
+        ]);
+
+        DB::table('settings')->insert([
+            'meta_key' => 'facebook_link',
+            'meta_value' => 'https://facebook.com',
+            'created_at' => $now,
+            'updated_at' => $now,
+        ]);
+
+        DB::table('settings')->insert([
+            'meta_key' => 'instagram_link',
+            'meta_value' => 'https://instagram.com',
+            'created_at' => $now,
+            'updated_at' => $now,
+        ]);
+
+        DB::table('settings')->insert([
+            'meta_key' => 'books_update',
+            'meta_value' => '2023-01-01 00:00:00',
+            'created_at' => $now,
+            'updated_at' => $now,
+        ]);
+
+        DB::table('settings')->insert([
+            'meta_key' => 'years_update',
+            'meta_value' => '2023-01-01 00:00:00',
+            'created_at' => $now,
+            'updated_at' => $now,
+        ]);
+
+        DB::table('settings')->insert([
+            'meta_key' => 'coloring_update',
+            'meta_value' => '2023-01-01 00:00:00',
+            'created_at' => $now,
+            'updated_at' => $now,
+        ]);
+
+        DB::table('settings')->insert([
+            'meta_key' => 'songs_update',
+            'meta_value' => '2023-01-01 00:00:00',
+            'created_at' => $now,
+            'updated_at' => $now,
+        ]);
+
+        DB::table('settings')->insert([
+            'meta_key' => 'videos_update',
+            'meta_value' => '2023-01-01 00:00:00',
+            'created_at' => $now,
+            'updated_at' => $now,
+        ]);
+
+        DB::table('settings')->insert([
+            'meta_key' => 'sermonettes_update',
+            'meta_value' => '2023-01-01 00:00:00',
+            'created_at' => $now,
+            'updated_at' => $now,
         ]);
     }
 }

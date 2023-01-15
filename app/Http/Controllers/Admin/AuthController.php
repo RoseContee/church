@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Mail\ForgotPassword;
-use App\User;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -56,7 +56,7 @@ class AuthController extends Controller
             ];
             Mail::to($email)->send(new ForgotPassword($data));
         } catch(\Exception $exception) {
-            return back()->withInput()->with('error_message', $exception->getMessage());
+            //return back()->withInput()->with('error_message', $exception->getMessage());
             return back()->withInput()->with('error_message', 'Sorry! Some went wrong. Please try again.');
         }
         return back()->with('info_message', 'We sent rest link to your email. Please check your inbox.');

@@ -112,7 +112,7 @@ class SermonettesController extends Controller
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
-        $sermonette = new Sermonette();
+        $sermonette          = new Sermonette();
         $sermonette['title'] = $request['title'];
         $sermonette['link']  = $request['link'];
         $sermonette->save();
@@ -142,9 +142,13 @@ class SermonettesController extends Controller
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
-        $sermonette['title'] = $request['title'];
-        $sermonette['link']  = $request['link'];
-        $sermonette->save();
+        if ($sermonette['title'] != $request['title']
+            || $sermonette['link'] != $request['link']
+        ) {
+            $sermonette['title'] = $request['title'];
+            $sermonette['link']  = $request['link'];
+            $sermonette->save();
+        }
         return back()->with('success_message', 'Successfully updated!');
     }
 

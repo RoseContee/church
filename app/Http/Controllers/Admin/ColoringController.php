@@ -193,12 +193,19 @@ class ColoringController extends Controller
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
-        $coloring['chapter']    = $request['chapter'];
-        $coloring['section']    = $request['section'];
-        $coloring['lesson']     = $request['lesson'];
-        $coloring['page']       = $request['page'];
-        $coloring['real_page']  = $request['pdf_page'];
-        $coloring->save();
+        if ($coloring['chapter'] != $request['chapter']
+            || $coloring['section'] != $request['section']
+            || $coloring['lesson'] != $request['lesson']
+            || $coloring['page'] != $request['page']
+            || $coloring['real_page'] != $request['pdf_page']
+        ) {
+            $coloring['chapter']    = $request['chapter'];
+            $coloring['section']    = $request['section'];
+            $coloring['lesson']     = $request['lesson'];
+            $coloring['page']       = $request['page'];
+            $coloring['real_page']  = $request['pdf_page'];
+            $coloring->save();
+        }
         return back()->with('success_message', 'Successfully updated!');
     }
 

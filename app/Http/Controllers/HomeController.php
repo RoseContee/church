@@ -8,10 +8,8 @@ use App\Models\Book;
 use App\Models\Curriculum;
 use App\Models\Setting;
 use App\Models\Year;
-use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 
@@ -30,7 +28,7 @@ class HomeController extends Controller
             $result[$book['category_id']][] = $book;
         }
         return view('curriculum')->with([
-            'menu' => 'curriculum',
+            'menu'  => 'curriculum',
             'books' => $result,
         ]);
     }
@@ -56,7 +54,7 @@ class HomeController extends Controller
     public function search(Request $request) {
         $books = Book::get();
         return view('search')->with([
-            'menu' => 'search',
+            'menu'  => 'search',
             'books' => $books,
             'param' => $request,
             'suggestions' => [],
@@ -171,10 +169,10 @@ class HomeController extends Controller
         }
 
         return view('search')->with([
-            'menu' => 'search',
-            'books' => $books,
-            'results' => $data,
-            'param' => $request,
+            'menu'      => 'search',
+            'books'     => $books,
+            'results'   => $data,
+            'param'     => $request,
             'suggestions' => $suggestions,
         ]);
     }
@@ -187,11 +185,11 @@ class HomeController extends Controller
 
     public function postContactUS(Request $request) {
         $rule = [
-            'name' => ['required'],
-            'email' => ['required', 'email'],
-            'city' => ['required'],
-            'country' => ['required'],
-            'feedback' => ['required'],
+            'name'      => ['required'],
+            'email'     => ['required', 'email'],
+            'city'      => ['required'],
+            'country'   => ['required'],
+            'feedback'  => ['required'],
         ];
         $validator = Validator::make($request->all(), $rule);
         if ($validator->fails()) {
@@ -225,7 +223,7 @@ class HomeController extends Controller
             $email = $request['email'];
             Mail::to($email)->send(new Subscribe());
         } catch(\Exception $exception) {
-            return response(['success' => false, 'errors' => ['message' => $exception->getMessage()]]);
+            //return response(['success' => false, 'errors' => ['message' => $exception->getMessage()]]);
             return response(['success' => false, 'errors' => ['message' => 'Sorry! some went wrong.']]);
         }
         return response([

@@ -191,12 +191,19 @@ class VideosController extends Controller
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
-        $video['chapter']   = $request['chapter'];
-        $video['section']   = $request['section'];
-        $video['lesson']    = $request['lesson'];
-        $video['title']     = $request['title'];
-        $video['link']      = $request['link'];
-        $video->save();
+        if ($video['chapter'] != $request['chapter']
+            || $video['section'] != $request['section']
+            || $video['lesson'] != $request['lesson']
+            || $video['title'] != $request['title']
+            || $video['link'] != $request['link']
+        ) {
+            $video['chapter'] = $request['chapter'];
+            $video['section'] = $request['section'];
+            $video['lesson'] = $request['lesson'];
+            $video['title'] = $request['title'];
+            $video['link'] = $request['link'];
+            $video->save();
+        }
         return back()->with('success_message', 'Successfully updated!');
     }
 

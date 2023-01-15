@@ -191,12 +191,19 @@ class SongsController extends Controller
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
-        $song['chapter']    = $request['chapter'];
-        $song['section']    = $request['section'];
-        $song['lesson']     = $request['lesson'];
-        $song['title']      = $request['title'];
-        $song['link']       = $request['link'];
-        $song->save();
+        if ($song['chapter'] != $request['chapter']
+            || $song['section'] != $request['section']
+            || $song['lesson'] != $request['lesson']
+            || $song['title'] != $request['title']
+            || $song['link'] != $request['link']
+        ) {
+            $song['chapter']    = $request['chapter'];
+            $song['section']    = $request['section'];
+            $song['lesson']     = $request['lesson'];
+            $song['title']      = $request['title'];
+            $song['link']       = $request['link'];
+            $song->save();
+        }
         return back()->with('success_message', 'Successfully updated!');
     }
 
