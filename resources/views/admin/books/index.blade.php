@@ -136,7 +136,7 @@
         $("#books").DataTable({
             "columnDefs": [
                 { "orderable": false, "targets": [2, 3, 4] },
-                { "searchable": false, "targets": [2, 3, 4] }
+                { "searchable": false, "targets": [0, 2, 3, 4] }
             ],
             "lengthMenu": [[50, 100, 200, 500], [50, 100, 200, 500]]
         })

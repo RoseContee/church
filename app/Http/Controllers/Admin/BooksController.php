@@ -76,7 +76,9 @@ class BooksController extends Controller
                 'title' => $request['title'],
                 'link' => asset('public/uploads/'.$book['pdf']),
             ]);
-        Setting::saveSetting('books_update', date('Y-m-d H:i:s'));
+        $now = date('Y-m-d H:i:s');
+        Setting::saveSetting('books_update', $now);
+        Setting::saveSetting('curriculums_update', $now);
         return redirect()->route('admin.books.index', $category_id)->with('success_message', 'Successfully added!');
     }
 
@@ -137,7 +139,9 @@ class BooksController extends Controller
                     //'title' => $request['title'],
                     'link' => asset('public/uploads/'.$book['pdf']),
                 ]);
-            Setting::saveSetting('books_update', date('Y-m-d H:i:s'));
+            $now = date('Y-m-d H:i:s');
+            Setting::saveSetting('books_update', $now);
+            Setting::saveSetting('curriculums_update', $now);
         }
         return redirect()->route('admin.books.index', $book['category_id'])->with('success_message', 'Successfully updated!');
     }
@@ -152,7 +156,9 @@ class BooksController extends Controller
         DB::connection('sqlite')->table('curriculums')
             ->where('book_id', $book_id)
             ->delete();
-        Setting::saveSetting('books_update', date('Y-m-d H:i:s'));
+        $now = date('Y-m-d H:i:s');
+        Setting::saveSetting('books_update', $now);
+        Setting::saveSetting('curriculums_update', $now);
         return back()->with('info_message', 'Successfully deleted!');
     }
 

@@ -193,7 +193,7 @@ CREATE TABLE `settings` (
 
 LOCK TABLES `settings` WRITE;
 /*!40000 ALTER TABLE `settings` DISABLE KEYS */;
-INSERT INTO `settings` VALUES (1,'contact_email','sundayschool@stgr.org','2020-09-13 02:49:02','2021-10-04 00:43:03'),(2,'video_tutorial','https://youtu.be/k0MC1gXQyRM','2020-09-13 02:49:02','2021-10-04 00:43:03'),(3,'twitter_link','https://twitter.com','2020-09-13 02:49:02','2021-10-03 20:17:34'),(4,'facebook_link','https://facebook.com','2020-09-13 02:49:02','2020-09-13 02:49:02'),(5,'instagram_link','https://instagram.com','2020-09-13 02:49:02','2020-09-13 02:49:02'),(6,'books_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00'),(7,'years_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00'),(8,'coloring_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00'),(9,'songs_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00'),(10,'videos_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00'),(11,'sermonettes_update',NULL,NULL,NULL),(12,'sermonettes_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00');
+INSERT INTO `settings` VALUES (1,'contact_email','sundayschool@stgr.org','2020-09-13 02:49:02','2021-10-04 00:43:03'),(2,'video_tutorial','https://youtu.be/k0MC1gXQyRM','2020-09-13 02:49:02','2021-10-04 00:43:03'),(3,'twitter_link','https://twitter.com','2020-09-13 02:49:02','2021-10-03 20:17:34'),(4,'facebook_link','https://facebook.com','2020-09-13 02:49:02','2020-09-13 02:49:02'),(5,'instagram_link','https://instagram.com','2020-09-13 02:49:02','2020-09-13 02:49:02'),(6,'books_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00'),(7,'curriculums_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00'),(8,'years_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00'),(9,'coloring_update','2023-01-15 20:29:40','2023-01-14 23:00:00','2023-01-15 19:29:40'),(10,'songs_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00'),(11,'videos_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00'),(12,'sermonettes_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00');
 /*!40000 ALTER TABLE `settings` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -325,4 +325,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2023-01-15  2:46:36
+-- Dump completed on 2023-01-16 10:37:35

@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\Setting;
+use Illuminate\Http\Request;
+
+class IndexController extends Controller
+{
+    public function checker(Request $request) {
+        $books_update       = $request['books_update'];
+        $curriculums_update = $request['curriculums_update'];
+        $years_update       = $request['years_update'];
+        $coloring_update    = $request['coloring_update'];
+        $songs_update       = $request['songs_update'];
+        $videos_update      = $request['videos_update'];
+        $sermonettes_update = $request['sermonettes_update'];
+        $setting = Setting::getSetting([
+            'books_update', 'curriculums_update', 'years_update', 'coloring_update', 'songs_update', 'videos_update', 'sermonettes_update'
+        ]);
+        $changes = ''; $n = 0;
+        if ($books_update != $setting['books_update']) {
+            $changes .= 'books,'; $n++;
+        }
+        if ($curriculums_update != $setting['curriculums_update']) {
+            $changes .= 'curriculums,'; $n++;
+        }
+        if ($years_update != $setting['years_update']) {
+            $changes .= 'years,';
+        }
+        if ($coloring_update != $setting['coloring_update']) {
+            $changes .= 'coloring,'; $n++;
+        }
+        if ($songs_update != $setting['songs_update']) {
+            $changes .= 'songs,'; $n++;
+        }
+        if ($videos_update != $setting['videos_update']) {
+            $changes .= 'videos,'; $n++;
+        }
+        if ($sermonettes_update != $setting['sermonettes_update']) {
+            $changes .= 'sermonettes,'; $n++;
+        }
+        if ($n >= 3) $changes = 'all';
+        return response()->json([
+            'changes' => $changes,
+        ]);
+    }
+}

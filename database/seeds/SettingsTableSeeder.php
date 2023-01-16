@@ -56,6 +56,13 @@ class SettingsTableSeeder extends Seeder
         ]);
 
         DB::table('settings')->insert([
+            'meta_key' => 'curriculums_update',
+            'meta_value' => '2023-01-01 00:00:00',
+            'created_at' => $now,
+            'updated_at' => $now,
+        ]);
+
+        DB::table('settings')->insert([
             'meta_key' => 'years_update',
             'meta_value' => '2023-01-01 00:00:00',
             'created_at' => $now,

@@ -116,7 +116,7 @@
                     <li class="nav-item">
                         <a href="{{ route('admin.years.index') }}" class="nav-link @if($menu == 'Years') active @endif">
                             <i class="nav-icon fas fa-calendar"></i>
-                            <p>Years</p>
+                            <p>Years Index</p>
                         </a>
                     </li>
                     <li class="nav-item">

@@ -17,5 +17,17 @@ use Illuminate\Support\Facades\Route;
 Route::group([
     'namespace' => 'Api',
 ], function() {
-    Route::get('checker', 'DownloadController@checker');
+    Route::get('checker', 'IndexController@checker');
+    Route::group([
+        'prefix' => 'download',
+    ], function() {
+        Route::get('all'        , 'DownloadController@all');
+        Route::get('books'      , 'DownloadController@books');
+        Route::get('curriculums', 'DownloadController@curriculums');
+        Route::get('years'      , 'DownloadController@years');
+        Route::get('coloring'   , 'DownloadController@coloring');
+        Route::get('songs'      , 'DownloadController@songs');
+        Route::get('videos'     , 'DownloadController@videos');
+        Route::get('sermonettes', 'DownloadController@sermonettes');
+    });
 });
