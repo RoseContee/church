@@ -51,12 +51,12 @@ class HomeController extends Controller
         ]);
     }
 
-    public function search(Request $request) {
+    public function search() {
         $books = Book::get();
         return view('search')->with([
             'menu'  => 'search',
             'books' => $books,
-            'param' => $request,
+            'param' => [],
             'suggestions' => [],
         ]);
     }
@@ -75,7 +75,6 @@ class HomeController extends Controller
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput()->with('error_message', 'Please input keyword and select book');
         }
-        $keyword = preg_replace('/\s+/', ' ', $request['keyword']);
         $type = $request['type'];
         //DB::enableQueryLog();
         $query = Curriculum::with(['book'])->orderBy('book_id')->orderBy('page');
@@ -86,73 +85,48 @@ class HomeController extends Controller
         }
         $results = $query->get();
         $data = [];
-        $keywords = preg_split('/\s+or\s+/i', $keyword);
-        if (count($keywords) > 1) {
-            foreach ($results as $result) {
-                $array = []; $found = false;
-                foreach ($keywords as $keyword) {
-                    $key = trim($keyword);
-                    if (in_array($key, $array)) continue;
-                    $array[] = $key;
-                    $query = preg_process($key);
-                    if (preg_match("/^$query|\s+$query/mi", $result['paragraph'])) {
-                        $found = true; break;
-                    }
-                    if (strpos($key, '.') !== false) {
-                        $key = str_replace('.', '', $key);
-                        $query = preg_process($key);
-                        if (preg_match("/^$query|\s+$query/mi", $result['paragraph'])) {
-                            $found = true; break;
-                        }
-                    } else if (preg_match('/(^St\s+|\s+St\s+)/mi', $key)) {
-                        $key = preg_replace('/(^St\s+|\s+St\s+)/i', 'St. ', $key);
-                        $query = preg_process($key);
-                        if (preg_match("/^$query|\s+$query/mi", $result['paragraph'])) {
-                            $found = true; break;
-                        }
-                    }
+
+
+        $keyword = preg_replace('/\s+/', ' ', $request['keyword']);
+        $keywords = preg_split('/\s+or\s+/i', $keyword); $cond = 'or';
+        if (count($keywords) <= 1) {
+            $keywords = preg_split('/\s+and\s+/i', $keyword); $cond = 'and';
+        }
+        foreach ($results as $result) {
+            $array = []; $found = 0;
+            foreach ($keywords as $key) {
+                if (in_array($key = trim($key), $array)) continue;
+                $array[] = $key;
+                $result['paragraph'] = highlight_word($result['paragraph'], $key, $exists);
+                if ($exists) {
+                    $found++;
+                    if ($cond == 'or') break;
+                    continue;
                 }
-                if ($found) {
-                    $data[] = $result;
-                }
-            }
-        } else {
-            $keywords = preg_split('/\s+and\s+/i', $keyword);
-            foreach ($results as $result) {
-                $array = []; $found = 0;
-                foreach ($keywords as $keyword) {
-                    $key = trim($keyword);
-                    if (in_array($key, $array)) continue;
-                    $array[] = $key;
-                    if (strpos($key, '.') !== false) {
-                        $query = preg_process($key);
-                        $key = str_replace('.', '', $key);
-                        $query1 = preg_process($key);
-                        if (preg_match("/^$query|\s+$query/mi", $result['paragraph'])
-                            || preg_match("/^$query1|\s+$query1/mi", $result['paragraph'])) {
+                if (strpos($key, '.') !== false) {
+                    $result['paragraph'] = highlight_word($result['paragraph'], str_replace('.', '', $key), $exists);
+                    if ($exists) {
+                        $found++;
+                        if ($cond == 'or') break;
+                        continue;
+                    }
+                } else {
+                    $exists = false;
+                    $key = preg_replace_callback('/(^St\s+|\s+St\s+)/i', function($matches) use (&$exists) {
+                        $exists = true;
+                        return 'St. ';
+                    }, $key);
+                    if ($exists) {
+                        $result['paragraph'] = highlight_word($result['paragraph'], $key, $exists);
+                        if ($exists) {
                             $found++;
-                        }
-                    } else {
-                        if (preg_match('/(^St\s+|\s+St\s+)/mi', $key)) {
-                            $query = preg_process($key);
-                            $key = preg_replace('/(^St\s+|\s+St\s+)/i', 'St. ', $key);
-                            $query1 = preg_process($key);
-                            if (preg_match("/^$query|\s+$query/mi", $result['paragraph'])
-                                || preg_match("/^$query1|\s+$query1/mi", $result['paragraph'])) {
-                                $found++;
-                            }
-                        } else {
-                            $query = preg_process($key);
-                            if (preg_match("/^$query|\s+$query/mi", $result['paragraph'])) {
-                                $found++;
-                            }
+                            if ($cond == 'or') break;
+                            continue;
                         }
                     }
                 }
-                if ($found == count($array)) {
-                    $data[] = $result;
-                }
             }
+            if (($cond == 'or' && $found) || ($cond == 'and' && $found == count($array))) $data[] = $result;
         }
         //dd(DB::getQueryLog());
 

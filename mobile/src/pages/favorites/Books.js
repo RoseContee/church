@@ -5,8 +5,7 @@ import {
 } from 'react-native'
 import Layouts from '../../components/Layouts'
 import SearchBox from '../../components/search/TextInput'
-import CurriculumItem from '../../components/search/Curriculum'
-import BookItem from '../../components/search/Book'
+import BookItem from '../../components/search/Curriculum'
 import SearchEmpty from '../../components/search/Empty'
 
 import titleIcon from '../../assets/images/icons/header/favorite.png'
@@ -19,7 +18,6 @@ import styles from '../../libs/styles'
 const SearchResultItem = ({ route }) => {
     return (
         <View>
-            <CurriculumItem route={route} />
             <BookItem route={route} />
         </View>
     )

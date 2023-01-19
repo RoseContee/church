@@ -37,13 +37,13 @@ export default ({ navigation, route, onPlay }) => {
                     <View style={[s.flexRow, s.justifyContentEnd]}>
                         {
                             !download &&
-                            <ImageIcon source={downloadIcon} height={25} style={[s.mr2]} />
+                            <ImageIcon source={downloadIcon} height={35} style={[s.mr2]} />
                         }
                         {
                             (favorite || download) &&
-                            <ImageIcon source={trashIcon} height={25} />
+                            <ImageIcon source={trashIcon} height={35} />
                             ||
-                            <ImageIcon source={favoritIcon} height={25} />
+                            <ImageIcon source={favoritIcon} height={35} />
                         }
                     </View>
                     <View style={[s.flexRow, s.justifyContentEnd, s.mtAuto, s.mb1]}>

@@ -7,6 +7,7 @@ use App\Models\Book;
 use App\Models\Coloring;
 use App\Models\Curriculum;
 use App\Models\Sermonette;
+use App\Models\Setting;
 use App\Models\Song;
 use App\Models\Video;
 use App\Models\Year;
@@ -21,7 +22,7 @@ class DownloadController extends Controller
         }
         return response()->json([
             'books' => $books,
-            'db' => asset('database/church.db'),
+            'db'    => asset('database/church.db'),
         ]);
     }
 
@@ -30,51 +31,75 @@ class DownloadController extends Controller
         $book_list = [];
         foreach ($books as $book) {
             $book_list[] = [
-                'id'    => $book['id'],
-                'title' => $book['title'],
-                'link'  => asset('public/uploads/'.$book['pdf']),
+                'id'          => $book['id'],
+                'category_id' => $book['category_id'],
+                'title'       => $book['title'],
+                'link'        => asset('public/uploads/'.$book['pdf']),
             ];
         }
-        return response()->json($book_list);
+        $updated_at = Setting::getSetting('books_update');
+        return response()->json([
+            'books'      => $book_list,
+            'updated_at' => $updated_at,
+        ]);
     }
 
     public function curriculums() {
-        $curriculums = Curriculum::orderBy('book_id')
-            ->select(['book_id', 'chapter', 'section', 'page', 'paragraph'])
+        $curriculums = Curriculum::select(['id', 'book_id', 'chapter', 'section', 'page', 'paragraph'])
             ->paginate(1000);
-        return response()->json($curriculums);
+        $updated_at = Setting::getSetting('curriculums_update');
+        return response()->json([
+            'curriculums' => $curriculums,
+            'updated_at'  => $updated_at,
+        ]);
     }
 
     public function years() {
-        $years = Year::orderBy('book_id')
-            ->get(['book_id', 'years', 'page']);
-        return response()->json($years);
+        $years = Year::get(['id', 'book_id', 'years', 'page']);
+        $updated_at = Setting::getSetting('years_update');
+        return response()->json([
+            'years'      => $years,
+            'updated_at' => $updated_at,
+        ]);
     }
 
     public function coloring() {
-        $coloring = Coloring::orderBy('book_id')
-            ->select(['book_id', 'chapter', 'section', 'lesson', 'page', 'real_page'])
+        $coloring = Coloring::select(['id', 'book_id', 'chapter', 'section', 'lesson', 'page', 'real_page'])
             ->paginate(1000);
-        return response()->json($coloring);
+        $updated_at = Setting::getSetting('coloring_update');
+        return response()->json([
+            'coloring'   => $coloring,
+            'updated_at' => $updated_at,
+        ]);
     }
 
     public function songs() {
-        $songs = Song::orderBy('book_id')
-            ->select(['book_id', 'chapter', 'section', 'lesson', 'title', 'link'])
+        $songs = Song::select(['id', 'book_id', 'chapter', 'section', 'lesson', 'title', 'link'])
             ->paginate(1000);
-        return response()->json($songs);
+        $updated_at = Setting::getSetting('songs_update');
+        return response()->json([
+            'songs'      => $songs,
+            'updated_at' => $updated_at,
+        ]);
     }
 
     public function videos() {
-        $videos = Video::orderBy('book_id')
-            ->select(['book_id', 'chapter', 'section', 'lesson', 'title', 'link'])
+        $videos = Video::select(['id', 'book_id', 'chapter', 'section', 'lesson', 'title', 'link'])
             ->paginate(1000);
-        return response()->json($videos);
+        $updated_at = Setting::getSetting('videos_update');
+        return response()->json([
+            'videos'     => $videos,
+            'updated_at' => $updated_at,
+        ]);
     }
 
     public function sermonettes() {
-        $sermonettes = Sermonette::select(['title', 'link'])
+        $sermonettes = Sermonette::select(['id', 'title', 'link'])
             ->paginate(1000);
-        return response()->json($sermonettes);
+        $updated_at = Setting::getSetting('sermonettes_update');
+        return response()->json([
+            'sermonettes' => $sermonettes,
+            'updated_at'  => $updated_at,
+        ]);
     }
 }

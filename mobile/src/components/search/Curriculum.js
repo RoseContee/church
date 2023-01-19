@@ -1,13 +1,18 @@
-import React from 'react'
+import React, { useState } from 'react'
 import {
     View,
-    Text
+    Text,
+    TouchableOpacity,
+    Image
 } from 'react-native'
+import curriculumDB from '../../models/curriculum'
 import ImageIcon from 'react-native-scalable-image'
 import Hr from '../Hr'
+import { open_tag, close_tag } from '../../libs/utils'
 
 import openIcon from '../../assets/images/icons/curriculum2.png'
 import favoritIcon from '../../assets/images/icons/favorite.png'
+import favoritedIcon from '../../assets/images/icons/favorite3.png'
 import trashIcon from '../../assets/images/icons/trash.png'
 
 import BootstrapStyleSheet from 'react-native-bootstrap-styles'
@@ -15,36 +20,74 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
-export default ({ navigation, route }) => {
+export default ({ navigation, route, result, book }) => {
+    const favoritePage = route && route.indexOf('Favorite') === 0
+    const [favorite, setFavoriteVal] = useState(!!result.favorite)
 
-    const favorite = route && route.indexOf('Favorite') === 0
+    const openBook = () => {
+        navigation.navigate('ViewBook', {
+            path: book.download,
+            page: result.page,
+            url: book.link
+        })
+    }
+
+    const toggleFavorite = () => {
+        curriculumDB.update({id: result.id}, {favorite: favorite ? 0 : 1})
+        setFavoriteVal(!favorite)
+    }
+
+    const formatParagraph = paragraph => {
+        let pos = paragraph.indexOf(open_tag), word
+        if (pos === -1) return paragraph
+        if (pos === 0) {
+            paragraph = paragraph.replace(open_tag, '')
+            pos = paragraph.indexOf(close_tag)
+            word = paragraph.substr(0, pos)
+            paragraph = paragraph.substr(pos).replace(close_tag, '')
+            return <Text><Text style={[s.bgWhite, styles.textPrimary]}>{ word }</Text>{ formatParagraph(paragraph) }</Text>
+        }
+        word = paragraph.substr(0, pos)
+        paragraph = paragraph.substr(pos)
+        return <Text>{ word }{ formatParagraph(paragraph) }</Text>
+    }
 
     return (
         <View>
             <Hr />
             <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentBetween, s.mb1]}>
-                <Text style={[s.h5, styles.textActive, s.mb0]}>Grade 1</Text>
+                <Text style={[s.h5, styles.textActive, s.mb0]}>{ book.category_id == 1 ? book.title : result.chapter }</Text>
                 <View style={[s.flexRow]}>
-                    <ImageIcon source={openIcon} height={25} style={[s.mr2]} />
+                    <ImageIcon source={openIcon} height={35} style={[s.mr2]} onPress={openBook} />
                     {
-                        favorite &&
-                        <ImageIcon source={trashIcon} height={25} />
+                        favoritePage &&
+                        <ImageIcon source={trashIcon} height={35} />
                         ||
-                        <ImageIcon source={favoritIcon} height={25} />
+                        <TouchableOpacity onPress={toggleFavorite}>
+                            <Image source={favorite ? favoritedIcon : favoritIcon} style={{width: 35, height: 35}} />
+                        </TouchableOpacity>
                     }
                 </View>
             </View>
-            <Text style={[s.h6, s.textWhite]}>Chapter: <Text>NOVEMBER</Text></Text>
-            <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentBetween, s.mb3]}>
-                <Text style={[s.h6, s.textWhite]}>Section: <Text>SECOND SUNDAY</Text></Text>
-                <Text style={[s.h6, s.textWhite]}>Page#: <Text>100</Text></Text>
-            </View>
+            {
+                book.category_id == 1 &&
+                <View>
+                    <Text style={[s.h6, s.textWhite]}>Chapter: { result.chapter }</Text>
+                    <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentBetween, s.mb3]}>
+                        <Text style={[s.h6, s.textWhite]}>Section: { result.section }</Text>
+                        <Text style={[s.h6, s.textWhite]}>Page#: { result.real_page }</Text>
+                    </View>
+                </View>
+                ||
+                <Text style={[s.h6, s.textWhite, s.mb3]}>{ result.section }</Text>
+            }
             <Text style={[styles.textActive]}>
-                Our Beloved Jesus is very kind and He loves us. As well, He is the Son of God and He has full power
-                and authority to heal the sick people. So, if mom or dad is sick we entreat our Lord Jesus to heal them.
-                Remember what <Text style={[s.bgWhite, styles.textPrimary]}>St. Mary</Text> said,
-                For with God nothing will be impossible (Luke 1:37).
+                { formatParagraph(result.paragraph) }
             </Text>
+            {
+                book.category_id != 1 &&
+                <Text style={[s.h6, s.textWhite, s.mt3]}>Page#: { result.real_page }</Text>
+            }
         </View>
     )
 }

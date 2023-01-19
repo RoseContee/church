@@ -41,7 +41,7 @@ const MenuItem = ({ onPress, icon, text }) => {
 
 export default ({ navigation, route }) => {
     const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
-    const openPage = page => navigation.navigate(page)
+    const openPage = (page, category) => navigation.navigate(page, {category_id: category})
     
     return (
         <Layouts navigation={navigation} route={route.name}>
@@ -50,11 +50,11 @@ export default ({ navigation, route }) => {
             </View>
             <View style={[s.flexRow, s.flexWrap, s.justifyContentCenter]}>
                 <MenuItem onPress={() => openPage('Curriculum')} icon={curriculum} text={'Curriculum'} />
-                <MenuItem onPress={() => openPage('ServantsPrep')} icon={servantsPrep} text={"Servant's Prep"} />
-                <MenuItem onPress={() => openPage('HymnsOfP raise')} icon={hymnsOfPraise} text={'Hymns of Praise'} />
-                <MenuItem onPress={() => openPage('Contemporary')} icon={contemporary} text={'Contemporary'} />
-                <MenuItem onPress={() => openPage('ChurchAgape')} icon={churchAgape} text={'Church Agape'} />
-                <MenuItem onPress={() => openPage('SpiritualSubjects')} icon={spiritualSubjects} text={'Spiritual Subjects'} />
+                <MenuItem onPress={() => openPage('Book', 2)} icon={servantsPrep} text={"Servant's Prep"} />
+                <MenuItem onPress={() => openPage('Book', 3)} icon={hymnsOfPraise} text={'Hymns of Praise'} />
+                <MenuItem onPress={() => openPage('Book', 4)} icon={contemporary} text={'Contemporary'} />
+                <MenuItem onPress={() => openPage('Book', 5)} icon={churchAgape} text={'Church Agape'} />
+                <MenuItem onPress={() => openPage('Book', 6)} icon={spiritualSubjects} text={'Spiritual Subjects'} />
                 <MenuItem onPress={() => openPage('Coloring')} icon={coloring} text={'Coloring'} />
                 <MenuItem onPress={() => openPage('HymnsSongs')} icon={hymnsSongs} text={'Hymns & Songs'} />
                 <MenuItem onPress={() => openPage('Videos')} icon={videos} text={'Videos'} />

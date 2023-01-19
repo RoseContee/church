@@ -158,6 +158,21 @@ export default styles = StyleSheet.create({
     textRight: {
         textAlign: 'right',
     },
+    loading: {
+        position: 'absolute',
+        width: '100%',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        zIndex: 2
+    },
+    loadingOverlay: {
+        position: 'absolute',
+        width: '100%',
+        height: '100%',
+        backgroundColor: '#000',
+        opacity: 0.3,
+    },
 
 
     testBorder: {

@@ -73,6 +73,7 @@ class BooksController extends Controller
         $this->parsePDF($book['id'], $filename, $book['title']);
         DB::connection('sqlite')->table('books')
             ->insert([
+                'category_id' => $category_id,
                 'title' => $request['title'],
                 'link' => asset('public/uploads/'.$book['pdf']),
             ]);

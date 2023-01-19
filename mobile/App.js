@@ -4,14 +4,9 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack'
 
 import Splash from './src/pages/Splash'
 import Home from './src/pages/Home'
-import Curriculum from './src/pages/curriculum/Menu'
-import CurriculumSearch from './src/pages/curriculum/Search'
-import ViewBook from './src/pages/curriculum/Pdf'
-import ServantsPrep from './src/pages/ServantsPrep'
-import HymnsOfPraise from './src/pages/HymnsOfPraise'
-import Contemporary from './src/pages/Contemporary'
-import ChurchAgape from './src/pages/ChurchAgape'
-import SpiritualSubjects from './src/pages/SpiritualSubjects'
+import Curriculum from './src/pages/Curriculum'
+import Book from './src/pages/Book'
+import ViewBook from './src/pages/ViewBook'
 import Coloring from './src/pages/Coloring'
 import HymnsSongs from './src/pages/HymnsSongs'
 import Videos from './src/pages/Videos'
@@ -36,12 +31,8 @@ export default () => {
                 <Stack.Screen name="Splash" component={Splash} options={{ headerShown: false }} />
                 <Stack.Screen name="Home" component={Home} options={{ headerShown: false }} />
                 <Stack.Screen name="Curriculum" component={Curriculum} options={{ headerShown: false }} />
-                <Stack.Screen name="CurriculumSearch" component={CurriculumSearch} options={{ headerShown: false }} />
-                <Stack.Screen name="ServantsPrep" component={ServantsPrep} options={{ headerShown: false }} />
-                <Stack.Screen name="HymnsOfPraise" component={HymnsOfPraise} options={{ headerShown: false }} />
-                <Stack.Screen name="Contemporary" component={Contemporary} options={{ headerShown: false }} />
-                <Stack.Screen name="ChurchAgape" component={ChurchAgape} options={{ headerShown: false }} />
-                <Stack.Screen name="SpiritualSubjects" component={SpiritualSubjects} options={{ headerShown: false }} />
+                <Stack.Screen name="Book" component={Book} options={{ headerShown: false }} />
+                <Stack.Screen name="ViewBook" component={ViewBook} options={{ headerShown: false }} />
                 <Stack.Screen name="Coloring" component={Coloring} options={{ headerShown: false }} />
                 <Stack.Screen name="HymnsSongs" component={HymnsSongs} options={{ headerShown: false }} />
                 <Stack.Screen name="Videos" component={Videos} options={{ headerShown: false }} />
@@ -56,7 +47,6 @@ export default () => {
                 <Stack.Screen name="FavoriteSongs" component={FavoriteSongs} options={{ headerShown: false }} />
                 <Stack.Screen name="FavoriteColoring" component={FavoriteColoring} options={{ headerShown: false }} />
                 <Stack.Screen name="About" component={About} options={{ headerShown: false }} />
-                <Stack.Screen name="ViewBook" component={ViewBook} options={{ headerShown: false }} />
             </Stack.Navigator>
         </NavigationContainer>
     )

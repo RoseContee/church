@@ -45,12 +45,12 @@ export default ({ navigation, route }) => {
                 </View>
                 <View style={[s.col3, s.dFlex, s.flexColumn]}>
                     <View style={[s.flexRow, s.justifyContentEnd]}>
-                        <ImageIcon source={openIcon} height={25} style={[s.mr2]} />
+                        <ImageIcon source={openIcon} height={35} style={[s.mr2]} />
                         {
                             favorite &&
-                            <ImageIcon source={trashIcon} height={25} />
+                            <ImageIcon source={trashIcon} height={35} />
                             ||
-                            <ImageIcon source={favoritIcon} height={25} />
+                            <ImageIcon source={favoritIcon} height={35} />
                         }
                     </View>
                     <Text style={[portrait ? s.small : styles.fs20, s.textWhite, styles.textRight, s.mtAuto]}>

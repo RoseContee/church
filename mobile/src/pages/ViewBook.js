@@ -1,51 +1,52 @@
 import React, { useState } from 'react'
 import {
     useWindowDimensions,
-    View
+    View,
+    Linking
 } from 'react-native'
 import ImageIcon from 'react-native-scalable-image'
 import Pdf from 'react-native-pdf'
-import Layouts from '../../components/Layouts'
+import Layouts from '../components/Layouts'
 
-import browserIcon from '../../assets/images/icons/header/browser.png'
+import browserIcon from '../assets/images/icons/header/browser.png'
 
 import BootstrapStyleSheet from 'react-native-bootstrap-styles'
 const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
-import styles from '../../libs/styles'
+import styles from '../libs/styles'
 
 const bottombarHeight = 80
 
 export default ({ navigation, route }) => {
     const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
+    const {path, page, url} = route.params
+
+    const openLink = () => {
+        Linking.openURL(url)
+    }
 
     return (
-        <Layouts navigation={navigation} route={route.name}>
+        <Layouts navigation={navigation} route={route.name} openLink={openLink}>
             {
                 portrait &&
                 <View style={[s.flexRow, s.justifyContentEnd, s.mb2, {marginTop: -c.SPACER * 1.5}]}>
-                    <ImageIcon source={browserIcon} height={28} />
+                    <ImageIcon source={browserIcon} height={38} onPress={openLink} />
                 </View>
                 ||
                 <View style={s.mt4} />
             }
-            <Pdf source={{uri: 'https://copticssc.org/public/uploads/pdfs/Grade_1.pdf'}}
+            <Pdf source={{uri: `file://${path}`}}
                 fitPolicy={0} spacing={3}
                 style={[
                     styles.bgTransparent,
-                    {height: vh100 - bottombarHeight - 28 - (portrait ? (70 + c.SPACER * 2) : (40 + c.SPACER * 1.5))}
+                    {height: vh100 - bottombarHeight - (portrait ? (115 + c.SPACER * 2) : (90 + c.SPACER * 1.5))}
                 ]}
                 ref={pdf => this.pdf = pdf}
-                page={1}
-                onLoadComplete={numberOfPages => {
-                }}
-                onPageChanged={page => {
-                }}
-                onError={error => {
-                    console.log(error)
-                }}
-                onPressLink={uri => {
-                }}
+                page={page || 1}
+                onLoadComplete={numberOfPages => {}}
+                onPageChanged={page => {}}
+                onError={error => {}}
+                onPressLink={uri => {}}
             />
         </Layouts>
     )

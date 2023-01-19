@@ -19,13 +19,13 @@
 @endsection
 
 @section('content')
-    <?php
-    $keyword = $param['keyword'];
-    $selected_type = $param['type'];
-    $selected_book = $param['book'];
-    $selected_books = $param['books'];
-    if (empty($selected_books)) $selected_books = [];
-    ?>
+    @php
+        $keyword = $param['keyword'] ?? '';
+        $selected_type = $param['type'] ?? '';
+        $selected_book = $param['book'] ?? '';
+        $selected_books = $param['books'] ?? [];
+        if (empty($selected_books)) $selected_books = [];
+    @endphp
     <div class="container text-muted">
         <form id="main-search-form" name="searchForm" action="" method="POST">
             <div id="main-search-box">
@@ -123,18 +123,18 @@
             <span class="book-error error small" style="display: none;">Please select book</span>
             @if (count($suggestions) > 0)
                 @foreach ($suggestions as $key => $suggestion)
-                    <?php
-                    $bound = '=-=-=-=-=-=';
-                    $keywords = explode($key, $keyword);
-                    for ($i = 1; $i < $keywords; $i++) {
-                        if (check_word($keywords[$i - 1], $keywords[$i])) {
-                            $keywords[$i - 1] .= $bound.$keywords[$i];
-                            unset($keywords[$i]);
-                            break;
+                    @php
+                        $bound = '=-=-=-=-=-=';
+                        $keywords = explode($key, $keyword);
+                        for ($i = 1; $i < $keywords; $i++) {
+                            if (check_word($keywords[$i - 1], $keywords[$i])) {
+                                $keywords[$i - 1] .= $bound.$keywords[$i];
+                                unset($keywords[$i]);
+                                break;
+                            }
                         }
-                    }
-                    $sentence = implode($key, $keywords);
-                    ?>
+                        $sentence = implode($key, $keywords);
+                    @endphp
                     <div class="error">
                         Did you mean:
                         @for ($i = 0; $i < count($suggestion); $i++)
@@ -143,51 +143,31 @@
                     </div>
                 @endforeach
             @endif
-            @if(!empty($results))
+            @if (!empty($param))
                 <div id="search-result" class="book-box mt-2">
                     <div id="total-found" class="search-result-item" style="display:none;">
                         <div class="book-title">
                             <h5 id="book-result" class="text-danger">Total 0 paragraph(s) found in 0 book(s).</h5>
                         </div>
                     </div>
-                    <?php
-                    $open_tag = '*=*=*=*=*='; $close_tag = '=*=*=*=*=*';
-                    $key = preg_replace('/\s+/', ' ', $keyword);
-                    $keywords = preg_split('/\s+or\s+/i', $key);
-                    if (count($keywords) == 1) {
-                        $keywords = preg_split('/\s+and\s+/i', $key);
-                    }
-                    $count = 0; $books = [];
-                    ?>
-                    @foreach ($results as $result)
-                        <?php
-                        $paragraph = $result['paragraph'];
-                        $array = [];
-                        foreach ($keywords as $key) {
-                            $key = trim($key);
-                            if (in_array($key, $array)) continue;
-                            $array[] = $key;
-                            $paragraph = highlight_word($paragraph, $key);
-                            if (strpos($key, '.') !== false) {
-                                $paragraph = highlight_word($paragraph, str_replace('.', '', $key));
-                            } else if (preg_match('/(^St\s+|\s+St\s+)/mi', $key)) {
-                                $key = preg_replace('/(^St\s+|\s+St\s+)/i', 'St. ', $key);
-                                $paragraph = highlight_word($paragraph, $key);
-                            }
-                        }
-                        $count++;
-                        if (!in_array($result['book_id'], $books)) $books[] = $result['book_id'];
-                        $paragraph = str_ireplace($open_tag, "<span class='highlight'>", $paragraph);
-                        $paragraph = str_ireplace($close_tag, "</span>", $paragraph);
-                        $book = $result['book'];
-                        if (empty($book['pdf'])) $link = '#';
-                        else $link = asset('public/uploads/'.$book['pdf']);
-                        ?>
+                    @php
+                        $open_tag = '*=*=*=*=*='; $close_tag = '=*=*=*=*=*'; $books = [];
+                    @endphp
+                    @forelse ($results as $result)
+                        @php
+                            $paragraph = $result['paragraph'];
+                            if (!in_array($result['book_id'], $books)) $books[] = $result['book_id'];
+                            $paragraph = str_ireplace($open_tag, "<span class='highlight'>", $paragraph);
+                            $paragraph = str_ireplace($close_tag, "</span>", $paragraph);
+                            $book = $result['book'];
+                            if (empty($book['pdf'])) $link = '#';
+                            else $link = asset('public/uploads/'.$book['pdf']);
+                        @endphp
                         <div class="search-result-item">
                             <div class="book-title">
                                 <h5 class="text-danger">{{ $result['book']['title'] }}</h5>
                                 <span><a href="javascript:void(0);" data-href="{{ $link }}" data-page="{{ $result['page'] }}"
-                                         target="_blank" class="pdf-book">PDF Page# {{ $result['page'] }}</a></span>
+                                            target="_blank" class="pdf-book">PDF Page# {{ $result['page'] }}</a></span>
                             </div>
                             <div class="book-content">
                                 <div class="col-lg-3 pl-0">
@@ -216,18 +196,17 @@
                                 </div>
                                 <div class="col-lg-1 py-1 image">
                                     <a href="javascript:void(0);" data-href="{{ $link }}" data-page="{{ $result['page'] }}"
-                                       target="_blank" class="pdf-book"><img src="{{ asset('public/assets/frontend/images/pdf-icon1.png') }}" alt="PDF"></a>
+                                        target="_blank" class="pdf-book"><img src="{{ asset('public/assets/frontend/images/pdf-icon1.png') }}" alt="PDF"></a>
                                 </div>
                             </div>
                         </div>
-                    @endforeach
-                    @if ($count == 0)
-                        <div class="search-result-item">
-                            <div class="book-title border-bottom-0 pb-0">
-                                <h5 class="text-danger">No results found for "{{ $keyword }}".</h5>
+                    @empty
+                        <div class="search-result-item pb-0">
+                            <div class="book-title border-bottom-0 py-0">
+                                <h5 class="text-danger my-2">No results found for "{{ $keyword }}".</h5>
                             </div>
                         </div>
-                    @endif
+                    @endforelse
                 </div>
                 <script type="text/javascript">
                     $(document).ready(function (){
@@ -299,8 +278,8 @@
 @section('script')
     <script type="text/javascript">
         $(function() {
-            @if (!empty($count))
-            $('#total-found').show().find('#book-result').text('Total {{ $count }} paragraph(s) found in {{ count($books) }} book(s).');
+            @if (!empty($results))
+                $('#total-found').show().find('#book-result').text('Total {{ count($results) }} paragraph(s) found in {{ count($books) }} book(s).');
             @endif
 
             $('.search-keyword').on('keyup', function(e) {
