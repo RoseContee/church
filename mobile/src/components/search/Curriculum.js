@@ -1,11 +1,12 @@
 import React, { useState } from 'react'
 import {
+    useWindowDimensions,
     View,
     Text,
     TouchableOpacity,
     Image
 } from 'react-native'
-import curriculumDB from '../../models/curriculum'
+import db from '../../models/curriculum'
 import ImageIcon from 'react-native-scalable-image'
 import Hr from '../Hr'
 import { open_tag, close_tag } from '../../libs/utils'
@@ -20,21 +21,27 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
-export default ({ navigation, route, result, book }) => {
+export default ({ navigation, route, curriculum, book, deleteBook }) => {
+    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
     const favoritePage = route && route.indexOf('Favorite') === 0
-    const [favorite, setFavoriteVal] = useState(!!result.favorite)
+    const [favorite, setFavoriteVal] = useState(!!curriculum.favorite)
 
     const openBook = () => {
         navigation.navigate('ViewBook', {
             path: book.download,
-            page: result.page,
+            page: curriculum.page,
             url: book.link
         })
     }
 
     const toggleFavorite = () => {
-        curriculumDB.update({id: result.id}, {favorite: favorite ? 0 : 1})
-        setFavoriteVal(!favorite)
+        db.update({id: curriculum.id}, {favorite: favorite ? 0 : 1})
+            .then(() => setFavoriteVal(!favorite))
+    }
+
+    const removeBook = () => {
+        db.update({id: curriculum.id}, {favorite: 0})
+            .then(() => deleteBook(curriculum.id))
     }
 
     const formatParagraph = paragraph => {
@@ -55,13 +62,22 @@ export default ({ navigation, route, result, book }) => {
     return (
         <View>
             <Hr />
-            <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentBetween, s.mb1]}>
-                <Text style={[s.h5, styles.textActive, s.mb0]}>{ book.category_id == 1 ? book.title : result.chapter }</Text>
+            <View style={[s.flexRow, s.justifyContentBetween, s.mb1]}>
+                <Text style={[
+                    s.h5, styles.textActive, s.mb0,
+                    {width: vw100 - 70 - c.SPACERS[2] - (portrait ? c.SPACERS[4] : c.SPACERS[5]) * 2}
+                ]}>
+                    { (book.category_id == 1 || favoritePage) ? book.title : curriculum.chapter }
+                </Text>
                 <View style={[s.flexRow]}>
-                    <ImageIcon source={openIcon} height={35} style={[s.mr2]} onPress={openBook} />
+                    <ImageIcon source={openIcon} height={35} style={[s.mr2]}
+                        onPress={openBook}
+                    />
                     {
                         favoritePage &&
-                        <ImageIcon source={trashIcon} height={35} />
+                        <ImageIcon source={trashIcon} height={35}
+                            onPress={removeBook}
+                        />
                         ||
                         <TouchableOpacity onPress={toggleFavorite}>
                             <Image source={favorite ? favoritedIcon : favoritIcon} style={{width: 35, height: 35}} />
@@ -72,21 +88,27 @@ export default ({ navigation, route, result, book }) => {
             {
                 book.category_id == 1 &&
                 <View>
-                    <Text style={[s.h6, s.textWhite]}>Chapter: { result.chapter }</Text>
+                    <Text style={[s.h6, s.textWhite]}>Chapter: { curriculum.chapter }</Text>
                     <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentBetween, s.mb3]}>
-                        <Text style={[s.h6, s.textWhite]}>Section: { result.section }</Text>
-                        <Text style={[s.h6, s.textWhite]}>Page#: { result.real_page }</Text>
+                        <Text style={[s.h6, s.textWhite]}>Section: { curriculum.section }</Text>
+                        <Text style={[s.h6, s.textWhite]}>Page#: { curriculum.real_page }</Text>
                     </View>
                 </View>
                 ||
-                <Text style={[s.h6, s.textWhite, s.mb3]}>{ result.section }</Text>
+                <View>
+                    {
+                        favoritePage &&
+                        <Text style={[s.h6, s.textWhite, s.mb3]}>{ curriculum.chapter }</Text>
+                    }
+                    <Text style={[s.h6, s.textWhite, s.mb3]}>{ curriculum.section }</Text>
+                </View>
             }
             <Text style={[styles.textActive]}>
-                { formatParagraph(result.paragraph) }
+                { formatParagraph(curriculum.paragraph) }
             </Text>
             {
                 book.category_id != 1 &&
-                <Text style={[s.h6, s.textWhite, s.mt3]}>Page#: { result.real_page }</Text>
+                <Text style={[s.h6, s.textWhite, s.mt3]}>Page#: { curriculum.real_page }</Text>
             }
         </View>
     )

@@ -7,7 +7,7 @@ import {
 } from 'react-native'
 import bookDB from '../models/book'
 import yearDB from '../models/year'
-import curriculumDB from '../models/curriculum'
+import db from '../models/curriculum'
 import Layouts from '../components/Layouts'
 import Button from '../components/Button'
 import SearchBox from '../components/search/TextInput'
@@ -97,7 +97,7 @@ export default ({ navigation, route }) => {
         if (searchingKeyword != keyword || !searching) return
         let curriculums, found = false, paragraph
         do {
-            curriculums = await curriculumDB.curriculums(selected, offset, limit)
+            curriculums = await db.curriculums(selected, offset, limit)
             offset += limit
             if (!curriculums.length) break
             curriculums.map(item => {
@@ -111,7 +111,7 @@ export default ({ navigation, route }) => {
         if (!curriculums.length) return setSearchedVal(!(searching = false))
     }
 
-    const searchBooks = keyword => {
+    const searchBook = keyword => {
         if (!keyword) return
         if ((type === 'one' && !selectedOne)
             || (type === 'multiple' && !selectedMulti.length)
@@ -131,7 +131,7 @@ export default ({ navigation, route }) => {
         return layoutMeasurement.height + contentOffset.y >= contentSize.height - paddingToBottom
     }
 
-    const onScroll = (nativeEvent) => { 
+    const onScroll = nativeEvent => { 
         if (isCloseToBottom(nativeEvent) && page === 'search' && searching) {
             setLoadingVal(true)
             setTimeout(() => searchThread(searchingKeyword), 100)
@@ -140,10 +140,8 @@ export default ({ navigation, route }) => {
 
     return (
         <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={'CURRICULUM'}
-            loading={page == 'search' && loading}
+            loading={page == 'search' && loading} onScroll={onScroll} scrollRef={scrollRef}
             openCurriculum={page => changePage(page)}
-            onScroll={nativeEvent => onScroll(nativeEvent)}
-            scrollRef={scrollRef}
         >
             {
                 page === 'list' &&
@@ -172,7 +170,7 @@ export default ({ navigation, route }) => {
                 ||
                 <View>
                     <SearchBox placeholder={'St. Mary and Humility. Piercing or Tattooing'}
-                        onSubmit={keyword => searchBooks(keyword)}
+                        onSubmit={searchBook}
                     />
                     <View style={[s.flexRow, s.alignItemsCenter, portrait ? [s.justifyContentCenter, s.mt3] : [s.justifyContentStart, {marginTop: -c.SPACER}]]}>
                         <Text style={[s.textWhite, portrait ? [styles.fs12, s.mr1] : [s.mr2]]}>Select Book:</Text>
@@ -226,12 +224,12 @@ export default ({ navigation, route }) => {
                         results.length &&
                         results.map((result, index) => {
                             return (
-                                <SearchResultItem key={index} navigation={navigation}
-                                    route={route.name} result={result}
-                                    book={books.find(el => el.id == result.book_id)}
+                                <SearchResultItem key={index} navigation={navigation} route={route.name}
+                                    curriculum={result} book={books.find(el => el.id == result.book_id)}
                                 />
                             )
-                        }) ||
+                        })
+                        ||
                         <SearchEmpty />
                     }
                 </View>

@@ -1,13 +1,20 @@
-import React from 'react'
+import React, { useState } from 'react'
 import {
     View,
-    Text
+    Text,
+    TouchableOpacity,
+    Image,
+    Linking
 } from 'react-native'
+import store from '../../store'
+import db from '../../models/song'
+import download from '../../libs/download'
 import ImageIcon from 'react-native-scalable-image'
 import Hr from '../Hr'
 
 import downloadIcon from '../../assets/images/icons/download2.png'
 import favoritIcon from '../../assets/images/icons/favorite.png'
+import favoritedIcon from '../../assets/images/icons/favorite3.png'
 import trashIcon from '../../assets/images/icons/trash.png'
 import songIcon from '../../assets/images/icons/song.png'
 import playIcon from '../../assets/images/icons/play.png'
@@ -17,41 +24,121 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
-export default ({ navigation, route, onPlay }) => {
+export default ({ navigation, route, song, deleteSong, onPlay }) => {
+    const favoritePage = route && route.indexOf('Favorite') === 0
+    const downloadPage = route && route.indexOf('Download') === 0
+    const [downloading, setDownloadingVal] = useState(false)
+    const [downloadingProgress, setDownloadingProgressVal] = useState(0)
+    const [downloaded, setDownloadedVal] = useState(!!song.download)
+    const [favorite, setFavoriteVal] = useState(!!song.favorite)
 
-    const favorite = route && route.indexOf('Favorite') === 0
-    const download = route && route.indexOf('Download') === 0
+    store.subscribe(() => {
+        const songs = store.getState().song
+        const v = songs.find(el => el.id == song.id)
+        if (v) {
+            if (v.progress == 100) {
+                setDownloadedVal(true)
+            } else {
+                setDownloadingVal(true)
+                setDownloadingProgressVal(v.progress)
+            }
+        }
+    })
+
+    const startDownload = () => {
+        setDownloadingVal(true)
+        const url = song.link,
+            songPath = download.songPath + `/${song.id}.mp3`
+        download.downloadFile(url, songPath, onDownloadProgress)
+            .then(downloadPath => {
+                db.update({id: song.id}, {download: downloadPath})
+                    .then(() => {
+                        store.dispatch({
+                            type: 'song/progress',
+                            payload: { id: song.id, progress: 100 }
+                        })
+                    })
+            })
+    }
+
+    const onDownloadProgress = (received, total) => {
+        const progress = Math.floor(received / total * 100)
+        store.dispatch({
+            type: 'song/progress',
+            payload: { id: song.id, progress: progress }
+        })
+    }
+
+    const toggleFavorite = () => {
+        db.update({id: song.id}, {favorite: favorite ? 0 : 1})
+            .then(() => setFavoriteVal(!favorite))
+    }
+
+    const removeSong = () => {
+        if (favoritePage) {
+            db.update({id: song.id}, {favorite: 0})
+                .then(() => deleteSong(song.id))
+        } else if (downloadPage) {
+            db.update({id: song.id}, {download: null})
+                .then(() => {
+                    download.deleteDownload(song.download)
+                    deleteSong(song.id)
+                })
+        }
+    }
+
+    const playOnine = () => {
+        Linking.openURL(song.link)
+    }
 
     return (
         <View>
             <Hr />
             <View style={s.row}>
                 <View style={[s.col8]}>
-                    <Text style={[s.h6, styles.textActive, s.mb0]}>JESUS HEALS SIMON'S MOTHER-IN-LAW</Text>
-                    <Text style={[s.h6, s.small, s.textWhite]}>Grade 1</Text>
-                    <Text style={[s.h4, s.textWhite]}>Kings of Kings</Text>
-                    <Text style={[s.h6, s.textWhite, s.mt2, s.mb0]}>SEPTEMBER</Text>
-                    <Text style={[s.h6, s.textWhite, s.mb0]}>FIRST SUNDAY</Text>
+                    <Text style={[s.h6, styles.textActive, s.mb0]}>{ song.lesson }</Text>
+                    <Text style={[s.h6, s.small, s.textWhite]}>{ song.book }</Text>
+                    <Text style={[s.h4, s.textWhite]}>{ song.title }</Text>
+                    <Text style={[s.h6, s.textWhite, s.mt2, s.mb0]}>{ song.chapter }</Text>
+                    <Text style={[s.h6, s.textWhite, s.mb0]}>{ song.section }</Text>
                 </View>
                 <View style={[s.col2]}>
                     <View style={[s.flexRow, s.justifyContentEnd]}>
                         {
-                            !download &&
-                            <ImageIcon source={downloadIcon} height={35} style={[s.mr2]} />
+                            !downloadPage && !downloaded &&
+                            <View style={s.mr2}>
+                                {
+                                    downloading &&
+                                    <View style={styles.downloadingOverlay}>
+                                        <Text style={styles.downloadingText}>{ downloadingProgress }%</Text>
+                                    </View>
+                                }
+                                <ImageIcon source={downloadIcon} height={35}
+                                    onPress={startDownload}
+                                />
+                            </View>
                         }
                         {
-                            (favorite || download) &&
-                            <ImageIcon source={trashIcon} height={35} />
+                            (favoritePage || downloadPage) &&
+                            <ImageIcon source={trashIcon} height={35}
+                                onPress={removeSong}
+                            />
                             ||
-                            <ImageIcon source={favoritIcon} height={35} />
+                            <TouchableOpacity onPress={toggleFavorite}>
+                                <Image source={favorite ? favoritedIcon : favoritIcon} style={{width: 35, height: 35}} />
+                            </TouchableOpacity>
                         }
                     </View>
                     <View style={[s.flexRow, s.justifyContentEnd, s.mtAuto, s.mb1]}>
                         {
-                            download &&
-                            <ImageIcon source={playIcon} width={50} onPress={() => onPlay()} />
+                            downloadPage &&
+                            <ImageIcon source={playIcon} width={50}
+                                onPress={() => onPlay(song.id)}
+                            />
                             ||
-                            <ImageIcon source={songIcon} width={50} onPress={() => {}} />
+                            <ImageIcon source={songIcon} width={50}
+                                onPress={playOnine}
+                            />
                         }
                     </View>
                 </View>

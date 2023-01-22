@@ -1,13 +1,20 @@
-import React from 'react'
+import React, { useState } from 'react'
 import {
     View,
-    Text
+    Text,
+    TouchableOpacity,
+    Image,
+    Linking
 } from 'react-native'
+import store from '../../store'
+import db from '../../models/video'
+import download from '../../libs/download'
 import ImageIcon from 'react-native-scalable-image'
 import Hr from '../Hr'
 
 import downloadIcon from '../../assets/images/icons/download2.png'
 import favoritIcon from '../../assets/images/icons/favorite.png'
+import favoritedIcon from '../../assets/images/icons/favorite3.png'
 import trashIcon from '../../assets/images/icons/trash.png'
 import videoIcon from '../../assets/images/icons/video.png'
 import playIcon from '../../assets/images/icons/play.png'
@@ -17,40 +24,124 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
-export default ({ navigation, route, onPlay }) => {
-    const favorite = route && route.indexOf('Favorite') === 0
-    const download = route && route.indexOf('Download') === 0
+export default ({ navigation, route, video, deleteVideo, onPlay }) => {
+    const favoritePage = route && route.indexOf('Favorite') === 0
+    const downloadPage = route && route.indexOf('Download') === 0
+    const [downloading, setDownloadingVal] = useState(false)
+    const [downloadingProgress, setDownloadingProgressVal] = useState(0)
+    const [downloaded, setDownloadedVal] = useState(!!video.download)
+    const [favorite, setFavoriteVal] = useState(!!video.favorite)
+
+    store.subscribe(() => {
+        const videos = store.getState().video
+        const v = videos.find(el => el.id == video.id)
+        if (v) {
+            if (v.progress == 100) {
+                setDownloadedVal(true)
+            } else {
+                setDownloadingVal(true)
+                setDownloadingProgressVal(v.progress)
+            }
+        }
+    })
+
+    const startDownload = () => {
+        setDownloadingVal(true)
+        download.youtubeLinks(video.link).then(url => {
+            if (!url) return setDownloadingVal(false)
+            const videoPath = download.videoPath + `/${video.id}.mp4`
+            download.downloadFile(url, videoPath, onDownloadProgress)
+                .then(downloadPath => {
+                    if (!downloadPath) return setDownloadingVal(false)
+                    db.update({id: video.id}, {download: downloadPath})
+                        .then(() => {
+                            store.dispatch({
+                                type: 'video/progress',
+                                payload: { id: video.id, progress: 100 }
+                            })
+                        })
+                })
+        })
+    }
+
+    const onDownloadProgress = (received, total) => {
+        const progress = Math.floor(received / total * 100)
+        store.dispatch({
+            type: 'video/progress',
+            payload: { id: video.id, progress: progress }
+        })
+    }
+
+    const toggleFavorite = () => {
+        db.update({id: video.id}, {favorite: favorite ? 0 : 1})
+            .then(() => setFavoriteVal(!favorite))        
+    }
+
+    const removeVideo = () => {
+        if (favoritePage) {
+            db.update({id: video.id}, {favorite: 0})
+                .then(() => deleteVideo(video.id))
+        } else if (downloadPage) {
+            db.update({id: video.id}, {download: null})
+                .then(() => {
+                    download.deleteDownload(video.download)
+                    deleteVideo(video.id)
+                })
+        }
+    }
+
+    const playOnine = () => {
+        Linking.openURL(video.link)
+    }
 
     return (
         <View>
             <Hr />
             <View style={s.row}>
                 <View style={[s.col8]}>
-                    <Text style={[s.h6, styles.textActive, s.mb0]}>JESUS HEALS SIMON'S MOTHER-IN-LAW</Text>
-                    <Text style={[s.h6, s.small, s.textWhite]}>Grade 1</Text>
-                    <Text style={[s.h4, s.textWhite]}>Kings of Kings</Text>
-                    <Text style={[s.h6, s.textWhite, s.mt2, s.mb0]}>SEPTEMBER</Text>
-                    <Text style={[s.h6, s.textWhite, s.mb0]}>FIRST SUNDAY</Text>
+                    <Text style={[s.h6, styles.textActive, s.mb0]}>{ video.lesson }</Text>
+                    <Text style={[s.h6, s.small, s.textWhite]}>{ video.book }</Text>
+                    <Text style={[s.h4, s.textWhite]}>{ video.title }</Text>
+                    <Text style={[s.h6, s.textWhite, s.mt2, s.mb0]}>{ video.chapter }</Text>
+                    <Text style={[s.h6, s.textWhite, s.mb0]}>{ video.section }</Text>
                 </View>
                 <View style={[s.col2]}>
                     <View style={[s.flexRow, s.justifyContentEnd]}>
                         {
-                            !download &&
-                            <ImageIcon source={downloadIcon} height={35} style={[s.mr2]} />
+                            !downloadPage && !downloaded &&
+                            <View style={s.mr2}>
+                                {
+                                    downloading &&
+                                    <View style={styles.downloadingOverlay}>
+                                        <Text style={styles.downloadingText}>{ downloadingProgress }%</Text>
+                                    </View>
+                                }
+                                <ImageIcon source={downloadIcon} height={35}
+                                    onPress={startDownload}
+                                />
+                            </View>
                         }
                         {
-                            (favorite || download) &&
-                            <ImageIcon source={trashIcon} height={35} />
+                            (favoritePage || downloadPage) &&
+                            <ImageIcon source={trashIcon} height={35}
+                                onPress={removeVideo}
+                            />
                             ||
-                            <ImageIcon source={favoritIcon} height={35} />
+                            <TouchableOpacity onPress={toggleFavorite}>
+                                <Image source={favorite ? favoritedIcon : favoritIcon} style={{width: 35, height: 35}} />
+                            </TouchableOpacity>
                         }
                     </View>
                     <View style={[s.flexRow, s.justifyContentEnd, s.mtAuto, s.mb1]}>
                         {
-                            download &&
-                            <ImageIcon source={playIcon} width={50} onPress={() => onPlay()} />
+                            downloadPage &&
+                            <ImageIcon source={playIcon} width={50}
+                                onPress={() => onPlay(video.id)}
+                            />
                             ||
-                            <ImageIcon source={videoIcon} width={50} onPress={() => {}} />
+                            <ImageIcon source={videoIcon} width={50}
+                                onPress={playOnine}
+                            />
                         }
                     </View>
                 </View>

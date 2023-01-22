@@ -81,7 +81,7 @@ class ColoringController extends Controller
         try {
             DB::beginTransaction();
             $ids = $ids_sqlite = [];
-            $i = 0; $error = false;
+            $i = 0; $error = $book_error = $title_error = false;
             $csv = $request->file('csv');
             $filepath = $csv->getRealPath();
             $csv_file = fopen($filepath, 'r');
@@ -97,8 +97,10 @@ class ColoringController extends Controller
                     && !strcasecmp($row[4], 'Page')
                     && !strcasecmp($row[5], 'PDF Page')
                 ) continue;
-                if (empty($books[$row[0]]) || is_int($row[4])) {
-                    $error = true; break;
+                if (empty($books[$row[0]])) {
+                    $book_error = true; break;
+                } else if (!$row[3] || is_int($row[4])) {
+                    $title_error = true; break;
                 }
                 $book_id = $books[$row[0]]; $chapter = $row[1] ?: null; $section = $row[2] ?: null;
                 $lesson = $row[3]; $page = $row[4]; $real_page = $row[5];
@@ -147,9 +149,12 @@ class ColoringController extends Controller
                 $ids_sqlite[] = $coloring_id;
             }
             fclose($csv_file);
-            if ($error) {
+            if ($error || $book_error || $title_error) {
                 DB::rollBack();
-                return back()->with('error_message', 'Invalid csv file format.');
+                if ($error) $message = 'Invalid csv file format.';
+                else if ($title_error) $message = 'Incorrect lesson title or page number.';
+                else $message = 'Incorrect book title. Please check all book titles to see if they exist in book list.';
+                return back()->with('error_message', $message);
             }
             Coloring::whereNotIn('id', $ids)->delete();
             DB::connection('sqlite')->table('colorings')

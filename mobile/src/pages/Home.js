@@ -1,11 +1,12 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import {
-    PermissionsAndroid,
     useWindowDimensions,
+    BackHandler,
     View,
     TouchableOpacity,
     Text
 } from 'react-native'
+import { useIsFocused } from '@react-navigation/native'
 import ImageIcon from 'react-native-scalable-image'
 import Layouts from '../components/Layouts'
 
@@ -26,6 +27,8 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
 
+let isHome
+
 const MenuItem = ({ onPress, icon, text }) => {
     const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
 
@@ -41,8 +44,25 @@ const MenuItem = ({ onPress, icon, text }) => {
 
 export default ({ navigation, route }) => {
     const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
-    const openPage = (page, category) => navigation.navigate(page, {category_id: category})
-    
+    const isFocused = useIsFocused()
+
+    useEffect(() => {
+        isHome = isFocused
+        const backHandler = BackHandler.addEventListener(
+            'hardwareBackPress',
+            () => {
+                isHome && BackHandler.exitApp()
+            },
+        )
+        return () => backHandler.remove()
+    }, [])
+
+    useEffect(() => {
+        isHome = isFocused
+    }, [isFocused])
+
+    const openPage = (page, category) => navigation.navigate(page, {category: category})
+
     return (
         <Layouts navigation={navigation} route={route.name}>
             <View style={[s.alignItemsCenter, portrait ? s.my4 : {marginTop: -c.SPACER * 2}]}>

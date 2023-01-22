@@ -1,15 +1,19 @@
-import React from 'react'
+import React, { useState } from 'react'
 import {
     useWindowDimensions,
     View,
-    Text
+    Text,
+    TouchableOpacity,
+    Image
 } from 'react-native'
+import db from '../../models/coloring'
 import ImageIcon from 'react-native-scalable-image'
 import Pdf from 'react-native-pdf'
 import Hr from '../Hr'
 
 import openIcon from '../../assets/images/icons/curriculum2.png'
 import favoritIcon from '../../assets/images/icons/favorite.png'
+import favoritedIcon from '../../assets/images/icons/favorite3.png'
 import trashIcon from '../../assets/images/icons/trash.png'
 
 import BootstrapStyleSheet from 'react-native-bootstrap-styles'
@@ -17,44 +21,68 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
-export default ({ navigation, route }) => {
+export default ({ navigation, route, coloring, deleteColoring }) => {
     const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
-    const favorite = route && route.indexOf('Favorite') === 0
+    const favoritePage = route && route.indexOf('Favorite') === 0
+    const [favorite, setFavoriteVal] = useState(!!coloring.favorite)
+
+    const openBook = () => {
+        navigation.navigate('ViewBook', {
+            path: coloring.download,
+            page: coloring.page,
+            url: coloring.link
+        })
+    }
+
+    const toggleFavorite = () => {
+        db.update({id: coloring.id}, {favorite: favorite ? 0 : 1})
+            .then(() => setFavoriteVal(!favorite))
+    }
+
+    const removeColoring = () => {
+        db.update({id: coloring.id}, {favorite: 0})
+            .then(() => deleteColoring(coloring.id))
+    }
 
     return (
         <View>
             <Hr />
             <View style={[s.row, s.pl2]}>
                 <View style={[s.col3, s.justifyContentCenter, s.alignItemsCenter]}>
-                    {/* file:///storage/emulated/0/Download/Grade_1.pdf */}
-                    <Pdf source={{uri: 'https://copticssc.org/public/uploads/pdfs/Grade_1.pdf'}}
+                    <Pdf source={{uri: `file://${coloring.download}`}}
                         fitPolicy={0} enablePaging={true}
                         style={[
                             styles.bgTransparent,
                             {width: vw100 / 12 * 3 - (portrait ? 0 : c.SPACER), height: (vw100 / 12 * 3 - (portrait ? 0 : c.SPACER)) * 1.4},
                             styles.colorBorder
                         ]}
-                        page={37}
+                        page={coloring.page}
                     />
                 </View>
                 <View style={[s.col6, s.dFlex, s.flexColumn]}>
-                    <Text style={[portrait ? s.h5 : s.h2, styles.textActive, s.mb0]}>JESUS HEALS SIMON'S MOTHER-IN-LAW</Text>
-                    <Text style={[portrait ? s.small : styles.fs20, s.textWhite]}>Grade 1</Text>
-                    <Text style={[!portrait && styles.fs24, s.textWhite, s.mtAuto]}>SEPTEMBER</Text>
-                    <Text style={[!portrait && styles.fs24, s.textWhite]}>FIRST SUNDAY</Text>
+                    <Text style={[portrait ? s.h5 : s.h2, styles.textActive, s.mb0]}>{ coloring.lesson || '&nbsp;' }</Text>
+                    <Text style={[portrait ? s.small : styles.fs20, s.textWhite]}>{ coloring.book }</Text>
+                    <Text style={[!portrait && styles.fs24, s.textWhite, s.mtAuto]}>{ coloring.chapter || '&nbsp;' }</Text>
+                    <Text style={[!portrait && styles.fs24, s.textWhite]}>{ coloring.section || '&nbsp;' }</Text>
                 </View>
                 <View style={[s.col3, s.dFlex, s.flexColumn]}>
                     <View style={[s.flexRow, s.justifyContentEnd]}>
-                        <ImageIcon source={openIcon} height={35} style={[s.mr2]} />
+                        <ImageIcon source={openIcon} height={35} style={[s.mr2]}
+                            onPress={openBook}
+                        />
                         {
-                            favorite &&
-                            <ImageIcon source={trashIcon} height={35} />
+                            favoritePage &&
+                            <ImageIcon source={trashIcon} height={35}
+                                onPress={removeColoring}
+                            />
                             ||
-                            <ImageIcon source={favoritIcon} height={35} />
+                            <TouchableOpacity onPress={toggleFavorite}>
+                                <Image source={favorite ? favoritedIcon : favoritIcon} style={{width: 35, height: 35}} />
+                            </TouchableOpacity>
                         }
                     </View>
                     <Text style={[portrait ? s.small : styles.fs20, s.textWhite, styles.textRight, s.mtAuto]}>
-                        Page#: <Text>100</Text>
+                        Page#: { coloring.real_page }
                     </Text>
                 </View>
             </View>

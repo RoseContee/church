@@ -70,7 +70,7 @@ const BottomMenuItem = ({ onPress, icon, text }) => {
     )
 }
 
-export default ({ children, navigation, route, titleIcon, title, loading, goBack, openCurriculum, openBook, openLink, onScroll, scrollRef }) => {
+export default ({ children, navigation, route, titleIcon, title, loading, onScroll, scrollRef, goBack, openCurriculum, openBook, openLink }) => {
     const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
 
     const mainPage = route === 'Home'
@@ -197,7 +197,10 @@ export default ({ children, navigation, route, titleIcon, title, loading, goBack
                         {
                             !mainPage && route !== 'ViewBook' &&
                             <View style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter]}>
-                                <View style={[s.flexRow, s.alignItemsCenter]}>
+                                <View style={[
+                                    s.flexRow, s.alignItemsCenter,
+                                    {width: vw100 - 35 - (portrait ? c.SPACERS[4] : c.SPACERS[5]) * 2 - (route === 'Curriculum' ? 35 + c.SPACERS[2] : 0)}
+                                ]}>
                                     <ImageIcon source={titleIcon} height={35} />
                                     <Text style={[styles.headerTitle, s.ml2]}>{ title }</Text>
                                 </View>

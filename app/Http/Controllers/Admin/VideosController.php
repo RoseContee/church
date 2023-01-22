@@ -79,7 +79,7 @@ class VideosController extends Controller
         try {
             DB::beginTransaction();
             $ids = $ids_sqlite = [];
-            $i = 0; $error = false;
+            $i = 0; $error = $book_error = $title_error = $link_error = false;
             $csv = $request->file('csv');
             $filepath = $csv->getRealPath();
             $csv_file = fopen($filepath, 'r');
@@ -95,8 +95,14 @@ class VideosController extends Controller
                     && !strcasecmp($row[4], 'Title')
                     && !strcasecmp($row[5], 'Link')
                 ) continue;
-                if (empty($books[$row[0]]) || filter_var($row[5], FILTER_VALIDATE_URL) === false) {
-                    $error = true; break;
+                if (empty($books[$row[0]])) {
+                    $book_error = true; break;
+                } else if (!$row[3] || !$row[4]) {
+                    $title_error = true; break;
+                } else if (filter_var($row[5], FILTER_VALIDATE_URL) === false
+                    || (stripos($row[5], 'https://youtube.com/') !== false && stripos($row[5], 'https://www.youtube.com/') !== false)
+                ) {
+                    $link_error = true; break;
                 }
                 $book_id = $books[$row[0]]; $chapter = $row[1] ?: null; $section = $row[2] ?: null;
                 $lesson = $row[3]; $title = $row[4]; $link = $row[5];
@@ -145,9 +151,13 @@ class VideosController extends Controller
                 $ids_sqlite[] = $video_id;
             }
             fclose($csv_file);
-            if ($error) {
+            if ($error || $book_error || $title_error || $link_error) {
                 DB::rollBack();
-                return back()->with('error_message', 'Invalid csv file format.');
+                if ($error) $message = 'Invalid csv file format.';
+                else if ($book_error) $message = 'Incorrect book title. Please check all book titles to see if they exist in book list.';
+                else if ($title_error) $message = 'Incorrect lesson or video title.';
+                else $message = 'Invalid video link. Please upload only the YouTube link.';
+                return back()->with('error_message', $message);
             }
             Video::whereNotIn('id', $ids)->delete();
             DB::connection('sqlite')->table('videos')
@@ -182,13 +192,18 @@ class VideosController extends Controller
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
+        $link = $request['link'];
+        if (stripos($link, 'https://youtube.com/') !== false && stripos($link, 'https://www.youtube.com/') !== false) {
+            $validator->errors()->add('link', 'Invalid video link. Please upload only the YouTube link.');
+            return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
+        }
         $video              = new Video();
         $video['book_id']   = $request['book'];
         $video['chapter']   = $request['chapter'];
         $video['section']   = $request['section'];
         $video['lesson']    = $request['lesson'];
         $video['title']     = $request['title'];
-        $video['link']      = $request['link'];
+        $video['link']      = $link;
         $video->save();
         DB::connection('sqlite')->table('videos')
             ->insert([
@@ -197,7 +212,7 @@ class VideosController extends Controller
                 'section' => $request['section'],
                 'lesson'  => $request['lesson'],
                 'title'   => $request['title'],
-                'link'    => $request['link'],
+                'link'    => $link,
             ]);
         Setting::saveSetting('videos_update', date('Y-m-d H:i:s'));
         return redirect()->route('admin.videos.index')->with('success_message', 'Successfully added!');
@@ -229,17 +244,22 @@ class VideosController extends Controller
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
+        $link = $request['link'];
+        if (stripos($link, 'https://youtube.com/') !== false && stripos($link, 'https://www.youtube.com/') !== false) {
+            $validator->errors()->add('link', 'Invalid video link. Please upload only the YouTube link.');
+            return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
+        }
         if ($video['chapter'] != $request['chapter']
             || $video['section'] != $request['section']
             || $video['lesson'] != $request['lesson']
             || $video['title'] != $request['title']
-            || $video['link'] != $request['link']
+            || $video['link'] != $link
         ) {
             $video['chapter'] = $request['chapter'];
             $video['section'] = $request['section'];
             $video['lesson'] = $request['lesson'];
             $video['title'] = $request['title'];
-            $video['link'] = $request['link'];
+            $video['link'] = $link;
             $video->save();
             DB::connection('sqlite')->table('videos')
                 ->where('id', $id)
@@ -248,7 +268,7 @@ class VideosController extends Controller
                     'section' => $request['section'],
                     'lesson'  => $request['lesson'],
                     'title'   => $request['title'],
-                    'link'    => $request['link'],
+                    'link'    => $link,
                 ]);
             Setting::saveSetting('videos_update', date('Y-m-d H:i:s'));
         }

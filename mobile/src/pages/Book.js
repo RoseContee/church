@@ -4,7 +4,7 @@ import {
     Text
 } from 'react-native'
 import bookDB from '../models/book'
-import curriculumDB from '../models/curriculum'
+import db from '../models/curriculum'
 import Layouts from '../components/Layouts'
 import SearchBox from '../components/search/TextInput'
 import Hr from '../components/Hr'
@@ -22,13 +22,13 @@ import styles from '../libs/styles'
 let searchingKeyword, searching, offset, limit = 1000, resultsTemp, firstSearch
 
 export default ({ navigation, route }) => {
-    const { category_id } = route.params
+    const { category } = route.params
     const scrollRef = useRef()
     const [title, setTitleVal] = useState(
-        category_id == 2 ? "SERVANT'S PREP"
-        : category_id == 3 ? 'HYMNS OF PRAISE'
-        : category_id == 4 ? 'CONTEMPORARY'
-        : category_id == 5 ? 'CHURCH AGAPE'
+        category == 2 ? "SERVANT'S PREP"
+        : category == 3 ? 'HYMNS OF PRAISE'
+        : category == 4 ? 'CONTEMPORARY'
+        : category == 5 ? 'CHURCH AGAPE'
         : 'SPIRITUAL SUBJECTS'
     )
     const [book, setBookVal] = useState(null)
@@ -37,7 +37,7 @@ export default ({ navigation, route }) => {
     const [results, setResultsVal] = useState([])
 
     useEffect(() => {
-        bookDB.first({category_id: category_id}).then(book => setBookVal(book))
+        bookDB.first({category_id: category}).then(book => setBookVal(book))
     }, [])
 
     const openBook = async () => {
@@ -52,7 +52,7 @@ export default ({ navigation, route }) => {
         if (!book || searchingKeyword != keyword || !searching) return
         let curriculums, found = false, paragraph
         do {
-            curriculums = await curriculumDB.curriculums(book.id, offset, limit)
+            curriculums = await db.curriculums(book.id, offset, limit)
             offset += limit
             if (!curriculums.length) break
             curriculums.map(item => {
@@ -66,7 +66,7 @@ export default ({ navigation, route }) => {
         if (!curriculums.length) return setSearchedVal(!(searching = false))
     }
 
-    const searchBooks = keyword => {
+    const searchBook = keyword => {
         if (!book) return alert('Cannot find book.')
         if (!keyword) return
         offset = 0, searchingKeyword = keyword, searching = firstSearch = true
@@ -79,7 +79,7 @@ export default ({ navigation, route }) => {
         return layoutMeasurement.height + contentOffset.y >= contentSize.height - paddingToBottom
     }
 
-    const onScroll = (nativeEvent) => { 
+    const onScroll = nativeEvent => { 
         if (isCloseToBottom(nativeEvent) && searching) {
             setLoadingVal(true)
             setTimeout(() => searchThread(searchingKeyword), 100)
@@ -88,13 +88,11 @@ export default ({ navigation, route }) => {
 
     return (
         <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={title}
-            loading={loading}
-            openBook={() => openBook()}
-            onScroll={nativeEvent => onScroll(nativeEvent)}
-            scrollRef={scrollRef}
+            loading={loading} onScroll={onScroll} scrollRef={scrollRef}
+            openBook={openBook}
         >
             <SearchBox placeholder={'St. Mary and Humility. Piercing or Tattooing'}
-                onSubmit={keyword => searchBooks(keyword)}
+                onSubmit={searchBook}
             />
             {
                 (results.length || searched) &&
@@ -110,12 +108,12 @@ export default ({ navigation, route }) => {
                         results.length &&
                         results.map((result, index) => {
                             return (
-                                <SearchResultItem key={index} navigation={navigation}
-                                    route={route.name} result={result}
-                                    book={book}
+                                <SearchResultItem key={index} navigation={navigation} route={route.name}
+                                    curriculum={result} book={book}
                                 />
                             )
-                        }) ||
+                        })
+                        ||
                         <SearchEmpty />
                     }
                 </View>

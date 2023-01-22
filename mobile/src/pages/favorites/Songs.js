@@ -1,12 +1,14 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import {
     View,
     Text
 } from 'react-native'
+import db from '../../models/song'
 import Layouts from '../../components/Layouts'
 import SearchBox from '../../components/search/TextInput'
 import SearchResultItem from '../../components/search/Song'
 import SearchEmpty from '../../components/search/Empty'
+import { searchString } from '../../libs/utils'
 
 import titleIcon from '../../assets/images/icons/header/favorite.png'
 
@@ -15,35 +17,74 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
-export default ({ navigation, route }) => {
-    const [searched, changeSearchedVal] = useState(false)
-    const [results, changeResultsVal] = useState([1, 2, 3, 4])
+let songs = [], searchedSongs = [], offset = 0, limit = 10, searchingKeyword = ''
 
-    const searchSongs = keyword => {
-        if (!keyword) {
-            changeSearchedVal(false)
-            changeResultsVal([])
-            return
+export default ({ navigation, route }) => {
+    const scrollRef = useRef()
+    const [loading, setLoadingVal] = useState(true)
+    const [number, setNumberVal] = useState(0)
+    const [searched, setSearchedVal] = useState(false)
+    const [results, setResultsVal] = useState([])
+
+    useEffect(() => {
+        db.search(null, 'favorite').then(data => {
+            initSearchedResults(songs = data)
+            setLoadingVal(false)
+        })
+    }, [])
+
+    const initSearchedResults = results => {
+        searchedSongs = results
+        setNumberVal(searchedSongs.length)
+        setResultsVal(searchedSongs.slice(offset, limit))
+    }
+
+    const searchSong = keyword => {
+        searchingKeyword = keyword, offset = 0
+        initSearchedResults(songs.filter(el => {
+            return searchString(el.book, keyword)
+                || searchString(el.title, keyword) || searchString(el.chapter, keyword)
+                || searchString(el.section, keyword) || searchString(el.lesson, keyword)
+        }))
+        setSearchedVal(!!keyword || !!searchedSongs.length)
+    }
+
+    const isCloseToBottom = ({layoutMeasurement, contentOffset, contentSize}) => {
+        const paddingToBottom = 10
+        return layoutMeasurement.height + contentOffset.y >= contentSize.height - paddingToBottom
+    }
+
+    const onScroll = nativeEvent => { 
+        if (isCloseToBottom(nativeEvent) && offset + limit < searchedSongs.length) {
+            setResultsVal(results.concat(searchedSongs.slice(offset += limit, offset + limit)))
         }
-        changeSearchedVal(true)
-        changeResultsVal([])
+    }
+
+    const deleteSong = id => {
+        songs = songs.filter(el => el.id != id)
+        searchSong(searchingKeyword)
     }
 
     return (
-        <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={"FAVOURITES"}>
-            <SearchBox onPress={keyword => searchSongs(keyword)} />
+        <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={"FAVOURITES"}
+            loading={loading} onScroll={onScroll} scrollRef={scrollRef}
+        >
+            <SearchBox onChangeText={searchSong} />
             <View style={[s.flexRow, s.justifyContentBetween, s.mt4]}>
                 <Text style={[s.h4, s.fontWeightBold, s.textWhite, s.mb0]}>Favourite Songs</Text>
-                <Text style={[s.fontWeightBold, s.small, styles.textActive]}>(157)</Text>
+                <Text style={[s.fontWeightBold, s.small, styles.textActive]}>({ number })</Text>
             </View>
             <View>
                 {
-                    (!searched || results.length) &&
+                    results.length &&
                     results.map((result, index) => {
                         return (
-                            <SearchResultItem key={index} route={route.name} onPress={() => {}} />
+                            <SearchResultItem key={index} navigation={navigation} route={route.name}
+                                song={result} deleteSong={deleteSong}
+                            />
                         )
-                    }) ||
+                    })
+                    ||
                     searched && <SearchEmpty />
                 }
             </View>

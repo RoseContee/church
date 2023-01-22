@@ -20,6 +20,7 @@ import FavoriteBooks from './src/pages/favorites/Books'
 import FavoriteVideos from './src/pages/favorites/Videos'
 import FavoriteSongs from './src/pages/favorites/Songs'
 import FavoriteColoring from './src/pages/favorites/Coloring'
+import FavoriteSermonettes from './src/pages/favorites/Sermonettes'
 import About from './src/pages/About'
 
 const Stack = createNativeStackNavigator()
@@ -46,6 +47,7 @@ export default () => {
                 <Stack.Screen name="FavoriteVideos" component={FavoriteVideos} options={{ headerShown: false }} />
                 <Stack.Screen name="FavoriteSongs" component={FavoriteSongs} options={{ headerShown: false }} />
                 <Stack.Screen name="FavoriteColoring" component={FavoriteColoring} options={{ headerShown: false }} />
+                <Stack.Screen name="FavoriteSermonettes" component={FavoriteSermonettes} options={{ headerShown: false }} />
                 <Stack.Screen name="About" component={About} options={{ headerShown: false }} />
             </Stack.Navigator>
         </NavigationContainer>

@@ -8,7 +8,7 @@ export class Curriculum extends Database {
     async curriculums(selected, offset, limit) {
         const db = await this.connectDB()
         return await new Promise(resolve => {
-            if (!db) return resolve(null)
+            if (!db) return resolve([])
             let cond_fields, args = []
             if (Array.isArray(selected)) {
                 cond_fields = `book_id IN (${'?,'.repeat(selected.length).slice(0, selected.length * 2 - 1)})`
@@ -27,7 +27,33 @@ export class Curriculum extends Database {
                     }
                     resolve(data)
                 },
-                () => resolve(null)
+                () => resolve([])
+            )
+        })
+    }
+    async search(keyword, where) {
+        const db = await this.connectDB()
+        return await new Promise(resolve => {
+            if (!db) return resolve([])
+            let cond = '', args = []
+            if (keyword) {
+                keyword = keyword.replace(/\s+/g, ' ')
+                cond = ` WHERE (books.title LIKE ? OR chapter LIKE ? OR section LIKE ? OR lesson LIKE ?) `
+                args = [`%${keyword}%`, `%${keyword}%`, `%${keyword}%`, `%${keyword}%`]
+            }
+            if (where == 'favorite') cond += `${cond ? ' AND' : ' WHERE'} ${this.table}.favorite = 1 `
+            db.executeSql(
+                `SELECT ${this.table}.*, books.category_id, books.title, books.link, books.download FROM ${this.table}
+                    JOIN books ON ${this.table}.book_id = books.id ${cond}`,
+                args,
+                res => {
+                    const data = []
+                    for (let i = 0; i < res.rows.length; i++) {
+                        data.push(res.rows.item(i))
+                    }
+                    resolve(data)
+                },
+                () => resolve([])
             )
         })
     }

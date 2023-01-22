@@ -1,12 +1,15 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import {
     View,
     Text
 } from 'react-native'
+import db from '../../models/sermonette'
 import Layouts from '../../components/Layouts'
 import SearchBox from '../../components/search/TextInput'
 import SearchResultItem from '../../components/search/Sermonette'
 import SearchEmpty from '../../components/search/Empty'
+import Player from '../../components/media/Sermonette'
+import { searchString } from '../../libs/utils'
 
 import titleIcon from '../../assets/images/icons/header/download.png'
 
@@ -15,38 +18,107 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
-export default ({ navigation, route }) => {
-    const [searched, changeSearchedVal] = useState(false)
-    const [results, changeResultsVal] = useState([1, 2, 3, 4])
+let sermonettes = [], searchedSermonettes = [], offset = 0, limit = 10, searchingKeyword = ''
 
-    const searchVideos = keyword => {
-        if (!keyword) {
-            changeSearchedVal(false)
-            changeResultsVal([])
-            return
+export default ({ navigation, route }) => {
+    const scrollRef = useRef()
+    const [loading, setLoadingVal] = useState(true)
+    const [number, setNumberVal] = useState(0)
+    const [searched, setSearchedVal] = useState(false)
+    const [results, setResultsVal] = useState([])
+    const [playingSermonette, setPlayingSermonetteVal] = useState(null)
+
+    useEffect(() => {
+        db.search(null, 'download').then(data => {
+            initSearchedResults(sermonettes = data)
+            setLoadingVal(false)
+        })
+    }, [])
+
+    const initSearchedResults = results => {
+        searchedSermonettes = results
+        setNumberVal(searchedSermonettes.length)
+        setResultsVal(searchedSermonettes.slice(offset, limit))
+    }
+
+    const searchSermonette = keyword => {
+        closePlayScreen()
+        searchingKeyword = keyword, offset = 0
+        initSearchedResults(sermonettes.filter(el => {
+            return searchString(el.title, keyword)
+        }))
+        setSearchedVal(!!keyword || !!searchedSermonettes.length)
+    }
+
+    const isCloseToBottom = ({layoutMeasurement, contentOffset, contentSize}) => {
+        const paddingToBottom = 10
+        return layoutMeasurement.height + contentOffset.y >= contentSize.height - paddingToBottom
+    }
+
+    const onScroll = nativeEvent => { 
+        if (isCloseToBottom(nativeEvent) && offset + limit < searchedSermonettes.length) {
+            setResultsVal(results.concat(searchedSermonettes.slice(offset += limit, offset + limit)))
         }
-        changeSearchedVal(true)
-        changeResultsVal([])
+    }
+
+    const deleteSermonette = id => {
+        sermonettes = sermonettes.filter(el => el.id != id)
+        searchSermonette(searchingKeyword)
+    }
+
+    const playSermonette = id => {
+        const index = sermonettes.findIndex(el => el.id == id)
+        setPlayingSermonetteVal(sermonettes[index])
+    }
+
+    const closePlayScreen = () => {
+        setPlayingSermonetteVal(null)
+    }
+
+    const onPrev = repeat => {
+        let len = searchedSermonettes.length,
+            currentIndex = searchedSermonettes.findIndex(el => el.id == playingSermonette.id),
+            prevIndex = (currentIndex - 1 + len) % len
+        setPlayingSermonetteVal({...searchedSermonettes[prevIndex]})
+    }
+
+    const onNext = repeat => {
+        let len = searchedSermonettes.length,
+            currentIndex = searchedSermonettes.findIndex(el => el.id == playingSermonette.id),
+            nextIndex = (currentIndex + 1) % len
+        if (nextIndex == 0 && !repeat) return
+        setPlayingSermonetteVal({...searchedSermonettes[nextIndex]})
     }
 
     return (
-        <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={"DOWNLOADS"}>
-            <SearchBox onPress={keyword => searchVideos(keyword)} />
-            <View style={[s.flexRow, s.justifyContentBetween, s.mt4]}>
-                <Text style={[s.h4, s.fontWeightBold, s.textWhite, s.mb0]}>Download Sermonettes</Text>
-                <Text style={[s.fontWeightBold, s.small, styles.textActive]}>(157)</Text>
-            </View>
-            <View>
-                {
-                    (!searched || results.length) &&
-                    results.map((result, index) => {
-                        return (
-                            <SearchResultItem key={index} route={route.name} onPress={() => {}} />
-                        )
-                    }) ||
-                    searched && <SearchEmpty />
-                }
-            </View>
+        <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={"DOWNLOADS"}
+            loading={loading} onScroll={onScroll} scrollRef={scrollRef}
+            goBack={() => playingSermonette ? closePlayScreen() : navigation.goBack()}
+        >
+            <SearchBox onChangeText={searchSermonette} />
+            {
+                playingSermonette &&
+                <Player sermonette={playingSermonette}  onPrev={onPrev} onNext={onNext} />
+                ||
+                <View>
+                    <View style={[s.flexRow, s.justifyContentBetween, s.mt4]}>
+                        <Text style={[s.h4, s.fontWeightBold, s.textWhite, s.mb0]}>Download Sermonettes</Text>
+                        <Text style={[s.fontWeightBold, s.small, styles.textActive]}>({ number })</Text>
+                    </View>
+                    {
+                        results.length &&
+                        results.map((result, index) => {
+                            return (
+                                <SearchResultItem key={index} navigation={navigation} route={route.name}
+                                    sermonette={result} deleteSermonette={deleteSermonette} onPlay={playSermonette}
+                                />
+                            )
+                        })
+                        ||
+                        searched && <SearchEmpty />
+                    }
+                </View>
+            }
         </Layouts>
     )
 }

@@ -68,7 +68,8 @@ class SermonettesController extends Controller
             DB::beginTransaction();
             Sermonette::truncate();
             DB::connection('sqlite')->table('sermonettes')->truncate();
-            $i = 0; $error = false;
+            $i = 0; $error = $title_error = $link_error = false;
+            $now = now(); $created_at = date('F Y');
             $csv = $request->file('csv');
             $filepath = $csv->getRealPath();
             $csv_file = fopen($filepath, 'r');
@@ -80,23 +81,33 @@ class SermonettesController extends Controller
                     && !strcasecmp($row[0], 'Title')
                     && !strcasecmp($row[1], 'Link')
                 ) continue;
-                if (filter_var($row[1], FILTER_VALIDATE_URL) === false) {
-                    $error = true; break;
+                if (!$row[0]) {
+                    $title_error = true; break;
+                } else if (filter_var($row[1], FILTER_VALIDATE_URL) === false
+                    || (stripos($row[1], 'https://youtube.com/') !== false && stripos($row[1], 'https://www.youtube.com/') !== false)
+                ) {
+                    $link_error = true; break;
                 }
                 Sermonette::create([
                     'title' => $row[0],
                     'link'  => $row[1],
+                    'created_at' => $now,
+                    'updated_at' => $now,
                 ]);
                 DB::connection('sqlite')->table('sermonettes')
                     ->insert([
                         'title' => $row[0],
                         'link'  => $row[1],
+                        'created_at' => $created_at,
                     ]);
             }
             fclose($csv_file);
-            if ($error) {
+            if ($error || $title_error || $link_error) {
                 DB::rollBack();
-                return back()->with('error_message', 'Invalid csv file format.');
+                if ($error) $message = 'Invalid csv file format.';
+                else if ($title_error) $message = 'Incorrect sermonette title.';
+                else $message = 'Invalid video link. Please upload only the YouTube link.';
+                return back()->with('error_message', $message);
             }
             Setting::saveSetting('sermonettes_update', date('Y-m-d H:i:s'));
             DB::commit();
@@ -120,14 +131,23 @@ class SermonettesController extends Controller
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
+        $link = $request['link'];
+        if (stripos($link, 'https://youtube.com/') !== false && stripos($link, 'https://www.youtube.com/') !== false) {
+            $validator->errors()->add('link', 'Invalid video link. Please upload only the YouTube link.');
+            return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
+        }
+        $now = now(); $created_at = date('F Y');
         $sermonette          = new Sermonette();
         $sermonette['title'] = $request['title'];
-        $sermonette['link']  = $request['link'];
+        $sermonette['link']  = $link;
+        $sermonette['created_at'] = $now;
+        $sermonette['updated_at'] = $now;
         $sermonette->save();
         DB::connection('sqlite')->table('sermonettes')
             ->insert([
                 'title' => $request['title'],
-                'link'  => $request['link'],
+                'link'  => $link,
+                'created_at' => $created_at,
             ]);
         Setting::saveSetting('sermonettes_update', date('Y-m-d H:i:s'));
         return redirect()->route('admin.sermonettes.index')->with('success_message', 'Successfully saved!');
@@ -156,17 +176,22 @@ class SermonettesController extends Controller
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
+        $link = $request['link'];
+        if (stripos($link, 'https://youtube.com/') !== false && stripos($link, 'https://www.youtube.com/') !== false) {
+            $validator->errors()->add('link', 'Invalid video link. Please upload only the YouTube link.');
+            return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
+        }
         if ($sermonette['title'] != $request['title']
-            || $sermonette['link'] != $request['link']
+            || $sermonette['link'] != $link
         ) {
             $sermonette['title'] = $request['title'];
-            $sermonette['link']  = $request['link'];
+            $sermonette['link']  = $link;
             $sermonette->save();
             DB::connection('sqlite')->table('sermonettes')
                 ->where('id', $id)
                 ->update([
                     'title' => $request['title'],
-                    'link'  => $request['link'],
+                    'link'  => $link,
                 ]);
             Setting::saveSetting('sermonettes_update', date('Y-m-d H:i:s'));
         }

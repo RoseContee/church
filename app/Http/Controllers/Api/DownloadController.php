@@ -94,8 +94,12 @@ class DownloadController extends Controller
     }
 
     public function sermonettes() {
-        $sermonettes = Sermonette::select(['id', 'title', 'link'])
+        $sermonettes = Sermonette::select(['id', 'title', 'link', 'created_at'])
             ->paginate(1000);
+        $sermonettes = json_decode(json_encode($sermonettes), true);
+        for ($i = 0; $i < count($sermonettes['data']); $i++) {
+            $sermonettes['data'][$i]['created_at'] = date('F Y', strtotime($sermonettes['data'][$i]['created_at']));
+        }
         $updated_at = Setting::getSetting('sermonettes_update');
         return response()->json([
             'sermonettes' => $sermonettes,

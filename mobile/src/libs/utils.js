@@ -99,3 +99,7 @@ export const searchCurriculum = (keyword, paragraph) => {
     }
     return null
 }
+
+export const searchString = (string, searchString) => {
+    return (string || '').toLowerCase().includes((searchString || '').toLowerCase())
+}

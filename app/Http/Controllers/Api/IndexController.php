@@ -17,7 +17,8 @@ class IndexController extends Controller
         $videos_update      = $request['videos_update'];
         $sermonettes_update = $request['sermonettes_update'];
         $setting = Setting::getSetting([
-            'books_update', 'curriculums_update', 'years_update', 'coloring_update', 'songs_update', 'videos_update', 'sermonettes_update'
+            'books_update', 'curriculums_update', 'years_update', 'coloring_update',
+            'songs_update', 'videos_update', 'sermonettes_update'
         ]);
         $changes = ''; $n = 0;
         if ($books_update != $setting['books_update']) {

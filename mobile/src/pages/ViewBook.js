@@ -43,10 +43,10 @@ export default ({ navigation, route }) => {
                 ]}
                 ref={pdf => this.pdf = pdf}
                 page={page || 1}
-                onLoadComplete={numberOfPages => {}}
-                onPageChanged={page => {}}
-                onError={error => {}}
-                onPressLink={uri => {}}
+                //onLoadComplete={numberOfPages => {}}
+                //onPageChanged={page => {}}
+                //onError={error => {}}
+                //onPressLink={uri => {}}
             />
         </Layouts>
     )
