@@ -151,10 +151,12 @@ export default ({ sermonette, onPrev, onNext }) => {
                     </View>
                 </View>
             </View>
-            <Text style={[s.h3, s.fontWeightBold, s.textWhite, s.mt3]}>
+            <Text style={[s.h3, styles.fontGilroySemiBold, s.textWhite, s.mt3]}>
                 { sermonette.title }
             </Text>
-            <Text style={[s.textWhite, s.mt4]}>{ sermonette.created_at }</Text>
+            <Text style={[s.textWhite, styles.fontGilroySemiBold, s.mt4]}>
+                { sermonette.created_at }
+            </Text>
         </View>
     )
 }

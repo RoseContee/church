@@ -31,10 +31,15 @@ const MenuItem = ({ onPress, icon, text, number }) => {
 
     return (
         <TouchableOpacity onPress={onPress}
-            style={[s.alignItemsCenter, s.mt4, {width: (vw100 - c.SPACER * (portrait ? 4 : 5 * 2)) / (portrait ? 2 : 3)}]}
+            style={[
+                s.alignItemsCenter, portrait ? s.mt4 : s.mt5,
+                {width: (vw100 - c.SPACER * (portrait ? 4 : 5 * 3)) / (portrait ? 2 : 5)}
+            ]}
         >
-            <ImageIcon source={icon} height={portrait ? 140 : 80} />
-            <Text style={[s.h3, s.textCenter, s.fontWeightBold, styles.textActive, s.mt2, s.mb0]}>{ text }</Text>
+            <ImageIcon source={icon} height={portrait ? 80 : 70} />
+            <Text style={[s.h5, s.textCenter, s.fontWeightBold, styles.textActive, s.mt2, s.mb0]}>
+                { text }
+            </Text>
             <Text style={[styles.textActive]}>({ number })</Text>
         </TouchableOpacity>
     )

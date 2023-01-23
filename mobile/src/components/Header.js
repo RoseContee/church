@@ -11,7 +11,7 @@ import styles from '../libs/styles'
 export default ({ onPress, title, buttonColor, textColor, style }) => {
     return (
         <TouchableOpacity style={[styles.btn, buttonColor, s.px2, s.py1, style]} onPress={onPress}>
-            <Text style={[styles.btnText, textColor]}>{ title }</Text>
+            <Text style={[styles.textActive, textColor]}>{ title }</Text>
         </TouchableOpacity>
     )
 }

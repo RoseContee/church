@@ -7,7 +7,8 @@ import {
     ScrollView,
     TouchableOpacity,
     Text,
-    Image
+    Image,
+    TextInput
 } from 'react-native'
 import DropShadow from 'react-native-drop-shadow'
 import ImageIcon from 'react-native-scalable-image'
@@ -34,6 +35,7 @@ import bookActiveIcon from '../assets/images/icons/header/book-active.png'
 import searchIcon from '../assets/images/icons/header/search.png'
 import searchActiveIcon from '../assets/images/icons/header/search-active.png'
 import browserIcon from '../assets/images/icons/header/browser.png'
+import magnicIcon from '../assets/images/icons/search.png'
 import bottomHomeIcon from '../assets/images/icons/bottom/home.png'
 import bottomCurriculumIcon from '../assets/images/icons/bottom/curriculum.png'
 import bottomDownloadIcon from '../assets/images/icons/bottom/download.png'
@@ -45,33 +47,43 @@ const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
 import { sleep } from '../libs/utils'
 
-const sidebarWidth = 270, bottombarHeight = 80
+const sidebarWidth = 270
 
 const SidebarMenuItem = ({ onPress, icon, text, portrait }) => {
     return (
-        <TouchableOpacity style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter, s.pt2, portrait ? s.mt4 : s.mt2]}
-            onPress={() => onPress()}
+        <TouchableOpacity onPress={onPress}
+            style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter, s.pt2, portrait ? s.mt4 : s.mt2]}
         >
             <View style={[s.flexRow, s.alignItemsCenter]}>
-                <ImageIcon source={icon} width={30} />
-                <Text style={[s.h4, s.fontWeightBold, styles.textActive, s.ml3, s.mb0]}>{ text }</Text>
+                <ImageIcon source={icon} width={25} />
+                <Text style={[s.h4, styles.fontGilroyExtraBold, styles.textActive, s.ml3, s.mb0]}>
+                    { text }
+                </Text>
             </View>
             <FontAwesomeIcon icon={faChevronRight} style={styles.textActive} />
         </TouchableOpacity>
     )
 }
 
-const BottomMenuItem = ({ onPress, icon, text }) => {
+const BottomMenuItem = ({ onPress, icon, text, style }) => {
     return (
-        <TouchableOpacity onPress={() => onPress()} style={[s.alignItemsCenter]}>
-            <ImageIcon source={icon} height={25} />
-            <Text style={[styles.textActive]}>{ text }</Text>
+        <TouchableOpacity onPress={onPress} style={[s.alignItemsCenter, style]}>
+            <ImageIcon source={icon} height={20} />
+            <Text style={[styles.fontGilroySemiBold, styles.textActive, {fontSize: 12}]}>
+                { text }
+            </Text>
         </TouchableOpacity>
     )
 }
 
-export default ({ children, navigation, route, titleIcon, title, loading, onScroll, scrollRef, goBack, openCurriculum, openBook, openLink }) => {
-    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
+export default ({
+    children, navigation, route, titleIcon, title,
+    loading, scrollRef, onScroll,
+    onBack, openCurriculum, onOpenBook, onOpenBrowser,
+    hideSearchBox, placeholder, onChangeText, onSubmit
+}) => {
+    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
+        bottombarHeight = portrait ? 80 : 60
 
     const mainPage = route === 'Home'
     const openPage = page => navigation.navigate(page)
@@ -101,7 +113,7 @@ export default ({ children, navigation, route, titleIcon, title, loading, onScro
                 <View style={[styles.sidebarOverlay, {width: vw100 + sidebarWidth}]}></View>
                 <View style={[styles.sidebarContainer, {width: sidebarWidth}]}>
                     <View style={[s.flexRow, s.justifyContentEnd, s.pr3, s.pt4]}>
-                        <TouchableOpacity onPress={() => toggleMenu()}>
+                        <TouchableOpacity onPress={toggleMenu}>
                             <FontAwesomeIcon icon={faTimes} style={styles.textActive} size={40} />
                         </TouchableOpacity>
                     </View>
@@ -134,26 +146,30 @@ export default ({ children, navigation, route, titleIcon, title, loading, onScro
                     ref={scrollRef}
                     onScroll={({nativeEvent}) => onScroll && onScroll(nativeEvent)} scrollEventThrottle={400}
                 >
-                    <View style={[s.pt4, portrait ? s.px4 : s.px5]}>
+                    <View style={[portrait ? [{paddingTop: c.SPACER * 2.5}, s.px4] : [s.pt4, s.px5]]}>
                         { /* Header Start */ }
                         {
                             !mainPage &&
                             <ImageIcon source={portrait ? backgroundPortraitHeader : backgroundLandscapeHeader}
-                                width={vw100} style={[styles.headerBackground, {top: portrait ? -45 : -2}]}
+                                width={vw100}
+                                style={[
+                                    styles.headerBackground,
+                                    {top: portrait ? (route === 'About' ? -55 : -10) : -2}
+                                ]}
                             />
                         }
-                        <View style={[mainPage ? (s.flexRow, s.justifyContentEnd) : {height: portrait ? 70 : 40}]}>
+                        <View style={[mainPage ? (s.flexRow, s.justifyContentEnd) : {height: portrait ? 75 : 40}]}>
                             {
                                 !mainPage &&
-                                <View style={[styles.logo]}>
-                                    <ImageIcon source={logo} width={100} />
+                                <View style={[styles.logo, {top: -c.SPACERS[2]}]}>
+                                    <ImageIcon source={logo} width={95} />
                                 </View>
                             }
                             <View style={[s.flexRow, mainPage ? s.justifyContentEnd : s.justifyContentBetween, s.alignItemsCenter, s.mt1]}>
                                 {
                                     !mainPage &&
                                     <ImageIcon source={backIcon} height={30} style={[]}
-                                        onPress={() => goBack ? goBack() : navigation.goBack()}
+                                        onPress={() => onBack ? onBack() : navigation.goBack()}
                                     />
                                 }
                                 <View style={[s.flexRow, s.alignItemsCenter]}>
@@ -176,20 +192,20 @@ export default ({ children, navigation, route, titleIcon, title, loading, onScro
                                     {
                                         route === 'Book' && !portrait &&
                                         <ImageIcon source={bookActiveIcon} height={35} style={s.mr2}
-                                            onPress={openBook}
+                                            onPress={onOpenBook}
                                         />
                                     }
                                     {
                                         route === 'ViewBook' && !portrait &&
                                         <ImageIcon source={browserIcon} height={35} style={s.mr2}
-                                            onPress={openLink}
+                                            onPress={onOpenBrowser}
                                         />
                                     }
                                     <ImageIcon source={heartIcon} height={35} style={s.mr2}
                                         onPress={() => openPage('Favorites')}
                                     />
                                     <ImageIcon source={menuIcon} height={30}
-                                        onPress={() => toggleMenu()}
+                                        onPress={toggleMenu}
                                     />
                                 </View>
                             </View>
@@ -201,7 +217,7 @@ export default ({ children, navigation, route, titleIcon, title, loading, onScro
                                     s.flexRow, s.alignItemsCenter,
                                     {width: vw100 - 35 - (portrait ? c.SPACERS[4] : c.SPACERS[5]) * 2 - (route === 'Curriculum' ? 35 + c.SPACERS[2] : 0)}
                                 ]}>
-                                    <ImageIcon source={titleIcon} height={35} />
+                                    <ImageIcon source={titleIcon} height={26} />
                                     <Text style={[styles.headerTitle, s.ml2]}>{ title }</Text>
                                 </View>
                                 {
@@ -209,22 +225,36 @@ export default ({ children, navigation, route, titleIcon, title, loading, onScro
                                     <View style={[s.flexRow]}>
                                         <TouchableOpacity onPress={() => openCurriculumPage('list')}>
                                             <Image source={curriculum === 'list' ? bookActiveIcon : bookIcon}
-                                                style={[{width: 35, height: 35}, s.mr2]}
+                                                style={[{width: 35, height: 35}, s.mr1]}
                                             />
                                         </TouchableOpacity>
                                         <TouchableOpacity onPress={() => openCurriculumPage('search')}>
                                             <Image source={curriculum !== 'list' ? searchActiveIcon : searchIcon}
-                                                style={[{width: 35, height: 35}, s.mr2]}
+                                                style={[{width: 35, height: 35}]}
                                             />
                                         </TouchableOpacity>
                                     </View>
                                 }
                                 {
                                     route === 'Book' && portrait &&
-                                    <ImageIcon source={bookActiveIcon} height={35} style={s.mr2}
-                                        onPress={openBook}
+                                    <ImageIcon source={bookActiveIcon} height={35}
+                                        onPress={onOpenBook}
                                     />
                                 }
+                            </View>
+                        }
+                        {
+                            !['Home', 'Downloads', 'Favorites', 'ViewBook', 'About'].includes(route) && !hideSearchBox &&
+                            <View style={[
+                                portrait ? {marginTop: c.SPACER * 1.2} : {marginLeft: 'auto', marginTop: -c.SPACER * 2, width: vw100 / 2 - c.SPACER * 3}
+                            ]}>
+                                <TextInput style={[styles.fontGilroyMedium, s.bgWhite, styles.fs12, styles.br30, s.pl5, s.pr3]}
+                                    returnKeyType="search" returnKeyLabel="search"
+                                    placeholder={placeholder || 'Search Keyword'}
+                                    onChangeText={text => onChangeText && onChangeText(text)}
+                                    onSubmitEditing={({nativeEvent: {text}}) => onSubmit && onSubmit(text)}
+                                />
+                                <ImageIcon source={magnicIcon} width={20} style={[styles.absolute, s.mt3, s.ml3]} />
                             </View>
                         }
                         { /* Header End */ }
@@ -237,11 +267,22 @@ export default ({ children, navigation, route, titleIcon, title, loading, onScro
                 </ScrollView>
 
                 { /* Bottom Menu Start */ }
-                <View style={[styles.bottomBar, {height: bottombarHeight}, mainPage && s.dNone, {width: vw100}]}>
-                    <BottomMenuItem onPress={() => openPage('Home')} icon={bottomHomeIcon} text={'Home'} />
-                    <BottomMenuItem onPress={() => openPage('Curriculum')} icon={bottomCurriculumIcon} text={'Curriculum'} />
-                    <BottomMenuItem onPress={() => openPage('Downloads')} icon={bottomDownloadIcon} text={'Downloads'} />
-                    <BottomMenuItem onPress={() => openPage('Favorites')} icon={bottomFavoriteIcon} text={'Favorites'} />
+                <View style={[
+                    styles.bottomBar,
+                    {width: vw100, height: bottombarHeight, justifyContent: portrait ? 'space-around' : 'center'},
+                    mainPage && s.dNone
+                ]}>
+                    <BottomMenuItem onPress={() => openPage('Home')} icon={bottomHomeIcon} text={'Home'}
+                        style={[!portrait && {marginRight: c.SPACER * 5.3}]}
+                    />
+                    <BottomMenuItem onPress={() => openPage('Curriculum')} icon={bottomCurriculumIcon} text={'Curriculum'}
+                        style={[!portrait && {marginRight: c.SPACER * 5.3}]}
+                    />
+                    <BottomMenuItem onPress={() => openPage('Downloads')} icon={bottomDownloadIcon} text={'Downloads'}
+                        style={[!portrait && {marginRight: c.SPACER * 5.3}]}
+                    />
+                    <BottomMenuItem onPress={() => openPage('Favorites')} icon={bottomFavoriteIcon} text={'Favorites'}
+                    />
                 </View>
                 { /* Bottom Menu End */ }
             </SafeAreaView>

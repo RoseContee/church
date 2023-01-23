@@ -5,7 +5,6 @@ import {
 } from 'react-native'
 import db from '../../models/sermonette'
 import Layouts from '../../components/Layouts'
-import SearchBox from '../../components/search/TextInput'
 import SearchResultItem from '../../components/search/Sermonette'
 import SearchEmpty from '../../components/search/Empty'
 import Player from '../../components/media/Sermonette'
@@ -92,18 +91,22 @@ export default ({ navigation, route }) => {
 
     return (
         <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={"DOWNLOADS"}
-            loading={loading} onScroll={onScroll} scrollRef={scrollRef}
-            goBack={() => playingSermonette ? closePlayScreen() : navigation.goBack()}
+            loading={loading} scrollRef={scrollRef} onScroll={onScroll}
+            onBack={() => playingSermonette ? closePlayScreen() : navigation.goBack()}
+            onChangeText={searchSermonette}
         >
-            <SearchBox onChangeText={searchSermonette} />
             {
                 playingSermonette &&
                 <Player sermonette={playingSermonette}  onPrev={onPrev} onNext={onNext} />
                 ||
                 <View>
                     <View style={[s.flexRow, s.justifyContentBetween, s.mt4]}>
-                        <Text style={[s.h4, s.fontWeightBold, s.textWhite, s.mb0]}>Download Sermonettes</Text>
-                        <Text style={[s.fontWeightBold, s.small, styles.textActive]}>({ number })</Text>
+                        <Text style={[s.h4, styles.fontGilroyExtraBold, s.textWhite, s.mb0]}>
+                            Download Sermonettes
+                        </Text>
+                        <Text style={[styles.fontGilroyExtraBold, s.small, styles.textActive]}>
+                            ({ number })
+                        </Text>
                     </View>
                     {
                         results.length &&

@@ -8,6 +8,6 @@ import styles from '../libs/styles'
 
 export default ({ style }) => {
     return (
-        <View style={[styles.hr, s.my4, style]} />
+        <View style={[styles.hr, s.my3, style]} />
     )
 }

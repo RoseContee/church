@@ -5,7 +5,6 @@ import {
 } from 'react-native'
 import db from '../../models/song'
 import Layouts from '../../components/Layouts'
-import SearchBox from '../../components/search/TextInput'
 import SearchResultItem from '../../components/search/Song'
 import SearchEmpty from '../../components/search/Empty'
 import Player from '../../components/media/Song'
@@ -113,18 +112,22 @@ export default ({ navigation, route }) => {
 
     return (
         <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={"DOWNLOADS"}
-            loading={loading} onScroll={onScroll} scrollRef={scrollRef}
-            goBack={() => playingSong ? closePlayScreen() : navigation.goBack()}
+            loading={loading} scrollRef={scrollRef} onScroll={onScroll}
+            onBack={() => playingSong ? closePlayScreen() : navigation.goBack()}
+            onChangeText={searchSong}
         >
-            <SearchBox onChangeText={searchSong} />
             {
                 playingSong &&
                 <Player song={playingSong} onShuffle={onShuffle} onPrev={onPrev} onNext={onNext} />
                 ||
                 <View>
                     <View style={[s.flexRow, s.justifyContentBetween, s.mt4]}>
-                        <Text style={[s.h4, s.fontWeightBold, s.textWhite, s.mb0]}>Download Songs</Text>
-                        <Text style={[s.fontWeightBold, s.small, styles.textActive]}>({ number })</Text>
+                        <Text style={[s.h4, styles.fontGilroyExtraBold, s.textWhite, s.mb0]}>
+                            Download Songs
+                        </Text>
+                        <Text style={[styles.fontGilroyExtraBold, s.small, styles.textActive]}>
+                            ({ number })
+                        </Text>
                     </View>
                     {
                         results.length &&

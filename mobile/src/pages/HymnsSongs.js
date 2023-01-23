@@ -5,7 +5,6 @@ import {
 } from 'react-native'
 import db from '../models/song'
 import Layouts from '../components/Layouts'
-import SearchBox from '../components/search/TextInput'
 import Hr from '../components/Hr'
 import SearchResultItem from '../components/search/Song'
 import SearchEmpty from '../components/search/Empty'
@@ -54,14 +53,15 @@ export default ({ navigation, route }) => {
 
     return (
         <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={"SONGS"}
-            loading={loading} onScroll={onScroll} scrollRef={scrollRef}
+            loading={loading} scrollRef={scrollRef} onScroll={onScroll}
+            onSubmit={searchSong}
         >
-            <SearchBox onSubmit={searchSong} />
             {
                 (results.length || searched) &&
                 <View>
-                    <Hr />
-                    <Text style={[s.h4, s.fontWeightBold, s.textWhite]}>Search Results</Text>
+                    <Text style={[s.h4, styles.fontGilroyExtraBold, s.textWhite, s.mt3, {marginBottom: -c.SPACERS[1]}]}>
+                        Search Results
+                    </Text>
                     {
                         results.length &&
                         results.map((result, index) => {

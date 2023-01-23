@@ -15,10 +15,14 @@ export default () => {
         <View>
             <Hr />
             <View style={[s.flexRow, s.justifyContentCenter, s.mt5]}>
-                <ImageIcon source={triangleExclamation} width={150} />
+                <ImageIcon source={triangleExclamation} width={130} />
             </View>
-            <Text style={[styles.textActive, s.textCenter, {fontSize: 50}]}>Oppsss!</Text>
-            <Text style={[s.h4, s.fontWeightBold, s.textCenter, styles.textActive]}>TRY ANOTHER KEYWORD</Text>
+            <Text style={[styles.textActive, styles.oppss]}>
+                Oppsss!
+            </Text>
+            <Text style={[s.h5, styles.fontGilroyExtraBold, s.textCenter, styles.textActive]}>
+                TRY ANOTHER KEYWORD
+            </Text>
         </View>
     )
 }

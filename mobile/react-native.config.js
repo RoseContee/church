@@ -3,6 +3,7 @@ module.exports = {
         ios:{},
         android:{}
     },
+    assets: ['./src/assets/fonts'],
     dependencies: {
         "react-native-sqlite-storage": {
             platforms: {
@@ -14,5 +15,4 @@ module.exports = {
             }
         }
     },
-    assets: ['./src/assets/fonts'],
 }

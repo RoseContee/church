@@ -64,7 +64,7 @@ export default ({ navigation, route, curriculum, book, deleteBook }) => {
             <Hr />
             <View style={[s.flexRow, s.justifyContentBetween, s.mb1]}>
                 <Text style={[
-                    s.h5, styles.textActive, s.mb0,
+                    s.h5, styles.fontGilroyExtraBold, styles.textActive, s.mb0,
                     {width: vw100 - 70 - c.SPACERS[2] - (portrait ? c.SPACERS[4] : c.SPACERS[5]) * 2}
                 ]}>
                     { (book.category_id == 1 || favoritePage) ? book.title : curriculum.chapter }
@@ -88,27 +88,39 @@ export default ({ navigation, route, curriculum, book, deleteBook }) => {
             {
                 book.category_id == 1 &&
                 <View>
-                    <Text style={[s.h6, s.textWhite]}>Chapter: { curriculum.chapter }</Text>
+                    <Text style={[s.h6, styles.fontGilroySemiBold, s.textWhite]}>
+                        Chapter: { curriculum.chapter }
+                    </Text>
                     <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentBetween, s.mb3]}>
-                        <Text style={[s.h6, s.textWhite]}>Section: { curriculum.section }</Text>
-                        <Text style={[s.h6, s.textWhite]}>Page#: { curriculum.real_page }</Text>
+                        <Text style={[s.h6, styles.fontGilroySemiBold, s.textWhite]}>
+                            Section: { curriculum.section }
+                        </Text>
+                        <Text style={[s.h6, styles.fontGilroySemiBold, s.textWhite]}>
+                            Page#: { curriculum.real_page }
+                        </Text>
                     </View>
                 </View>
                 ||
                 <View>
                     {
                         favoritePage &&
-                        <Text style={[s.h6, s.textWhite, s.mb3]}>{ curriculum.chapter }</Text>
+                        <Text style={[s.h6, styles.fontGilroySemiBold, s.textWhite, s.mb3]}>
+                            { curriculum.chapter }
+                        </Text>
                     }
-                    <Text style={[s.h6, s.textWhite, s.mb3]}>{ curriculum.section }</Text>
+                    <Text style={[s.h6, styles.fontGilroySemiBold, s.textWhite, s.mb3]}>
+                        { curriculum.section }
+                    </Text>
                 </View>
             }
-            <Text style={[styles.textActive]}>
+            <Text style={[styles.fontGilroyMedium, styles.textActive]}>
                 { formatParagraph(curriculum.paragraph) }
             </Text>
             {
                 book.category_id != 1 &&
-                <Text style={[s.h6, s.textWhite, s.mt3]}>Page#: { curriculum.real_page }</Text>
+                <Text style={[s.h6, styles.fontGilroySemiBold, s.textWhite, s.mt3]}>
+                    Page#: { curriculum.real_page }
+                </Text>
             }
         </View>
     )

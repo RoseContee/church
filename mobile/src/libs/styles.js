@@ -1,6 +1,30 @@
 import { StyleSheet } from 'react-native'
 
 export default styles = StyleSheet.create({
+    fontBellarina: {
+        fontFamily: 'bellarina',
+    },
+    fontGilroyBlack: {
+        fontFamily: 'gilroy-black',
+    },
+    fontGilroyBold: {
+        fontFamily: 'gilroy-bold',
+    },
+    fontGilroyExtraBold: {
+        fontFamily: 'gilroy-extrabold'
+    },
+    fontGilroyHeavy: {
+        fontFamily: 'gilroy-heavy',
+    },
+    fontGilroyMedium: {
+        fontFamily: 'gilroy-medium',
+    },
+    fontGilroyRegular: {
+        fontFamily: 'gilroy-regular',
+    },
+    fontGilroySemiBold: {
+        fontFamily: 'gilroy-semibold',
+    },
     splashOvelay: {
         position: 'absolute',
         bottom: 30,
@@ -54,9 +78,8 @@ export default styles = StyleSheet.create({
         alignItems: 'center',
     },
     headerTitle: {
-        fontFamily: '☞Gilroy-Heavy',
-        fontSize: 30,
-        fontWeight: 'bold',
+        fontFamily: 'gilroy-heavy',
+        fontSize: 33,
         color: '#fff'
     },
     bottomBar: {
@@ -64,7 +87,6 @@ export default styles = StyleSheet.create({
         left: 0,
         bottom: 0,
         flexDirection: 'row',
-        justifyContent: 'space-around',
         alignItems: 'center',
         backgroundColor: '#fff',
     },
@@ -81,9 +103,9 @@ export default styles = StyleSheet.create({
         height: 50,
     },
     copyright: {
-        fontFmaily: '☞Gilroy-Medium',
+        fontFamily: 'gilroy-medium',
         color: '#c8ac7a',
-        fontSize: 10,
+        fontSize: 8,
         textAlign: 'center',
     },
     hr: {
@@ -95,15 +117,9 @@ export default styles = StyleSheet.create({
         borderWidth: 1,
         borderRadius: 50,
     },
-    btnText: {
-        color: '#c8ac7a',
-    },
     btnActive: {
         backgroundColor: '#c8ac7a',
         borderWidth: 0,
-    },
-    btnActiveText: {
-        color: '#761c13',
     },
     textPrimary: {
         color: '#761c13',
@@ -134,8 +150,17 @@ export default styles = StyleSheet.create({
     fs10: {
         fontSize: 10
     },
+    fs11: {
+        fontSize: 11,
+    },
     fs12: {
         fontSize: 12,
+    },
+    fs13: {
+        fontSize: 13,
+    },
+    fs14: {
+        fontSize: 14,
     },
     fs20: {
         fontSize: 20,
@@ -156,6 +181,7 @@ export default styles = StyleSheet.create({
         position: 'absolute',
     },
     curriculumYearInput: {
+        fontFamily: 'gilroy-semibold',
         backgroundColor: '#fff',
         color: '#761c13',
         padding: 0,
@@ -172,6 +198,9 @@ export default styles = StyleSheet.create({
         left: 0,
         width: '100%',
         height: '100%',
+    },
+    textCenter: {
+        textAlign: 'center',
     },
     textRight: {
         textAlign: 'right',
@@ -245,6 +274,11 @@ export default styles = StyleSheet.create({
         width: 3,
         height: 10,
         backgroundColor: '#fff',
+    },
+    oppss: {
+        fontFamily: 'bellarina',
+        fontSize: 70,
+        textAlign: 'center',
     },
 
 

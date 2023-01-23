@@ -55,10 +55,7 @@ export default ({ navigation, route }) => {
     
     return (
         <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={"DOWNLOADS"}>
-            {
-                portrait &&
-                <View style={[s.my5]}></View>
-            }
+            <View style={[portrait ? s.my5 : s.mt3]} />
             <View style={[s.flexRow, s.flexWrap, s.justifyContentCenter]}>
                 <MenuItem onPress={() => openPage('DownloadSongs')} icon={songsIcon} number={songs} text={'Songs'} />
                 <MenuItem onPress={() => openPage('DownloadVideos')} icon={videosIcon} number={videos} text={'Videos'} />

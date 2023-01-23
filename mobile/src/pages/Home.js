@@ -34,10 +34,15 @@ const MenuItem = ({ onPress, icon, text }) => {
 
     return (
         <TouchableOpacity onPress={onPress}
-            style={[s.alignItemsCenter, s.mt4, {width: (vw100 - c.SPACER * (portrait ? 4 : 5 * 2)) / (portrait ? 3 : 5)}]}
+            style={[
+                s.alignItemsCenter, s.mt3,
+                {width: (vw100 - c.SPACER * (portrait ? 4 : 5 * 3)) / (portrait ? 3 : 5)}
+            ]}
         >
-            <ImageIcon source={icon} height={80} />
-            <Text style={[styles.textActive, s.textCenter, s.small, s.mt2]}>{ text }</Text>
+            <ImageIcon source={icon} height={portrait ? 80 : 70} />
+            <Text style={[styles.fontGilroyBold, styles.textActive, s.textCenter, s.small, s.mt2]}>
+                { text }
+            </Text>
         </TouchableOpacity>
     )
 }
@@ -65,10 +70,14 @@ export default ({ navigation, route }) => {
 
     return (
         <Layouts navigation={navigation} route={route.name}>
-            <View style={[s.alignItemsCenter, portrait ? s.my4 : {marginTop: -c.SPACER * 2}]}>
-                <ImageIcon source={logo} width={200} />
+            <View style={[
+                s.alignItemsCenter,
+                portrait ? [s.mt4, {marginBottom: c.SPACER * 4}] : {marginTop: -c.SPACER * 2.5}
+            ]}
+        >
+                <ImageIcon source={logo} width={portrait ? 200 : 120} />
             </View>
-            <View style={[s.flexRow, s.flexWrap, s.justifyContentCenter]}>
+            <View style={[s.flexRow, s.flexWrap, s.justifyContentCenter, !portrait && s.px5]}>
                 <MenuItem onPress={() => openPage('Curriculum')} icon={curriculum} text={'Curriculum'} />
                 <MenuItem onPress={() => openPage('Book', 2)} icon={servantsPrep} text={"Servant's Prep"} />
                 <MenuItem onPress={() => openPage('Book', 3)} icon={hymnsOfPraise} text={'Hymns of Praise'} />
@@ -80,7 +89,7 @@ export default ({ navigation, route }) => {
                 <MenuItem onPress={() => openPage('Videos')} icon={videos} text={'Videos'} />
                 <MenuItem onPress={() => openPage('Sermonettes')} icon={sermonettes} text={'Sermonettes'} />
             </View>
-            <View style={[s.mt5, s.mb3]}>
+            <View style={portrait ? s.mt5 : s.mt4}>
                 <Text style={[styles.copyright]}>CPSSC 2.356V</Text>
                 <Text style={[styles.copyright]}>Copyright 2022, Coptic SSC, All Rights Reserved.</Text>
             </View>

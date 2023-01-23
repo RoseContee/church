@@ -17,10 +17,13 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
-export default ({ page, type, selectedOne, selectedMulti, book, onPress, openBook, toggleFavorite }) => {
+export default ({ page, type, selectedOne, selectedMulti, book, onPress, onOpenBook, toggleFavorite }) => {
     return (
         <TouchableOpacity
-            style={[styles.bgActive, styles.br5, s.flexRow, s.alignItemsCenter, s.justifyContentBetween, s.py1, s.pl3, s.pr2, s.mb1]}
+            style={[
+                styles.bgActive, styles.br5, s.flexRow, s.alignItemsCenter, s.justifyContentBetween, s.pl3, s.pr2, s.py1,
+                {marginBottom: c.SPACER * .1}
+            ]}
             onPress={onPress}
         >
             <View style={[s.flexRow, s.alignItemsCenter]}>
@@ -32,10 +35,12 @@ export default ({ page, type, selectedOne, selectedMulti, book, onPress, openBoo
                     page !== 'list' && type === 'multiple' &&
                     <CheckBox checked={selectedMulti.includes(book.id)} />
                 }
-                <Text style={[s.h5, styles.textPrimary, s.mb0]}>{ book.title }</Text>
+                <Text style={[s.h5, styles.fontGilroySemiBold, styles.textPrimary, s.mb0]}>
+                    { book.title }
+                </Text>
             </View>
             <View style={[s.flexRow, s.py1]}>
-                <TouchableOpacity onPress={openBook}>
+                <TouchableOpacity onPress={onOpenBook}>
                     <Image source={openIcon} style={[{width: 35, height: 35}, s.mr2]}/>
                 </TouchableOpacity>
                 {/* <TouchableOpacity onPress={toggleFavorite}>

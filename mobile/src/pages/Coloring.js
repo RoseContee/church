@@ -5,7 +5,6 @@ import {
 } from 'react-native'
 import db from '../models/coloring'
 import Layouts from '../components/Layouts'
-import SearchBox from '../components/search/TextInput'
 import Hr from '../components/Hr'
 import SearchResultItem from '../components/search/Coloring'
 import SearchEmpty from '../components/search/Empty'
@@ -54,16 +53,16 @@ export default ({ navigation, route }) => {
 
     return (
         <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={"COLORING"}
-            loading={loading} onScroll={onScroll} scrollRef={scrollRef}
+            loading={loading} scrollRef={scrollRef} onScroll={onScroll}
+            placeholder={'What Topic Are You Looking for?'}
+            onSubmit={searchColoring}
         >
-            <SearchBox placeholder={'What Topic Are You Looking for?'}
-                onSubmit={searchColoring}
-            />
             {
                 (results.length || searched) &&
                 <View>
-                    <Hr />
-                    <Text style={[s.h4, s.fontWeightBold, s.textWhite]}>Search Results</Text>
+                    <Text style={[s.h4, styles.fontGilroyExtraBold, s.textWhite, s.mt3, {marginBottom: -c.SPACERS[1]}]}>
+                        Search Results
+                    </Text>
                     {
                         results.length &&
                         results.map((result, index) => {

@@ -6,7 +6,6 @@ import {
 import bookDB from '../models/book'
 import db from '../models/curriculum'
 import Layouts from '../components/Layouts'
-import SearchBox from '../components/search/TextInput'
 import Hr from '../components/Hr'
 import SearchResultItem from '../components/search/Curriculum'
 import SearchEmpty from '../components/search/Empty'
@@ -88,12 +87,11 @@ export default ({ navigation, route }) => {
 
     return (
         <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={title}
-            loading={loading} onScroll={onScroll} scrollRef={scrollRef}
-            openBook={openBook}
+            loading={loading} scrollRef={scrollRef} onScroll={onScroll}
+            onOpenBook={openBook}
+            placeholder={'St. Mary and Humility. Piercing or Tattooing'}
+            onSubmit={searchBook}
         >
-            <SearchBox placeholder={'St. Mary and Humility. Piercing or Tattooing'}
-                onSubmit={searchBook}
-            />
             {
                 (results.length || searched) &&
                 <View onLayout={({nativeEvent: {layout: {y}}}) => {
@@ -102,8 +100,9 @@ export default ({ navigation, route }) => {
                         scrollRef.current.scrollTo({x: 0, y: y, animated: true})
                     }
                 }}>
-                    <Hr />
-                    <Text style={[s.h4, s.fontWeightBold, s.textWhite]}>Search Results</Text>
+                    <Text style={[s.h4, styles.fontGilroyExtraBold, s.textWhite, s.mt3, {marginBottom: -c.SPACERS[1]}]}>
+                        Search Results
+                    </Text>
                     {
                         results.length &&
                         results.map((result, index) => {

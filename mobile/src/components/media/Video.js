@@ -151,19 +151,25 @@ export default ({ video, onPrev, onNext }) => {
                     </View>
                 </View>
             </View>
-            <Text style={[s.h3, s.fontWeightBold, s.textWhite, s.mt3]}>
+            <Text style={[s.h3, styles.fontGilroySemiBold, s.textWhite, s.mt3]}>
                 { video.title }
             </Text>
             <View style={[s.flexRow, s.justifyContentBetween, {marginLeft: -c.SPACERS[2], marginRight: -c.SPACERS[2]}]}>
                 <View style={s.col8}>
-                    <Text style={[s.h6, s.fontWeightBold, styles.textActive, s.mb0]}>
+                    <Text style={[s.h6, styles.fontGilroyExtraBold, styles.textActive, s.mb0]}>
                         { video.lesson }
                     </Text>
-                    <Text style={[s.textWhite]}>{ video.book }</Text>
+                    <Text style={[s.textWhite, styles.fontGilroySemiBold]}>
+                        { video.book }
+                    </Text>
                 </View>
                 <View style={s.col4}>
-                    <Text style={[s.textWhite]}>{ video.chapter }</Text>
-                    <Text style={[s.textWhite]}>{ video.section }</Text>
+                    <Text style={[s.textWhite, styles.fontGilroySemiBold]}>
+                        { video.chapter }
+                    </Text>
+                    <Text style={[s.textWhite, styles.fontGilroySemiBold]}>
+                        { video.section }
+                    </Text>
                 </View>
             </View>
         </View>

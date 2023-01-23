@@ -99,11 +99,21 @@ export default ({ navigation, route, video, deleteVideo, onPlay }) => {
             <Hr />
             <View style={s.row}>
                 <View style={[s.col8]}>
-                    <Text style={[s.h6, styles.textActive, s.mb0]}>{ video.lesson }</Text>
-                    <Text style={[s.h6, s.small, s.textWhite]}>{ video.book }</Text>
-                    <Text style={[s.h4, s.textWhite]}>{ video.title }</Text>
-                    <Text style={[s.h6, s.textWhite, s.mt2, s.mb0]}>{ video.chapter }</Text>
-                    <Text style={[s.h6, s.textWhite, s.mb0]}>{ video.section }</Text>
+                    <Text style={[s.h6, styles.fontGilroyExtraBold, styles.textActive, s.mb0]}>
+                        { video.lesson }
+                    </Text>
+                    <Text style={[styles.fs11, styles.fontGilroySemiBold, s.small, s.textWhite]}>
+                        { video.book }
+                    </Text>
+                    <Text style={[s.h5, styles.fontGilroyBold, s.textWhite]}>
+                        { video.title }
+                    </Text>
+                    <Text style={[styles.fs11, styles.fontGilroySemiBold, s.textWhite, s.mt2, s.mb0]}>
+                        { video.chapter }
+                    </Text>
+                    <Text style={[styles.fs11, styles.fontGilroySemiBold, s.textWhite, s.mb0]}>
+                        { video.section }
+                    </Text>
                 </View>
                 <View style={[s.col2]}>
                     <View style={[s.flexRow, s.justifyContentEnd]}>

@@ -48,22 +48,30 @@ export default ({ navigation, route, coloring, deleteColoring }) => {
         <View>
             <Hr />
             <View style={[s.row, s.pl2]}>
-                <View style={[s.col3, s.justifyContentCenter, s.alignItemsCenter]}>
+                <View style={[s.col2, s.justifyContentCenter, s.alignItemsCenter]}>
                     <Pdf source={{uri: `file://${coloring.download}`}}
                         fitPolicy={0} enablePaging={true}
                         style={[
                             styles.bgTransparent,
-                            {width: vw100 / 12 * 3 - (portrait ? 0 : c.SPACER), height: (vw100 / 12 * 3 - (portrait ? 0 : c.SPACER)) * 1.4},
+                            {width: vw100 / 11 * 2 - (portrait ? 0 : c.SPACER), height: (vw100 / 11 * 2 - (portrait ? 0 : c.SPACER)) * 1.4},
                             styles.colorBorder
                         ]}
                         page={coloring.page}
                     />
                 </View>
                 <View style={[s.col6, s.dFlex, s.flexColumn]}>
-                    <Text style={[portrait ? s.h5 : s.h2, styles.textActive, s.mb0]}>{ coloring.lesson || '&nbsp;' }</Text>
-                    <Text style={[portrait ? s.small : styles.fs20, s.textWhite]}>{ coloring.book }</Text>
-                    <Text style={[!portrait && styles.fs24, s.textWhite, s.mtAuto]}>{ coloring.chapter || '&nbsp;' }</Text>
-                    <Text style={[!portrait && styles.fs24, s.textWhite]}>{ coloring.section || '&nbsp;' }</Text>
+                    <Text style={[portrait ? [s.h5, {lineHeight: 17}] : s.h2, styles.fontGilroyExtraBold, styles.textActive, s.mb0]}>
+                        { coloring.lesson }
+                    </Text>
+                    <Text style={[portrait ? styles.fs10: styles.fs20, styles.fontGilroySemiBold, s.textWhite]}>
+                        { coloring.book }
+                    </Text>
+                    <Text style={[portrait ? styles.fs12 : styles.fs24, styles.fontGilroySemiBold, s.textWhite, s.mtAuto]}>
+                        { coloring.chapter }
+                    </Text>
+                    <Text style={[portrait ? styles.fs12 : styles.fs24, styles.fontGilroySemiBold, s.textWhite]}>
+                        { coloring.section }
+                    </Text>
                 </View>
                 <View style={[s.col3, s.dFlex, s.flexColumn]}>
                     <View style={[s.flexRow, s.justifyContentEnd]}>
@@ -81,7 +89,7 @@ export default ({ navigation, route, coloring, deleteColoring }) => {
                             </TouchableOpacity>
                         }
                     </View>
-                    <Text style={[portrait ? s.small : styles.fs20, s.textWhite, styles.textRight, s.mtAuto]}>
+                    <Text style={[portrait ? styles.fs12 : styles.fs20, styles.fontGilroySemiBold, s.textWhite, styles.textRight, s.mtAuto]}>
                         Page#: { coloring.real_page }
                     </Text>
                 </View>

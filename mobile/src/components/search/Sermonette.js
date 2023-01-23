@@ -99,8 +99,8 @@ export default ({ navigation, route, sermonette, deleteSermonette, onPlay }) => 
             <Hr />
             <View style={s.row}>
                 <View style={[s.col8]}>
-                    <Text style={[s.h4, styles.textActive]}>{ sermonette.title }</Text>
-                    <Text style={[s.h6, s.textWhite, s.mtAuto, s.mb0]}>{ sermonette.created_at }</Text>
+                    <Text style={[s.h4, styles.fontGilroyExtraBold, styles.textActive]}>{ sermonette.title }</Text>
+                    <Text style={[s.h6, styles.fontGilroySemiBold, s.textWhite, s.mtAuto, s.mb0]}>{ sermonette.created_at }</Text>
                 </View>
                 <View style={[s.col2]}>
                     <View style={[s.flexRow, s.justifyContentEnd, s.mb4]}>

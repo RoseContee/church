@@ -5,7 +5,6 @@ import {
 } from 'react-native'
 import db from '../../models/coloring'
 import Layouts from '../../components/Layouts'
-import SearchBox from '../../components/search/TextInput'
 import SearchResultItem from '../../components/search/Coloring'
 import SearchEmpty from '../../components/search/Empty'
 import { searchString } from '../../libs/utils'
@@ -66,14 +65,17 @@ export default ({ navigation, route }) => {
 
     return (
         <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={"FAVOURITES"}
-            loading={loading} onScroll={onScroll} scrollRef={scrollRef}
+            loading={loading} scrollRef={scrollRef} onScroll={onScroll}
+            placeholder={'What Topic Are You Looking for?'}
+            onChangeText={searchColoring}
         >
-            <SearchBox placeholder={'What Topic Are You Looking for?'}
-                onChangeText={searchColoring}
-            />
             <View style={[s.flexRow, s.justifyContentBetween, s.mt4]}>
-                <Text style={[s.h4, s.fontWeightBold, s.textWhite, s.mb0]}>Favourite Coloring</Text>
-                <Text style={[s.fontWeightBold, s.small, styles.textActive]}>({ number })</Text>
+                <Text style={[s.h4, styles.fontGilroyExtraBold, s.textWhite, s.mb0]}>
+                    Favourite Coloring
+                </Text>
+                <Text style={[styles.fontGilroyExtraBold, s.small, styles.textActive]}>
+                    ({ number })
+                </Text>
             </View>
             <View>
                 {

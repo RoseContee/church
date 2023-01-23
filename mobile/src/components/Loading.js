@@ -24,7 +24,7 @@ export default () => {
             duration: 1500,
             easing: Easing.linear,
             useNativeDriver: false,
-        }).start(() => startLoadingRotate())
+        }).start(startLoadingRotate)
     }
     startLoadingRotate()
   

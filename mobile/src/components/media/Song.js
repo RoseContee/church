@@ -118,17 +118,17 @@ export default ({ song, onShuffle, onPrev, onNext }) => {
                 <View style={s.py2}>
                     <View style={[s.flexRow, s.justifyContentBetween, s.mt3, {marginLeft: -c.SPACERS[2], marginRight: -c.SPACERS[2]}]}>
                         <View style={s.col8}>
-                            <Text style={[s.h6, s.fontWeightBold, styles.textActive, s.pr2, s.mb0]}>
+                            <Text style={[s.h6, styles.fontGilroyExtraBold, styles.textActive, s.pr2, s.mb0]}>
                                 { song.lesson }
                             </Text>
-                            <Text style={[s.textWhite]}>{ song.book }</Text>
+                            <Text style={[styles.fontGilroySemiBold, s.textWhite]}>{ song.book }</Text>
                         </View>
                         <View style={s.col4}>
-                            <Text style={[s.textWhite]}>{ song.chapter }</Text>
-                            <Text style={[s.textWhite]}>{ song.section }</Text>
+                            <Text style={[styles.fontGilroySemiBold, s.textWhite]}>{ song.chapter }</Text>
+                            <Text style={[styles.fontGilroySemiBold, s.textWhite]}>{ song.section }</Text>
                         </View>
                     </View>
-                    <Text style={[s.h3, s.fontWeightBold, s.textWhite, s.textCenter, s.mt4, s.mb3]}>
+                    <Text style={[s.h3, styles.fontGilroySemiBold, s.textWhite, s.textCenter, s.mt4, s.mb3]}>
                         { song.title }
                     </Text>
                     <View style={[{height: 10, width: vw100 - (portrait ? c.SPACERS[4] * 2 : c.SPACERS[5] * 3 + backgroundWidth)}]}>

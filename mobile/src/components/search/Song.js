@@ -96,11 +96,21 @@ export default ({ navigation, route, song, deleteSong, onPlay }) => {
             <Hr />
             <View style={s.row}>
                 <View style={[s.col8]}>
-                    <Text style={[s.h6, styles.textActive, s.mb0]}>{ song.lesson }</Text>
-                    <Text style={[s.h6, s.small, s.textWhite]}>{ song.book }</Text>
-                    <Text style={[s.h4, s.textWhite]}>{ song.title }</Text>
-                    <Text style={[s.h6, s.textWhite, s.mt2, s.mb0]}>{ song.chapter }</Text>
-                    <Text style={[s.h6, s.textWhite, s.mb0]}>{ song.section }</Text>
+                    <Text style={[s.h6, styles.fontGilroyExtraBold, styles.textActive, s.mb0]}>
+                        { song.lesson }
+                    </Text>
+                    <Text style={[styles.fs11, styles.fontGilroySemiBold, s.small, s.textWhite]}>
+                        { song.book }
+                    </Text>
+                    <Text style={[s.h5, styles.fontGilroyBold, s.textWhite]}>
+                        { song.title }
+                    </Text>
+                    <Text style={[styles.fs11, styles.fontGilroySemiBold, s.textWhite, s.mt2, s.mb0]}>
+                        { song.chapter }
+                    </Text>
+                    <Text style={[styles.fs11, styles.fontGilroySemiBold, s.textWhite, s.mb0]}>
+                        { song.section }
+                    </Text>
                 </View>
                 <View style={[s.col2]}>
                     <View style={[s.flexRow, s.justifyContentEnd]}>
