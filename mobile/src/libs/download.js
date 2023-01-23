@@ -10,8 +10,8 @@ import songDB from '../models/song'
 import videoDB from '../models/video'
 import sermonetteDB from '../models/sermonette'
 
-let baseURL = 'http://192.168.8.30/church'
-//baseURL = 'https://copticssc.org'
+//const baseURL = 'http://192.168.8.30/church'
+const baseURL = 'https://copticssc.org'
 
 class Download {
     constructor() {
