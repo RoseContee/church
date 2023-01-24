@@ -10,16 +10,8 @@
       "sha1": "41d7d53d34ae67d9dc54979abee04f3514163740"
     },
     {
-      "path": "src/assets/fonts/gilroy-blackitalic.ttf",
-      "sha1": "3f16053efbb2fba78e7cc3722e2ffd8beddb862d"
-    },
-    {
       "path": "src/assets/fonts/gilroy-bold.ttf",
       "sha1": "7fe4d8cf5325dd47363d0f80fefb40ac7df5d5a6"
-    },
-    {
-      "path": "src/assets/fonts/gilroy-bolditalic.ttf",
-      "sha1": "9d242712b00aa14b76df6b0526957679a0dd4f13"
     },
     {
       "path": "src/assets/fonts/gilroy-extrabold.otf",
@@ -30,68 +22,100 @@
       "sha1": "eb2b7042895e0fe98ea023f3e45048f9d152127e"
     },
     {
-      "path": "src/assets/fonts/gilroy-extrabolditalic.ttf",
-      "sha1": "3fa4b88b9e55088d5a38d8ada83732452951f514"
-    },
-    {
       "path": "src/assets/fonts/gilroy-heavy.ttf",
       "sha1": "3e47b596a6cc4ad3ac4f79353c4bddc987bc84bc"
-    },
-    {
-      "path": "src/assets/fonts/gilroy-heavyitalic.ttf",
-      "sha1": "71d5083e3895c1857d2e4c73a2e65731061d43f9"
-    },
-    {
-      "path": "src/assets/fonts/gilroy-light.otf",
-      "sha1": "78410fd9e800f48e3ffa140497ba2d65ac169d22"
-    },
-    {
-      "path": "src/assets/fonts/gilroy-light.ttf",
-      "sha1": "510faebaff56ce8b518fc84bdd1aefeefae00b65"
-    },
-    {
-      "path": "src/assets/fonts/gilroy-lightitalic.ttf",
-      "sha1": "1ead29f40523006583d1813c0b2f50c872216ed3"
     },
     {
       "path": "src/assets/fonts/gilroy-medium.ttf",
       "sha1": "d7f893124bd4fff78805e69df31385ae113368be"
     },
     {
-      "path": "src/assets/fonts/gilroy-mediumitalic.ttf",
-      "sha1": "5993ba5a055534b7b6fe766d063650767e6929ac"
-    },
-    {
       "path": "src/assets/fonts/gilroy-regular.ttf",
       "sha1": "a737c19356e50cb9a50eb64ca7446c80dd3aa3e3"
-    },
-    {
-      "path": "src/assets/fonts/gilroy-regularitalic.ttf",
-      "sha1": "849c9d5af9b98915b9a2961b92365e793f1b756e"
     },
     {
       "path": "src/assets/fonts/gilroy-semibold.ttf",
       "sha1": "8663a356eb9bc23b77696208f74376daf59687ea"
     },
     {
-      "path": "src/assets/fonts/gilroy-semibolditalic.ttf",
-      "sha1": "6eeadaaadf79773e8630aabb17a2b0b8a48b94b5"
+      "path": "src/assets/pdfs/1.pdf",
+      "sha1": "8fdb9ca2e0afe9438c7ea326fbe2f128724e2759"
     },
     {
-      "path": "src/assets/fonts/gilroy-thin.ttf",
-      "sha1": "af4998778ceb58ef38ff3fe5441eec696cb970dc"
+      "path": "src/assets/pdfs/10.pdf",
+      "sha1": "f75d2dd2a26e48b1284023965ea56cc053eaba68"
     },
     {
-      "path": "src/assets/fonts/gilroy-thinitalic.ttf",
-      "sha1": "3cfc68dab2b878451f4334981e8d5e2a84fc3698"
+      "path": "src/assets/pdfs/11.pdf",
+      "sha1": "de97e4c509802722e312824ba71d666ee52c331c"
     },
     {
-      "path": "src/assets/fonts/gilroy-ultralight.ttf",
-      "sha1": "1cfbfa447c336558c8ab3389bb11015adebf744f"
+      "path": "src/assets/pdfs/12.pdf",
+      "sha1": "4d9a41b4163ff463402a5fb3e93a68dce9fb4d87"
     },
     {
-      "path": "src/assets/fonts/gilroy-ultralightitalic.ttf",
-      "sha1": "594654ca331a2b85349e9fe36b87fdf9b86ff4c8"
+      "path": "src/assets/pdfs/13.pdf",
+      "sha1": "890e0ac0e8841a98c1e7c6b539c603eb4f552273"
+    },
+    {
+      "path": "src/assets/pdfs/14.pdf",
+      "sha1": "e76f2f535be1f32e03dd607fa8aee5da18ed6771"
+    },
+    {
+      "path": "src/assets/pdfs/15.pdf",
+      "sha1": "18ef918f4e488ced1d7aa3dd0f48d559ac0e6f74"
+    },
+    {
+      "path": "src/assets/pdfs/16.pdf",
+      "sha1": "3182202088574ba583dfe4b02f4714c7d15b4d01"
+    },
+    {
+      "path": "src/assets/pdfs/17.pdf",
+      "sha1": "644defb21e1d407f7f7ea22c93c187cb15be7d0e"
+    },
+    {
+      "path": "src/assets/pdfs/18.pdf",
+      "sha1": "5e41858378c7f3432f3f62800e9fbb1ce4652536"
+    },
+    {
+      "path": "src/assets/pdfs/19.pdf",
+      "sha1": "88b74a5d0377c795bcf8eee6beead016d6ae7f30"
+    },
+    {
+      "path": "src/assets/pdfs/2.pdf",
+      "sha1": "fb3807c93ab9483d268d250f25fed65aa67c99e0"
+    },
+    {
+      "path": "src/assets/pdfs/3.pdf",
+      "sha1": "3624892d7f3b0b04cfb40be93e1fb621845d4039"
+    },
+    {
+      "path": "src/assets/pdfs/4.pdf",
+      "sha1": "218b6b0220ff0cad8afd33cdfc36ac07e1e88c3a"
+    },
+    {
+      "path": "src/assets/pdfs/5.pdf",
+      "sha1": "80b07d16769eadd0636e6a6a26c6bb6ba112492c"
+    },
+    {
+      "path": "src/assets/pdfs/6.pdf",
+      "sha1": "86b05785a03554b14c169b7eab20f82fd612c7f7"
+    },
+    {
+      "path": "src/assets/pdfs/7.pdf",
+      "sha1": "c354a34d6f5cb5243f6c954896ca99f371986bc9"
+    },
+    {
+      "path": "src/assets/pdfs/8.pdf",
+      "sha1": "05b45bd2e78693913467f0e9c7926f526acdd67c"
+    },
+    {
+      "path": "src/assets/pdfs/9.pdf",
+      "sha1": "4133706d4f8515aea7a1b2a195096e3472edf278"
+    },
+    {
+      "path": "src/assets/www/church.db",
+      "sha1": "b79c41681439aa5332e700875b5a90a3de3b21a4"
     }
   ]
 }

@@ -25,26 +25,6 @@ export default styles = StyleSheet.create({
     fontGilroySemiBold: {
         fontFamily: 'gilroy-semibold',
     },
-    splashOvelay: {
-        position: 'absolute',
-        bottom: 30,
-        width: '100%',
-        flexDirection: 'row',
-        justifyContent: 'center',
-    },
-    splashProgressBar: {
-        width: 200,
-        backgroundColor: '#57585a',
-        paddingTop: 4,
-        borderRadius: 5
-    },
-    splashProgress: {
-        position: 'absolute',
-        top: 0,
-        backgroundColor: '#fff',
-        paddingTop: 4,
-        borderRadius: 5
-    },
     sidebar: {
         position: 'absolute',
         height: '100%',

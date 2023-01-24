@@ -62,6 +62,8 @@ class HomeController extends Controller
     }
 
     public function postSearch(Request $request) {
+        //ini_set('memory_limit', '500M');
+
         $rule = [
             'keyword' => ['required'],
             'type' => ['required'],

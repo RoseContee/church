@@ -15,11 +15,11 @@ const baseURL = 'https://copticssc.org'
 
 class Download {
     constructor() {
-        this.dirs = RNFetchBlob.fs.dirs
-        this.pdfPath = this.dirs.DocumentDir + '/pdfs'
-        this.dbPath = this.dirs.DocumentDir + '/db/church1.db'
-        this.songPath = this.dirs.DocumentDir + '/songs'
-        this.videoPath = this.dirs.DocumentDir + '/videos'
+        this.dirs           = RNFetchBlob.fs.dirs
+        this.pdfPath        = this.dirs.DocumentDir + '/pdfs'
+        this.dbTmpPath      = this.dirs.DocumentDir + '/db/church1.db'
+        this.songPath       = this.dirs.DocumentDir + '/songs'
+        this.videoPath      = this.dirs.DocumentDir + '/videos'
         this.sermonettePath = this.dirs.DocumentDir + '/sermonettes'
         this.axios = axios.create({
             baseURL: `${baseURL}/api`
@@ -48,21 +48,16 @@ class Download {
                 .catch(() => resolve(false))
         })
     }
-    downloadData(type) {
+    downloadData(url) {
         return new Promise(resolve => {
-            let url = type
-            if (['all', 'books', 'curriculums', 'years', 'coloring', 'songs', 'videos', 'sermonettes'].includes(type)) {
-                url = `download/${type}`
-            }
+            if (['all', 'books', 'curriculums', 'years', 'coloring',
+                'songs', 'videos', 'sermonettes'].includes(url)
+            ) url = `download/${url}`
             this.axios.get(url).then(({ data }) => resolve(data)).catch(() => resolve(null))
         })
     }
-    existsDB() {
-        return new Promise(resolve => {
-            RNFetchBlob.fs.exists(settingDB.dbPath)
-                .then(exist => resolve(exist))
-                .catch(() => resolve(false))
-        })
+    async existsDB() {
+        return await settingDB.exists()
     }
     checkChanges() {
         return new Promise(async resolve => {
@@ -73,25 +68,25 @@ class Download {
             .catch(() => resolve(null))
         })
     }
-    getChanges(changes) {
-        return new Promise(async resolve => {
+    async getChanges(changes) {
+        try {
             const types = changes.split(',')
             for (let i = 0; i < types.length; i++) {
                 const type = types[i]
-                if (!type) return
+                if (!type) continue
                 let data, url = type, ids = []
                 do {
-                    data = await this.downloadData(url)
+                    if (!(data = await this.downloadData(url))) return
                     if (type == 'all') {
                         const paths = {}
                         for (const id in data.books) {
                             const path = await this.downloadFile(data.books[id], `${this.pdfPath}/${id}.pdf`)
                             if (!path) return
-                            paths[id] = path
+                            paths[id] = `file://${path}`
                         }
-                        const dbPath = await this.downloadFile(data.db, this.dbPath)
-                        if (!dbPath) return
-                        RNFetchBlob.fs.mv(dbPath, bookDB.dbPath)
+                        const dbTmpPath = await this.downloadFile(data.db, this.dbTmpPath)
+                        if (!dbTmpPath) return
+                        RNFetchBlob.fs.mv(dbTmpPath, bookDB.dbPath)
                         for (const id in paths) {
                             if (!await bookDB.update({id: id}, {download: paths[id]})) return
                         }
@@ -107,7 +102,7 @@ class Download {
                                     category_id: book.category_id,
                                     title: book.title,
                                     link: book.link,
-                                    download: path
+                                    download: `file://${path}`
                                 })
                             ) return
                             ids.push(book.id)
@@ -235,8 +230,10 @@ class Download {
                     }
                 } while(url = (data[type] || {}).next_page_url)
             }
-            resolve()
-        })
+            console.log('Done')
+        } catch (err) {
+            console.log('Error', err)
+        }
     }
     youtubeLinks(url) {
         return new Promise(resolve => {

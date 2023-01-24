@@ -55,27 +55,13 @@
 	<array>
 		<string>bellarina.otf</string>
 		<string>gilroy-extrabold.otf</string>
-		<string>gilroy-light.otf</string>
 		<string>gilroy-black.ttf</string>
-		<string>gilroy-blackitalic.ttf</string>
 		<string>gilroy-bold.ttf</string>
-		<string>gilroy-bolditalic.ttf</string>
 		<string>gilroy-extrabold.ttf</string>
-		<string>gilroy-extrabolditalic.ttf</string>
 		<string>gilroy-heavy.ttf</string>
-		<string>gilroy-heavyitalic.ttf</string>
-		<string>gilroy-light.ttf</string>
-		<string>gilroy-lightitalic.ttf</string>
 		<string>gilroy-medium.ttf</string>
-		<string>gilroy-mediumitalic.ttf</string>
 		<string>gilroy-regular.ttf</string>
-		<string>gilroy-regularitalic.ttf</string>
 		<string>gilroy-semibold.ttf</string>
-		<string>gilroy-semibolditalic.ttf</string>
-		<string>gilroy-thin.ttf</string>
-		<string>gilroy-thinitalic.ttf</string>
-		<string>gilroy-ultralight.ttf</string>
-		<string>gilroy-ultralightitalic.ttf</string>
 	</array>
 </dict>
 </plist>

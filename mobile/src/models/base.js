@@ -1,5 +1,5 @@
 import { Platform } from 'react-native'
-import SQLite from 'react-native-sqlite-storage'
+import SQLite from 'react-native-sqlite-storage-api30'
 import RNFetchBlob from 'rn-fetch-blob'
 
 export default class Database {
@@ -8,24 +8,33 @@ export default class Database {
         this.dbPath = this.dirs.DocumentDir + '/db/church.db'
     }
     connectDB() {
-        return new Promise(resolve => {
+        return new Promise(async resolve => {
+            const exist = await this.exists()
             let db
             if (Platform.OS === 'ios') {
-                db = SQLite.openDatabase({
-                    name: 'church.db',
-                    location: 'Documents'
-                }, () => resolve(db), err => resolve(null))
+                db = SQLite.openDatabase(
+                    exist ?
+                    { name: 'church.db', location: 'Documents' }
+                    : { name : 'church.db', createFromLocation : 1 },
+                    () => resolve(db),
+                    err => resolve(null))
             } else {
-                db = SQLite.openDatabase({
-                    name: 'church.db',
-                    location: 'default',
-                    createFromLocation: '/db/church.db'
-                }, () => resolve(db), err => resolve(null))
+                db = SQLite.openDatabase(
+                    exist ?
+                    { name: 'church.db', location: 'default', createFromLocation: '/db/church.db' }
+                    :
+                    {name : 'church.db', createFromLocation : 1},
+                    () => resolve(db),
+                    err => resolve(null))
             }
         })
     }
-    async exists() {
-        return await RNFetchBlob.fs.exists(this.dbPath)
+    exists() {
+        return new Promise(resolve => {
+            RNFetchBlob.fs.exists(this.dbPath)
+                .then(exist => resolve(exist))
+                .catch(() => resolve(false))
+        })
     }
     async executeSql(query, args) {
         const db = await this.connectDB()

@@ -51,9 +51,9 @@ export default ({ navigation, route, video, deleteVideo, onPlay }) => {
             if (!url) return setDownloadingVal(false)
             const videoPath = download.videoPath + `/${video.id}.mp4`
             download.downloadFile(url, videoPath, onDownloadProgress)
-                .then(downloadPath => {
-                    if (!downloadPath) return setDownloadingVal(false)
-                    db.update({id: video.id}, {download: downloadPath})
+                .then(path => {
+                    if (!path) return setDownloadingVal(false)
+                    db.update({id: video.id}, {download: path})
                         .then(() => {
                             store.dispatch({
                                 type: 'video/progress',

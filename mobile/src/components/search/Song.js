@@ -50,8 +50,8 @@ export default ({ navigation, route, song, deleteSong, onPlay }) => {
         const url = song.link,
             songPath = download.songPath + `/${song.id}.mp3`
         download.downloadFile(url, songPath, onDownloadProgress)
-            .then(downloadPath => {
-                db.update({id: song.id}, {download: downloadPath})
+            .then(path => {
+                db.update({id: song.id}, {download: path})
                     .then(() => {
                         store.dispatch({
                             type: 'song/progress',

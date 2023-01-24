@@ -108,7 +108,12 @@ export default ({ sermonette, onPrev, onNext }) => {
         <View style={[s.mt4]}>
             <View style={[s.p3, s.pb1, styles.bgBlack]}>
                 <VideoPlayer style={[{width: '100%', height: 300}, styles.bgBlack]}
-                    source={{uri: Platform.OS === 'ios' ? sermonette.download : `file://${sermonette.download}`}}
+                    source={{
+                        uri: Platform.OS === 'ios' &&
+                        `ipod-library://${sermonette.download}`
+                        ||
+                        `file://${sermonette.download}`
+                    }}
                     ref={playerRef} controls={false}
                     paused={!!pause} muted={muted}
                     onLoad={onLoad}

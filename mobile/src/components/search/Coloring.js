@@ -49,7 +49,7 @@ export default ({ navigation, route, coloring, deleteColoring }) => {
             <Hr />
             <View style={[s.row, s.pl2]}>
                 <View style={[s.col2, s.justifyContentCenter, s.alignItemsCenter]}>
-                    <Pdf source={{uri: `file://${coloring.download}`}}
+                    <Pdf source={{uri: coloring.download}}
                         fitPolicy={0} enablePaging={true}
                         style={[
                             styles.bgTransparent,

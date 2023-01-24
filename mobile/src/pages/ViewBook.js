@@ -38,7 +38,7 @@ export default ({ navigation, route }) => {
                 ||
                 <View style={s.mt4} />
             }
-            <Pdf source={{uri: `file://${path}`}}
+            <Pdf source={{uri: path}}
                 fitPolicy={0} spacing={3}
                 style={[
                     styles.bgTransparent,

@@ -51,9 +51,9 @@ export default ({ navigation, route, sermonette, deleteSermonette, onPlay }) => 
             if (!url) return setDownloadingVal(false)
             const sermonettePath = download.sermonettePath + `/${sermonette.id}.mp4`
             download.downloadFile(url, sermonettePath, onDownloadProgress)
-                .then(downloadPath => {
-                    if (!downloadPath) return setDownloadingVal(false)
-                    db.update({id: sermonette.id}, {download: downloadPath})
+                .then(path => {
+                    if (!path) return setDownloadingVal(false)
+                    db.update({id: sermonette.id}, {download: path})
                         .then(() => {
                             store.dispatch({
                                 type: 'sermonette/progress',

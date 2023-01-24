@@ -103,7 +103,12 @@ export default ({ song, onShuffle, onPrev, onNext }) => {
     return (
         <View style={[s.mt4, !portrait && [s.row, s.flexRow]]}>
             <SoundPlayer style={[s.dNone]}
-                source={{uri: Platform.OS === 'ios' ? song.download : `file://${song.download}`}}
+                source={{
+                    uri: Platform.OS === 'ios' &&
+                    `ipod-library://${song.download}`
+                    ||
+                    `file://${song.download}`
+                }}
                 ref={playerRef} controls={false}
                 paused={!!pause} repeat={repeat === 2}
                 onLoad={onLoad}
