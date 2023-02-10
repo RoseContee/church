@@ -1,26 +1,28 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import {
     useWindowDimensions,
+    StatusBar,
     BackHandler,
     View,
-    TouchableOpacity,
     Text
 } from 'react-native'
+import { getStatusBarHeight } from 'react-native-status-bar-height'
 import { useIsFocused } from '@react-navigation/native'
-import ImageIcon from 'react-native-scalable-image'
+import ScalableImage from 'react-native-scalable-image'
 import Layouts from '../components/Layouts'
+import MenuItem from '../components/menu/MainMenu'
 
 import logo from '../assets/images/logo/logo.png'
-import curriculum from '../assets/images/icons/main-menu/curriculum.png'
-import servantsPrep from '../assets/images/icons/main-menu/servants-prep.png'
-import hymnsOfPraise from '../assets/images/icons/main-menu/hymns-of-praise.png'
-import contemporary from '../assets/images/icons/main-menu/contemporary.png'
-import churchAgape from '../assets/images/icons/main-menu/church-agape.png'
-import spiritualSubjects from '../assets/images/icons/main-menu/spiritual-subjects.png'
-import coloring from '../assets/images/icons/main-menu/coloring.png'
-import hymnsSongs from '../assets/images/icons/main-menu/hymns-songs.png'
-import videos from '../assets/images/icons/main-menu/videos.png'
-import sermonettes from '../assets/images/icons/main-menu/sermonettes.png'
+import curriculumIcon from '../assets/images/icons/main-menu/curriculum.png'
+import servantsPrepIcon from '../assets/images/icons/main-menu/servants-prep.png'
+import hymnsOfPraiseIcon from '../assets/images/icons/main-menu/hymns-of-praise.png'
+import contemporaryIcon from '../assets/images/icons/main-menu/contemporary.png'
+import churchAgapeIcon from '../assets/images/icons/main-menu/church-agape.png'
+import spiritualSubjectsIcon from '../assets/images/icons/main-menu/spiritual-subjects.png'
+import coloringIcon from '../assets/images/icons/main-menu/coloring.png'
+import hymnsSongsIcon from '../assets/images/icons/main-menu/hymns-songs.png'
+import videosIcon from '../assets/images/icons/main-menu/videos.png'
+import sermonettesIcon from '../assets/images/icons/main-menu/sermonettes.png'
 
 import BootstrapStyleSheet from 'react-native-bootstrap-styles'
 const bootstrapStyleSheet = new BootstrapStyleSheet()
@@ -29,27 +31,11 @@ import styles from '../libs/styles'
 
 let isHome
 
-const MenuItem = ({ onPress, icon, text }) => {
-    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
-
-    return (
-        <TouchableOpacity onPress={onPress}
-            style={[
-                s.alignItemsCenter, s.mt3,
-                {width: (vw100 - c.SPACER * (portrait ? 4 : 5 * 3)) / (portrait ? 3 : 5)}
-            ]}
-        >
-            <ImageIcon source={icon} height={portrait ? 80 : 70} />
-            <Text style={[styles.fontGilroyBold, styles.textActive, s.textCenter, s.small, s.mt2]}>
-                { text }
-            </Text>
-        </TouchableOpacity>
-    )
-}
-
 export default ({ navigation, route }) => {
-    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
-    const isFocused = useIsFocused()
+    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
+        isFocused = useIsFocused(), statusbarHeight = getStatusBarHeight()
+
+    const [version, setVersionVal] = useState('')
 
     useEffect(() => {
         isHome = isFocused
@@ -62,36 +48,54 @@ export default ({ navigation, route }) => {
         return () => backHandler.remove()
     }, [])
 
-    useEffect(() => {
-        isHome = isFocused
-    }, [isFocused])
+    useEffect(() => {isHome = isFocused}, [isFocused])
 
     const openPage = (page, category) => navigation.navigate(page, {category: category})
 
     return (
-        <Layouts navigation={navigation} route={route.name}>
+        <Layouts navigation={navigation} route={route.name} changeVersion={setVersionVal}>
             <View style={[
-                s.alignItemsCenter,
-                portrait ? [s.mt4, {marginBottom: c.SPACER * 4}] : {marginTop: -c.SPACER * 2.5}
-            ]}
-        >
-                <ImageIcon source={logo} width={portrait ? 200 : 120} />
+                s.alignItemsCenter, s.mt1,
+                {paddingTop: (portrait ? c.SPACER * 2.5 + 35 : c.SPACERS[4])},
+                portrait && {marginBottom: c.SPACER * 3}
+            ]}>
+                <ScalableImage source={logo} width={portrait ? 200 : 120} />
             </View>
             <View style={[s.flexRow, s.flexWrap, s.justifyContentCenter, !portrait && s.px5]}>
-                <MenuItem onPress={() => openPage('Curriculum')} icon={curriculum} text={'Curriculum'} />
-                <MenuItem onPress={() => openPage('Book', 2)} icon={servantsPrep} text={"Servant's Prep"} />
-                <MenuItem onPress={() => openPage('Book', 3)} icon={hymnsOfPraise} text={'Hymns of Praise'} />
-                <MenuItem onPress={() => openPage('Book', 4)} icon={contemporary} text={'Contemporary'} />
-                <MenuItem onPress={() => openPage('Book', 5)} icon={churchAgape} text={'Church Agape'} />
-                <MenuItem onPress={() => openPage('Book', 6)} icon={spiritualSubjects} text={'Spiritual Subjects'} />
-                <MenuItem onPress={() => openPage('Coloring')} icon={coloring} text={'Coloring'} />
-                <MenuItem onPress={() => openPage('HymnsSongs')} icon={hymnsSongs} text={'Hymns & Songs'} />
-                <MenuItem onPress={() => openPage('Videos')} icon={videos} text={'Videos'} />
-                <MenuItem onPress={() => openPage('Sermonettes')} icon={sermonettes} text={'Sermonettes'} />
+                <MenuItem route={route.name} icon={curriculumIcon} text={'Curriculum'}
+                    onPress={() => openPage('Book', 1)}
+                />
+                <MenuItem route={route.name} icon={servantsPrepIcon} text={"Servant's Prep"}
+                    onPress={() => openPage('Book', 2)}
+                />
+                <MenuItem route={route.name} icon={hymnsOfPraiseIcon} text={'Hymns of Praise'}
+                    onPress={() => openPage('Book', 3)}
+                />
+                <MenuItem route={route.name} icon={contemporaryIcon} text={'Contemporary'}
+                    onPress={() => openPage('Book', 4)}
+                />
+                <MenuItem route={route.name} icon={churchAgapeIcon} text={'Church Agape'}
+                    onPress={() => openPage('Book', 5)}
+                />
+                <MenuItem route={route.name} icon={spiritualSubjectsIcon} text={'Spiritual Subjects'}
+                    onPress={() => openPage('Book', 6)}
+                />
+                <MenuItem route={route.name} icon={coloringIcon} text={'Coloring'}
+                    onPress={() => openPage('Coloring')}
+                />
+                <MenuItem route={route.name} icon={hymnsSongsIcon} text={'Hymns & Songs'}
+                    onPress={() => openPage('Songs')}
+                />
+                <MenuItem route={route.name} icon={videosIcon} text={'Videos'}
+                    onPress={() => openPage('Videos')}
+                />
+                <MenuItem route={route.name} icon={sermonettesIcon} text={'Sermonettes'}
+                    onPress={() => openPage('Sermonettes')}
+                />
             </View>
-            <View style={portrait ? s.mt5 : s.mt4}>
-                <Text style={[styles.copyright]}>CPSSC 2.356V</Text>
-                <Text style={[styles.copyright]}>Copyright 2022, Coptic SSC, All Rights Reserved.</Text>
+            <View style={portrait ? [s.mt5, s.mb4] : [s.mt4, s.mb3]}>
+                <Text style={[styles.copyright]}>{ version }</Text>
+                <Text style={[styles.copyright]}>© { new Date().getFullYear() } Coptic SSC. All Rights Reserved.</Text>
             </View>
         </Layouts>
     )

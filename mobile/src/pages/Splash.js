@@ -1,9 +1,10 @@
 import React, { useEffect } from 'react'
 import {
     useWindowDimensions,
-    ImageBackground,
-    View
+    SafeAreaView,
+    ImageBackground
 } from 'react-native'
+import store from '../store'
 import download from '../libs/download'
 
 import splashPortrait from '../assets/images/splash-portrait.png'
@@ -26,11 +27,23 @@ export default ({ navigation, route }) => {
                 })
             } else download.getChanges('all')
         })
+        download.setting().then(setting => {
+            if (setting) {
+                store.dispatch({
+                    type: 'setting/saveSetting',
+                    payload: setting
+                })
+            }
+        })
     }, [])
 
     return (
-        <ImageBackground source={portrait ? splashPortrait : splashLandscape} resizeMode="cover">
-            <View style={[s.h100]} />
-        </ImageBackground>
+        <SafeAreaView>
+            <ImageBackground
+                source={portrait ? splashPortrait : splashLandscape}
+                resizeMode="cover"
+                style={[s.h100]}
+            />
+        </SafeAreaView>
     )
 }

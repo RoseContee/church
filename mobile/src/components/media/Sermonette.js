@@ -6,7 +6,7 @@ import {
     Text
 } from 'react-native'
 import VideoPlayer from 'react-native-video'
-import ImageIcon from 'react-native-scalable-image'
+import ScalableImage from 'react-native-scalable-image'
 import { timeFormat } from '../../libs/utils'
 
 import prevIcon from '../../assets/images/icons/video/prev.png'
@@ -24,9 +24,10 @@ import styles from '../../libs/styles'
 
 let stopEvent, preventSeeking = false
 
-export default ({ sermonette, onPrev, onNext }) => {
+export default ({ sermonettes, sermonette }) => {
     const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
         playerRef = useRef()
+    const [playingSermonette, setPlayingSermonetteVal] = useState(sermonette)
     const [pause, setPauseVal] = useState(1) //0 - playing, 1 - paused, 2 -stopped
     const [muted, setMutedVal] = useState(false)
     const [currentTime, setCurrentTimeVal] = useState(0)
@@ -36,7 +37,7 @@ export default ({ sermonette, onPrev, onNext }) => {
     const [fullscreen, setFullscreenVal] = useState(false)
     const [timeLength, setTimeLengthVal] = useState(0)
 
-    useEffect(() => setPauseVal(0), [sermonette])
+    useEffect(() => setPauseVal(0), [playingSermonette])
 
     useEffect(() => {
         if (pause == 2) {
@@ -104,15 +105,30 @@ export default ({ sermonette, onPrev, onNext }) => {
         setFullscreenVal(!fullscreen)
     }
 
+    const onPrev = repeat => {
+        let len = sermonettes.length,
+            currentIndex = sermonettes.findIndex(el => el.id == playingSermonette.id),
+            prevIndex = (currentIndex - 1 + len) % len
+        setPlayingSermonetteVal({...sermonettes[prevIndex]})
+    }
+
+    const onNext = repeat => {
+        let len = sermonettes.length,
+            currentIndex = sermonettes.findIndex(el => el.id == playingSermonette.id),
+            nextIndex = (currentIndex + 1) % len
+        if (nextIndex == 0 && !repeat) return
+        setPlayingSermonetteVal({...sermonettes[nextIndex]})
+    }
+
     return (
-        <View style={[s.mt4]}>
+        <View>
             <View style={[s.p3, s.pb1, styles.bgBlack]}>
                 <VideoPlayer style={[{width: '100%', height: 300}, styles.bgBlack]}
                     source={{
                         uri: Platform.OS === 'ios' &&
-                        `ipod-library://${sermonette.download}`
+                        `ipod-library://${playingSermonette.download}`
                         ||
-                        `file://${sermonette.download}`
+                        `file://${playingSermonette.download}`
                     }}
                     ref={playerRef} controls={false}
                     paused={!!pause} muted={muted}
@@ -135,16 +151,16 @@ export default ({ sermonette, onPrev, onNext }) => {
             <View style={[s.flexRow, s.justifyContentBetween, s.p2, s.pb3, styles.bgBlack]}>
                 <View style={[s.flexRow]}>
                     <View style={[s.flexRow, s.justifyContentCenter, {width: 34, height: 20}]}>
-                        <ImageIcon source={prevIcon} height={20} onPress={prevSermonette} />
+                        <ScalableImage source={prevIcon} height={20} onPress={prevSermonette} />
                     </View>
                     <View style={[s.flexRow, s.justifyContentCenter, {width: 34, height: 20}]}>
-                        <ImageIcon source={pause ? playIcon : pauseIcon} height={20} onPress={togglePlay} />
+                        <ScalableImage source={pause ? playIcon : pauseIcon} height={20} onPress={togglePlay} />
                     </View>
                     <View style={[s.flexRow, s.justifyContentCenter, {width: 34, height: 20}]}>
-                        <ImageIcon source={nextIcon} height={20} onPress={nextSermonette} />
+                        <ScalableImage source={nextIcon} height={20} onPress={nextSermonette} />
                     </View>
                     <View style={[s.flexRow, s.justifyContentCenter, {width: 40, height: 20}]}>
-                        <ImageIcon source={muted ? volumnMuteIcon : volumnMaxIcon} height={20} onPress={() => setMutedVal(!muted)} />
+                        <ScalableImage source={muted ? volumnMuteIcon : volumnMaxIcon} height={20} onPress={() => setMutedVal(!muted)} />
                     </View>
                     <Text style={[s.textWhite, s.small, s.ml3]}>
                         <Text>{ timeFormat(currentTime) }</Text> / <Text>{ timeFormat(duration) }</Text>
@@ -152,15 +168,15 @@ export default ({ sermonette, onPrev, onNext }) => {
                 </View>
                 <View style={[]}>
                     <View style={[s.flexRow, s.justifyContentCenter, {width: 40, height: 20}]}>
-                        <ImageIcon source={fullscreenIcon} height={20} onPress={toggleFullscreen} />
+                        <ScalableImage source={fullscreenIcon} height={20} onPress={toggleFullscreen} />
                     </View>
                 </View>
             </View>
             <Text style={[s.h3, styles.fontGilroySemiBold, s.textWhite, s.mt3]}>
-                { sermonette.title }
+                { playingSermonette.title }
             </Text>
             <Text style={[s.textWhite, styles.fontGilroySemiBold, s.mt4]}>
-                { sermonette.created_at }
+                { playingSermonette.created_at }
             </Text>
         </View>
     )

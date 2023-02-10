@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import {
     View,
     Text,
@@ -6,11 +6,11 @@ import {
     Image,
     Linking
 } from 'react-native'
+import ScalableImage from 'react-native-scalable-image'
+import Hr from '../Hr'
 import store from '../../store'
 import db from '../../models/song'
 import download from '../../libs/download'
-import ImageIcon from 'react-native-scalable-image'
-import Hr from '../Hr'
 
 import downloadIcon from '../../assets/images/icons/download2.png'
 import favoritIcon from '../../assets/images/icons/favorite.png'
@@ -29,44 +29,70 @@ export default ({ navigation, route, song, deleteSong, onPlay }) => {
     const downloadPage = route && route.indexOf('Download') === 0
     const [downloading, setDownloadingVal] = useState(false)
     const [downloadingProgress, setDownloadingProgressVal] = useState(0)
-    const [downloaded, setDownloadedVal] = useState(!!song.download)
+    const [downloaded, setDownloadedVal] = useState(false)
     const [favorite, setFavoriteVal] = useState(!!song.favorite)
 
+    useEffect(() => {
+        download.fileExists(song.download).then(exist => setDownloadedVal(exist))
+    }, [])
+
     store.subscribe(() => {
-        const songs = store.getState().song
-        const v = songs.find(el => el.id == song.id)
-        if (v) {
-            if (v.progress == 100) {
+        const songs = store.getState().song,
+            s = songs.find(el => el.id == song.id)
+        if (s && s.downloading) {
+            if (s.progress == 100) {
                 setDownloadedVal(true)
             } else {
                 setDownloadingVal(true)
-                setDownloadingProgressVal(v.progress)
+                setDownloadingProgressVal(s.progress)
             }
         }
     })
 
     const startDownload = () => {
         setDownloadingVal(true)
-        const url = song.link,
-            songPath = download.songPath + `/${song.id}.mp3`
-        download.downloadFile(url, songPath, onDownloadProgress)
-            .then(path => {
-                db.update({id: song.id}, {download: path})
-                    .then(() => {
-                        store.dispatch({
-                            type: 'song/progress',
-                            payload: { id: song.id, progress: 100 }
-                        })
-                    })
+        const url = song.link, songPath = download.songPath + `/${song.id}.mp3`
+        const downloadTask = download.downloadMedia(url, songPath), taskId = downloadTask.taskId
+        store.dispatch({
+            type: 'song/download',
+            payload: {id: song.id, taskId: taskId}
+        })
+        downloadTask.progress((received, total) => {
+            const progress = Math.floor(received / total * 100)
+            store.dispatch({
+                type: 'song/progress',
+                payload: {id: song.id, taskId: taskId, progress: progress}
             })
+        })
+        .expire(() => resetDownloading())
+        .then(res => {
+            const songs = store.getState().song,
+                s = songs.find(el => el.id == song.id && el.taskId == taskId),
+                path = res.path()
+            if (!s || !s.downloading || !path) return resetDownloading()
+            db.update({id: song.id}, {download: path})
+                .then(() => {
+                    song.download = path
+                    store.dispatch({
+                        type: 'song/complete',
+                        payload: {id: song.id}
+                    })
+                })
+        })
+        .catch(err => resetDownloading())
     }
 
-    const onDownloadProgress = (received, total) => {
-        const progress = Math.floor(received / total * 100)
+    const cancelDownload = () => {
         store.dispatch({
-            type: 'song/progress',
-            payload: { id: song.id, progress: progress }
+            type: 'song/cancel',
+            payload: {id: song.id}
         })
+        resetDownloading()
+    }
+
+    const resetDownloading = () => {
+        setDownloadingVal(false)
+        setDownloadingProgressVal(0)
     }
 
     const toggleFavorite = () => {
@@ -116,21 +142,21 @@ export default ({ navigation, route, song, deleteSong, onPlay }) => {
                     <View style={[s.flexRow, s.justifyContentEnd]}>
                         {
                             !downloadPage && !downloaded &&
-                            <View style={s.mr2}>
+                            <TouchableOpacity style={s.mr2}
+                                onPress={() => !downloading ? startDownload() : cancelDownload()}
+                            >
                                 {
                                     downloading &&
                                     <View style={styles.downloadingOverlay}>
                                         <Text style={styles.downloadingText}>{ downloadingProgress }%</Text>
                                     </View>
                                 }
-                                <ImageIcon source={downloadIcon} height={35}
-                                    onPress={startDownload}
-                                />
-                            </View>
+                                <Image source={downloadIcon} style={{width: 35, height: 35}} />
+                            </TouchableOpacity>
                         }
                         {
                             (favoritePage || downloadPage) &&
-                            <ImageIcon source={trashIcon} height={35}
+                            <ScalableImage source={trashIcon} height={35}
                                 onPress={removeSong}
                             />
                             ||
@@ -141,12 +167,12 @@ export default ({ navigation, route, song, deleteSong, onPlay }) => {
                     </View>
                     <View style={[s.flexRow, s.justifyContentEnd, s.mtAuto, s.mb1]}>
                         {
-                            downloadPage &&
-                            <ImageIcon source={playIcon} width={50}
+                            (downloadPage || downloaded) &&
+                            <ScalableImage source={playIcon} width={50}
                                 onPress={() => onPlay(song.id)}
                             />
                             ||
-                            <ImageIcon source={songIcon} width={50}
+                            <ScalableImage source={songIcon} width={50}
                                 onPress={playOnine}
                             />
                         }

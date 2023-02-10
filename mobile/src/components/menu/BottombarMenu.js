@@ -1,0 +1,59 @@
+import React from 'react'
+import {
+    useWindowDimensions,
+    View,
+    TouchableOpacity,
+    Text
+} from 'react-native'
+import ScalableImage from 'react-native-scalable-image'
+import { BottombarPortraitHeight, BottombarLandscapeHeight } from '../../libs/constants'
+
+import homeIcon from '../../assets/images/icons/bottom/home.png'
+import curriculumIcon from '../../assets/images/icons/bottom/curriculum.png'
+import downloadIcon from '../../assets/images/icons/bottom/download.png'
+import favoriteIcon from '../../assets/images/icons/bottom/favorite.png'
+
+import BootstrapStyleSheet from 'react-native-bootstrap-styles'
+const bootstrapStyleSheet = new BootstrapStyleSheet()
+const { styles: s, constants: c } = bootstrapStyleSheet
+import styles from '../../libs/styles'
+
+const MenuItem = ({ onPress, icon, text, style }) => {
+    return (
+        <TouchableOpacity onPress={onPress} style={[s.alignItemsCenter, style]}>
+            <ScalableImage source={icon} height={20} />
+            <Text style={[styles.fontGilroySemiBold, styles.textActive, {fontSize: 12}]}>
+                { text }
+            </Text>
+        </TouchableOpacity>
+    )
+}
+
+export default ({ style, onPress }) => {
+    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
+        bottombarHeight = portrait ? BottombarPortraitHeight : BottombarLandscapeHeight
+
+    return (
+        <View style={[
+            styles.bottomBar,
+            {width: vw100, height: bottombarHeight, justifyContent: portrait ? 'space-around' : 'center'},
+            style
+        ]}>
+            <MenuItem icon={homeIcon} text={'Home'}
+                style={[!portrait && {marginRight: c.SPACER * 5.3}]}
+                onPress={() => onPress('Home')}
+            />
+            <MenuItem icon={curriculumIcon} text={'Curriculum'}
+                style={[!portrait && {marginRight: c.SPACER * 5.3}]}
+                onPress={() => onPress('Curriculum')}
+            />
+            <MenuItem icon={downloadIcon} text={'Downloads'}
+                style={[!portrait && {marginRight: c.SPACER * 5.3}]}
+                onPress={() => onPress('Downloads')}
+            />
+            <MenuItem icon={favoriteIcon} text={'Favorites'}
+                onPress={() => onPress('Favorites')}
+            />
+        </View>
+    )
+}

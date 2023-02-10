@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import {
     View,
     Text,
@@ -6,11 +6,11 @@ import {
     Image,
     Linking
 } from 'react-native'
+import ScalableImage from 'react-native-scalable-image'
+import Hr from '../Hr'
 import store from '../../store'
 import db from '../../models/video'
 import download from '../../libs/download'
-import ImageIcon from 'react-native-scalable-image'
-import Hr from '../Hr'
 
 import downloadIcon from '../../assets/images/icons/download2.png'
 import favoritIcon from '../../assets/images/icons/favorite.png'
@@ -29,13 +29,17 @@ export default ({ navigation, route, video, deleteVideo, onPlay }) => {
     const downloadPage = route && route.indexOf('Download') === 0
     const [downloading, setDownloadingVal] = useState(false)
     const [downloadingProgress, setDownloadingProgressVal] = useState(0)
-    const [downloaded, setDownloadedVal] = useState(!!video.download)
+    const [downloaded, setDownloadedVal] = useState(false)
     const [favorite, setFavoriteVal] = useState(!!video.favorite)
 
+    useEffect(() => {
+        download.fileExists(video.download).then(exist => setDownloadedVal(exist))
+    }, [])
+
     store.subscribe(() => {
-        const videos = store.getState().video
-        const v = videos.find(el => el.id == video.id)
-        if (v) {
+        const videos = store.getState().video,
+            v = videos.find(el => el.id == video.id)
+        if (v && v.downloading) {
             if (v.progress == 100) {
                 setDownloadedVal(true)
             } else {
@@ -48,28 +52,50 @@ export default ({ navigation, route, video, deleteVideo, onPlay }) => {
     const startDownload = () => {
         setDownloadingVal(true)
         download.youtubeLinks(video.link).then(url => {
-            if (!url) return setDownloadingVal(false)
+            if (!url) return resetDownloading()
             const videoPath = download.videoPath + `/${video.id}.mp4`
-            download.downloadFile(url, videoPath, onDownloadProgress)
-                .then(path => {
-                    if (!path) return setDownloadingVal(false)
-                    db.update({id: video.id}, {download: path})
-                        .then(() => {
-                            store.dispatch({
-                                type: 'video/progress',
-                                payload: { id: video.id, progress: 100 }
-                            })
-                        })
+            const downloadTask = download.downloadMedia(url, videoPath), taskId = downloadTask.taskId
+            store.dispatch({
+                type: 'video/download',
+                payload: {id: video.id, taskId: taskId}
+            })
+            downloadTask.progress((received, total) => {
+                const progress = Math.floor(received / total * 100)
+                store.dispatch({
+                    type: 'video/progress',
+                    payload: {id: video.id, taskId: taskId, progress: progress}
                 })
+            })
+            .expire(() => resetDownloading())
+            .then(res => {
+                const videos = store.getState().video,
+                    v = videos.find(el => el.id == video.id && el.taskId == taskId),
+                    path = res.path()
+                if (!v || !v.downlaoding || !path) return resetDownloading()
+                db.update({id: video.id}, {download: path})
+                    .then(() => {
+                        video.download = path
+                        store.dispatch({
+                            type: 'video/complete',
+                            payload: {id: video.id}
+                        })
+                    })
+            })
+            .catch(err => resetDownloading())
         })
     }
 
-    const onDownloadProgress = (received, total) => {
-        const progress = Math.floor(received / total * 100)
+    const cancelDownload = () => {
         store.dispatch({
-            type: 'video/progress',
-            payload: { id: video.id, progress: progress }
+            type: 'video/cancel',
+            payload: {id: video.id}
         })
+        resetDownloading()
+    }
+
+    const resetDownloading = () => {
+        setDownloadingVal(false)
+        setDownloadingProgressVal(0)
     }
 
     const toggleFavorite = () => {
@@ -119,21 +145,21 @@ export default ({ navigation, route, video, deleteVideo, onPlay }) => {
                     <View style={[s.flexRow, s.justifyContentEnd]}>
                         {
                             !downloadPage && !downloaded &&
-                            <View style={s.mr2}>
+                            <TouchableOpacity style={s.mr2}
+                                onPress={() => !downloading ? startDownload() : cancelDownload()}
+                            >
                                 {
                                     downloading &&
                                     <View style={styles.downloadingOverlay}>
                                         <Text style={styles.downloadingText}>{ downloadingProgress }%</Text>
                                     </View>
                                 }
-                                <ImageIcon source={downloadIcon} height={35}
-                                    onPress={startDownload}
-                                />
-                            </View>
+                                <Image source={downloadIcon} style={{width: 35, height: 35}} />
+                            </TouchableOpacity>
                         }
                         {
                             (favoritePage || downloadPage) &&
-                            <ImageIcon source={trashIcon} height={35}
+                            <ScalableImage source={trashIcon} height={35}
                                 onPress={removeVideo}
                             />
                             ||
@@ -144,12 +170,12 @@ export default ({ navigation, route, video, deleteVideo, onPlay }) => {
                     </View>
                     <View style={[s.flexRow, s.justifyContentEnd, s.mtAuto, s.mb1]}>
                         {
-                            downloadPage &&
-                            <ImageIcon source={playIcon} width={50}
+                            (downloadPage || downloaded) &&
+                            <ScalableImage source={playIcon} width={50}
                                 onPress={() => onPlay(video.id)}
                             />
                             ||
-                            <ImageIcon source={videoIcon} width={50}
+                            <ScalableImage source={videoIcon} width={50}
                                 onPress={playOnine}
                             />
                         }

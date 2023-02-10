@@ -150,6 +150,12 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a href="{{ route('admin.app-settings') }}" class="nav-link @if($menu == 'APP Settings') active @endif">
+                            <i class="nav-icon fas fa-mobile-alt"></i>
+                            <p>APP Settings</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a href="{{ route('admin.logout') }}" class="nav-link">
                             <i class="nav-icon fas fa-power-off"></i>
                             <p>Logout</p>

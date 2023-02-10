@@ -1,6 +1,6 @@
 import React from 'react'
 import { View, Text } from 'react-native'
-import ImageIcon from 'react-native-scalable-image'
+import ScalableImage from 'react-native-scalable-image'
 import Hr from '../Hr'
 
 import triangleExclamation from '../../assets/images/icons/triangle-exclamation.png'
@@ -15,7 +15,7 @@ export default () => {
         <View>
             <Hr />
             <View style={[s.flexRow, s.justifyContentCenter, s.mt5]}>
-                <ImageIcon source={triangleExclamation} width={130} />
+                <ScalableImage source={triangleExclamation} width={130} />
             </View>
             <Text style={[styles.textActive, styles.oppss]}>
                 Oppsss!

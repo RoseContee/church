@@ -8,7 +8,7 @@ import {
     Text
 } from 'react-native'
 import SoundPlayer from 'react-native-video'
-import ImageIcon from 'react-native-scalable-image'
+import ScalableImage from 'react-native-scalable-image'
 
 import playBackground from '../../assets/images/icons/audio/background.png'
 import shuffleIcon from '../../assets/images/icons/audio/shuffle.png'
@@ -26,12 +26,13 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
-let stopEvent, preventSeeking = false
+let stopEvent, preventSeeking = false, playingShuffleList = [], firstPlayingIndex
 
-export default ({ song, onShuffle, onPrev, onNext }) => {
+export default ({ songs, song }) => {
     const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
         backgroundWidth = (portrait ? vw100 : (vw100 - c.SPACERS[5] * 2) / 2) - c.SPACERS[4] * 2,
         playerRef = useRef()
+    const [playingSong, setPlayingSongVal] = useState(song)
     const [pause, setPauseVal] = useState(1)        //0 - playing, 1 - paused, 2 -stopped
     const [shuffle, setShuffleVal] = useState(false)
     const [repeat, setRepeatVal] = useState(0)      //0 - no repeat, 1 - all repeat, 2 - one repeat
@@ -39,7 +40,7 @@ export default ({ song, onShuffle, onPrev, onNext }) => {
     const [currentPosition, setCurrentPositionVal] = useState(0)
     const [timeLength, setTimeLengthVal] = useState(0)
 
-    useEffect(() => setPauseVal(0), [song])
+    useEffect(() => setPauseVal(0), [playingSong])
 
     useEffect(() => {
         if (pause == 2) {
@@ -84,8 +85,11 @@ export default ({ song, onShuffle, onPrev, onNext }) => {
     }
 
     const toggleShuffle = () => {
-        if (!shuffle) onShuffle()
         setShuffleVal(!shuffle)
+        if (!shuffle) {
+            firstPlayingIndex = songs.findIndex(el => el.id == playingSong.id)
+            playingShuffleList = Object.keys(songs).sort(() => Math.random() - 0.5)
+        }
     }
 
     const prevSong = () => {
@@ -100,14 +104,42 @@ export default ({ song, onShuffle, onPrev, onNext }) => {
         stopPlay('onNext')
     }
 
+    const onPrev = (shuffle, repeat) => {
+        let len = songs.length,
+            currentIndex = songs.findIndex(el => el.id == playingSong.id),
+            prevIndex
+        if (shuffle) {
+            currentIndex = playingShuffleList.findIndex(el => el == currentIndex)
+            prevIndex = playingShuffleList[(currentIndex - 1 + len) % len]
+        } else {
+            prevIndex = (currentIndex - 1 + len) % len
+        }
+        setPlayingSongVal({...songs[prevIndex]})
+    }
+
+    const onNext = (shuffle, repeat) => {
+        let len = songs.length,
+            currentIndex = songs.findIndex(el => el.id == playingSong.id),
+            nextIndex
+        if (shuffle) {
+            currentIndex = playingShuffleList.findIndex(el => el == currentIndex)
+            nextIndex = playingShuffleList[(currentIndex + 1) % len]
+            if (nextIndex == firstPlayingIndex && !repeat) return
+        } else {
+            nextIndex = (currentIndex + 1) % len
+            if (nextIndex == 0 && !repeat) return
+        }
+        setPlayingSongVal({...songs[nextIndex]})
+    }
+
     return (
-        <View style={[s.mt4, !portrait && [s.row, s.flexRow]]}>
+        <View style={[!portrait && [s.row, s.flexRow]]}>
             <SoundPlayer style={[s.dNone]}
                 source={{
                     uri: Platform.OS === 'ios' &&
-                    `ipod-library://${song.download}`
+                    `ipod-library://${playingSong.download}`
                     ||
-                    `file://${song.download}`
+                    `file://${playingSong.download}`
                 }}
                 ref={playerRef} controls={false}
                 paused={!!pause} repeat={repeat === 2}
@@ -117,24 +149,24 @@ export default ({ song, onShuffle, onPrev, onNext }) => {
                 onEnd={onEnd}
             />
             <View style={[!portrait && [s.col, s.py2], s.flexRow, s.justifyContentCenter]}>
-                <ImageIcon source={playBackground} width={backgroundWidth} />
+                <ScalableImage source={playBackground} width={backgroundWidth} />
             </View>
             <View style={[!portrait && [s.col, s.alignItemsCenter], s.flexRow]}>
                 <View style={s.py2}>
                     <View style={[s.flexRow, s.justifyContentBetween, s.mt3, {marginLeft: -c.SPACERS[2], marginRight: -c.SPACERS[2]}]}>
                         <View style={s.col8}>
                             <Text style={[s.h6, styles.fontGilroyExtraBold, styles.textActive, s.pr2, s.mb0]}>
-                                { song.lesson }
+                                { playingSong.lesson }
                             </Text>
-                            <Text style={[styles.fontGilroySemiBold, s.textWhite]}>{ song.book }</Text>
+                            <Text style={[styles.fontGilroySemiBold, s.textWhite]}>{ playingSong.book }</Text>
                         </View>
                         <View style={s.col4}>
-                            <Text style={[styles.fontGilroySemiBold, s.textWhite]}>{ song.chapter }</Text>
-                            <Text style={[styles.fontGilroySemiBold, s.textWhite]}>{ song.section }</Text>
+                            <Text style={[styles.fontGilroySemiBold, s.textWhite]}>{ playingSong.chapter }</Text>
+                            <Text style={[styles.fontGilroySemiBold, s.textWhite]}>{ playingSong.section }</Text>
                         </View>
                     </View>
                     <Text style={[s.h3, styles.fontGilroySemiBold, s.textWhite, s.textCenter, s.mt4, s.mb3]}>
-                        { song.title }
+                        { playingSong.title }
                     </Text>
                     <View style={[{height: 10, width: vw100 - (portrait ? c.SPACERS[4] * 2 : c.SPACERS[5] * 3 + backgroundWidth)}]}>
                         <View style={[styles.songPlaySlider]}
@@ -153,7 +185,7 @@ export default ({ song, onShuffle, onPrev, onNext }) => {
                             </TouchableOpacity>
                         </View>
                         <View style={[s.flexRow, s.justifyContentCenter, {width: 60, height: 20}]}>
-                            <ImageIcon source={prevIcon} height={20} onPress={prevSong} />
+                            <ScalableImage source={prevIcon} height={20} onPress={prevSong} />
                         </View>
                         <View style={[s.flexRow, s.justifyContentCenter, {width: 70, height: 60}]}>
                             <TouchableOpacity style={[{width: 60, height: 60}]} onPress={togglePlay}>
@@ -161,7 +193,7 @@ export default ({ song, onShuffle, onPrev, onNext }) => {
                             </TouchableOpacity>
                         </View>
                         <View style={[s.flexRow, s.justifyContentCenter, {width: 60, height: 20}]}>
-                            <ImageIcon source={nextIcon} height={20} onPress={nextSong} />
+                            <ScalableImage source={nextIcon} height={20} onPress={nextSong} />
                         </View>
                         <View style={[s.flexRow, s.justifyContentCenter, {width: 50, height: 20}]}>
                             <TouchableOpacity style={[{width: 40, height: 20}]} onPress={() => setRepeatVal((repeat + 1) % 3)}>

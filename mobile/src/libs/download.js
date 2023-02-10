@@ -10,7 +10,7 @@ import songDB from '../models/song'
 import videoDB from '../models/video'
 import sermonetteDB from '../models/sermonette'
 
-//const baseURL = 'http://192.168.8.30/church'
+//const baseURL = 'http://192.168.1.30/church'
 const baseURL = 'https://copticssc.org'
 
 class Download {
@@ -25,19 +25,29 @@ class Download {
             baseURL: `${baseURL}/api`
         })
     }
-    downloadFile(url, filePath, progress) {
+    downloadMedia(url, filePath) {
+        return RNFetchBlob.config({path: filePath}).fetch('GET', url)
+    }
+    downloadFile(url, filePath) {
         return new Promise(resolve => {
             RNFetchBlob
                 .config({path : filePath})
                 .fetch('GET', url, {})
-                .progress((received, total) => progress && progress(received, total))
+                .expire(() => resolve(null))
                 .then(res => resolve(res.path()))
-                .catch(err => resolve(null))
+                .catch(err =>resolve(null))
+        })
+    }
+    fileExists(filePath) {
+        return new Promise(resolve => {
+            RNFetchBlob.fs.exists(filePath)
+                .then(exist => resolve(exist))
+                .catch(() => resolve(false))
         })
     }
     deleteDownload(filePath) {
         return new Promise(resolve => {
-            RNFetchBlob.fs.exists(filePath)
+            this.fileExists(filePath)
                 .then(exist => {
                     if (exist) {
                         RNFetchBlob.fs.unlink(filePath)
@@ -45,7 +55,6 @@ class Download {
                             .catch(() => resolve(false))
                     } else resolve(false)
                 })
-                .catch(() => resolve(false))
         })
     }
     downloadData(url) {
@@ -70,6 +79,7 @@ class Download {
     }
     async getChanges(changes) {
         try {
+            console.log('Initializing...')
             const types = changes.split(',')
             for (let i = 0; i < types.length; i++) {
                 const type = types[i]
@@ -230,7 +240,7 @@ class Download {
                     }
                 } while(url = (data[type] || {}).next_page_url)
             }
-            console.log('Done')
+            console.log('Done init')
         } catch (err) {
             console.log('Error', err)
         }
@@ -244,6 +254,13 @@ class Download {
                 resolve(urls[0].url)
             })
             .catch(() => resolve(null))
+        })
+    }
+    setting() {
+        return new Promise(async resolve => {
+            this.axios.get(`setting`)
+                .then(({ data }) => resolve(data))
+                .catch(() => resolve(null))
         })
     }
 }

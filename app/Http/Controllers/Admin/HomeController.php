@@ -8,13 +8,11 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\View;
 use Illuminate\Validation\Rule;
 
 class HomeController extends Controller
 {
     public function __construct() {
-        View::share('menu', 'Settings');
     }
 
     public function getSettings() {
@@ -31,6 +29,7 @@ class HomeController extends Controller
         $env['smtp_encryption'] = $matches[1];
 
         return view('admin.settings')->with([
+            'menu' => 'Settings',
             'env' => $env,
         ]);
     }
@@ -79,6 +78,38 @@ class HomeController extends Controller
         }
         file_put_contents($env_path, $env);
 
+        return back()->with('info_message', 'Successfully updated');
+    }
+
+    public function getAppSettings() {
+        return view('admin.app-settings', [
+            'menu' => 'APP Settings',
+        ]);
+    }
+
+    public function postAppSettings(Request $request) {
+        $super_admin = !!auth()->user()->role;
+        $rule = [
+            'about' => ['required'],
+            'about_updated' => ['required', 'date'],
+            'terms' => ['required'],
+            'terms_updated' => ['required', 'date'],
+        ];
+        if ($super_admin) {
+            $rule['app_version'] = ['required'];
+            $rule['app_developer'] = ['required'];
+        }
+        $validator = Validator::make($request->all(), $rule);
+        if ($validator->fails()) {
+            return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation');
+        }
+
+        if ($super_admin) {
+            $setting = $request->only(['app_version', 'app_developer', 'about', 'about_updated', 'terms', 'terms_updated']);
+        } else {
+            $setting = $request->only(['about', 'about_updated', 'terms', 'terms_updated']);
+        }
+        Setting::saveSetting($setting);
         return back()->with('info_message', 'Successfully updated');
     }
 }

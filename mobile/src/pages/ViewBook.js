@@ -1,24 +1,20 @@
 import React, { useState } from 'react'
 import {
-    useWindowDimensions,
-    View,
     Linking
 } from 'react-native'
-import ImageIcon from 'react-native-scalable-image'
 import Pdf from 'react-native-pdf'
 import Layouts from '../components/Layouts'
 
-import browserIcon from '../assets/images/icons/header/browser.png'
-
-import BootstrapStyleSheet from 'react-native-bootstrap-styles'
-const bootstrapStyleSheet = new BootstrapStyleSheet()
-const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
 
 export default ({ navigation, route }) => {
-    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
-        bottombarHeight = portrait ? 80 : 60
     const {path, page, url} = route.params
+
+    const [height, setHeightVal] = useState(0)
+
+    const setScrollHeight = height => {
+        setHeightVal(height)
+    }
 
     const openBookInBrowser = () => {
         Linking.openURL(url)
@@ -26,24 +22,12 @@ export default ({ navigation, route }) => {
 
     return (
         <Layouts navigation={navigation} route={route.name}
+            setScrollHeight={setScrollHeight}
             onOpenBrowser={openBookInBrowser}
         >
-            {
-                portrait &&
-                <View style={[s.flexRow, s.justifyContentEnd, s.mb2, {marginTop: -c.SPACER * 1.5}]}>
-                    <ImageIcon source={browserIcon} height={38}
-                        onPress={openBookInBrowser}
-                    />
-                </View>
-                ||
-                <View style={s.mt4} />
-            }
             <Pdf source={{uri: path}}
                 fitPolicy={0} spacing={3}
-                style={[
-                    styles.bgTransparent,
-                    {height: vh100 - bottombarHeight - (portrait ? (135 + c.SPACER * 2) : (90 + c.SPACER * 1.5))}
-                ]}
+                style={[styles.bgTransparent, {height: height}]}
                 ref={pdf => this.pdf = pdf}
                 page={page || 1}
                 //onLoadComplete={numberOfPages => {}}

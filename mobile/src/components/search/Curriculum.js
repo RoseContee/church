@@ -6,9 +6,9 @@ import {
     TouchableOpacity,
     Image
 } from 'react-native'
-import db from '../../models/curriculum'
-import ImageIcon from 'react-native-scalable-image'
+import ScalableImage from 'react-native-scalable-image'
 import Hr from '../Hr'
+import db from '../../models/curriculum'
 import { open_tag, close_tag } from '../../libs/utils'
 
 import openIcon from '../../assets/images/icons/curriculum2.png'
@@ -66,16 +66,16 @@ export default ({ navigation, route, curriculum, book, deleteBook }) => {
                 <Text style={[
                     s.h5, styles.fontGilroyExtraBold, styles.textActive, s.mb0,
                     {width: vw100 - 70 - c.SPACERS[2] - (portrait ? c.SPACERS[4] : c.SPACERS[5]) * 2}
-                ]}>
+                ]} onPress={openBook}>
                     { (book.category_id == 1 || favoritePage) ? book.title : curriculum.chapter }
                 </Text>
                 <View style={[s.flexRow]}>
-                    <ImageIcon source={openIcon} height={35} style={[s.mr2]}
+                    <ScalableImage source={openIcon} height={35} style={[s.mr2]}
                         onPress={openBook}
                     />
                     {
                         favoritePage &&
-                        <ImageIcon source={trashIcon} height={35}
+                        <ScalableImage source={trashIcon} height={35}
                             onPress={removeBook}
                         />
                         ||

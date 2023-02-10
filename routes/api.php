@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Route;
 Route::group([
     'namespace' => 'Api',
 ], function() {
+    Route::get('setting', 'IndexController@setting');
     Route::get('checker', 'IndexController@checker');
     Route::group([
         'prefix' => 'download',

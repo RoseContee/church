@@ -28,7 +28,7 @@ export default styles = StyleSheet.create({
     sidebar: {
         position: 'absolute',
         height: '100%',
-        zIndex: 1,
+        zIndex: 3,
         shadowColor: '#c8ac7a',
         shadowOffset: {width: 10, height: 0},
         shadowOpacity: 0.3,
@@ -42,6 +42,7 @@ export default styles = StyleSheet.create({
         bottom: 0,
         backgroundColor: '#000',
         opacity: 0.3,
+        height: '100%',
     },
     sidebarContainer: {
         backgroundColor: '#3a3a3c',
@@ -63,9 +64,6 @@ export default styles = StyleSheet.create({
         color: '#fff'
     },
     bottomBar: {
-        position: 'absolute',
-        left: 0,
-        bottom: 0,
         flexDirection: 'row',
         alignItems: 'center',
         backgroundColor: '#fff',
@@ -85,7 +83,7 @@ export default styles = StyleSheet.create({
     copyright: {
         fontFamily: 'gilroy-medium',
         color: '#c8ac7a',
-        fontSize: 8,
+        fontSize: 10,
         textAlign: 'center',
     },
     hr: {
@@ -142,6 +140,9 @@ export default styles = StyleSheet.create({
     fs14: {
         fontSize: 14,
     },
+    fs16: {
+        fontSize: 16,
+    },
     fs20: {
         fontSize: 20,
     },
@@ -187,11 +188,10 @@ export default styles = StyleSheet.create({
     },
     loading: {
         position: 'absolute',
-        width: '100%',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        zIndex: 2
+        zIndex: 4
     },
     loadingOverlay: {
         position: 'absolute',
@@ -263,7 +263,7 @@ export default styles = StyleSheet.create({
 
 
     testBorder: {
-        borderColor: '#000',
+        borderColor: '#0000ff',
         borderWidth: 2,
     },
 })

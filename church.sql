@@ -184,7 +184,7 @@ CREATE TABLE `settings` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -193,7 +193,7 @@ CREATE TABLE `settings` (
 
 LOCK TABLES `settings` WRITE;
 /*!40000 ALTER TABLE `settings` DISABLE KEYS */;
-INSERT INTO `settings` VALUES (1,'contact_email','sundayschool@stgr.org','2020-09-13 02:49:02','2021-10-04 00:43:03'),(2,'video_tutorial','https://youtu.be/k0MC1gXQyRM','2020-09-13 02:49:02','2021-10-04 00:43:03'),(3,'twitter_link','https://twitter.com','2020-09-13 02:49:02','2021-10-03 20:17:34'),(4,'facebook_link','https://facebook.com','2020-09-13 02:49:02','2020-09-13 02:49:02'),(5,'instagram_link','https://instagram.com','2020-09-13 02:49:02','2020-09-13 02:49:02'),(6,'books_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00'),(7,'curriculums_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00'),(8,'years_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00'),(9,'coloring_update','2023-01-15 20:29:40','2023-01-14 23:00:00','2023-01-15 19:29:40'),(10,'songs_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00'),(11,'videos_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00'),(12,'sermonettes_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00');
+INSERT INTO `settings` VALUES (1,'contact_email','sundayschool@stgr.org','2020-09-13 02:49:02','2021-10-04 00:43:03'),(2,'video_tutorial','https://youtu.be/k0MC1gXQyRM','2020-09-13 02:49:02','2021-10-04 00:43:03'),(3,'twitter_link','https://twitter.com','2020-09-13 02:49:02','2021-10-03 20:17:34'),(4,'facebook_link','https://facebook.com','2020-09-13 02:49:02','2020-09-13 02:49:02'),(5,'instagram_link','https://instagram.com','2020-09-13 02:49:02','2020-09-13 02:49:02'),(6,'app_version','CPSSC V1.0','2023-01-14 23:00:00','2023-01-14 23:00:00'),(7,'app_developer','ECCENTRIC BUSINESS INTELLIGENCE','2023-01-14 23:00:00','2023-01-14 23:00:00'),(8,'about',NULL,'2023-01-14 23:00:00','2023-01-14 23:00:00'),(9,'about_updated',NULL,'2023-01-14 23:00:00','2023-01-14 23:00:00'),(10,'terms',NULL,'2023-01-14 23:00:00','2023-01-14 23:00:00'),(11,'terms_updated',NULL,'2023-01-14 23:00:00','2023-01-14 23:00:00'),(12,'books_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00'),(13,'curriculums_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00'),(14,'years_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00'),(15,'coloring_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00'),(16,'songs_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00'),(17,'videos_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00'),(18,'sermonettes_update','2023-01-15 00:00:00','2023-01-14 23:00:00','2023-01-14 23:00:00');
 /*!40000 ALTER TABLE `settings` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -239,12 +239,13 @@ CREATE TABLE `users` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `email` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
   `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `role` tinyint(1) NOT NULL DEFAULT 0,
   `remember_token` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `users_email_unique` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -253,7 +254,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'copticssc@gmail.com','$2y$10$WaPFGMCgY8Bx.G1A8tsS.Obw9GQYiXthhxpOsge/O7g1f2e6nP0Q2',NULL,'2020-08-25 12:07:17','2021-09-23 01:07:43');
+INSERT INTO `users` VALUES (1,'copticssc@gmail.com','$2y$10$WaPFGMCgY8Bx.G1A8tsS.Obw9GQYiXthhxpOsge/O7g1f2e6nP0Q2',0,NULL,'2020-08-25 12:07:17','2021-09-23 01:07:43'),(2,'super@admin.com','$2y$10$WaPFGMCgY8Bx.G1A8tsS.Obw9GQYiXthhxpOsge/O7g1f2e6nP0Q2',1,NULL,'2021-09-23 01:07:43','2021-09-23 01:07:43');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -325,4 +326,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2023-01-16 10:37:35
+-- Dump completed on 2023-02-10 15:52:44

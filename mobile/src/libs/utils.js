@@ -55,7 +55,7 @@ const highlightWord = (paragraph, key) => {
     return {paragraph, found}
 }
 
-export const searchCurriculum = (keyword, paragraph) => {
+export const searchParagraph = (keyword, paragraph) => {
     keyword = keyword.replace(/\s+/g, ' ')
     let keywords = keyword.split(/\s+or\s+/gi), cond = 'or'
     if (keywords.length <= 1) {
@@ -102,4 +102,9 @@ export const searchCurriculum = (keyword, paragraph) => {
 
 export const searchString = (string, searchString) => {
     return (string || '').toLowerCase().includes((searchString || '').toLowerCase())
+}
+
+export const isCloseToBottom = ({layoutMeasurement, contentOffset, contentSize}) => {
+    const paddingToBottom = 5
+    return layoutMeasurement.height + contentOffset.y >= contentSize.height - paddingToBottom
 }

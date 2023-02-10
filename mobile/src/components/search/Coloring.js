@@ -6,10 +6,10 @@ import {
     TouchableOpacity,
     Image
 } from 'react-native'
-import db from '../../models/coloring'
-import ImageIcon from 'react-native-scalable-image'
+import ScalableImage from 'react-native-scalable-image'
 import Pdf from 'react-native-pdf'
 import Hr from '../Hr'
+import db from '../../models/coloring'
 
 import openIcon from '../../assets/images/icons/curriculum2.png'
 import favoritIcon from '../../assets/images/icons/favorite.png'
@@ -21,7 +21,7 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
-export default ({ navigation, route, coloring, deleteColoring }) => {
+export default ({ navigation, route, coloring, onDelete }) => {
     const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
     const favoritePage = route && route.indexOf('Favorite') === 0
     const [favorite, setFavoriteVal] = useState(!!coloring.favorite)
@@ -41,14 +41,16 @@ export default ({ navigation, route, coloring, deleteColoring }) => {
 
     const removeColoring = () => {
         db.update({id: coloring.id}, {favorite: 0})
-            .then(() => deleteColoring(coloring.id))
+            .then(() => onDelete(coloring.id))
     }
 
     return (
         <View>
             <Hr />
             <View style={[s.row, s.pl2]}>
-                <View style={[s.col2, s.justifyContentCenter, s.alignItemsCenter]}>
+                <TouchableOpacity style={[s.col2, s.justifyContentCenter, s.alignItemsCenter]}
+                    onPress={openBook}
+                >
                     <Pdf source={{uri: coloring.download}}
                         fitPolicy={0} enablePaging={true}
                         style={[
@@ -58,9 +60,11 @@ export default ({ navigation, route, coloring, deleteColoring }) => {
                         ]}
                         page={coloring.page}
                     />
-                </View>
+                </TouchableOpacity>
                 <View style={[s.col6, s.dFlex, s.flexColumn]}>
-                    <Text style={[portrait ? [s.h5, {lineHeight: 17}] : s.h2, styles.fontGilroyExtraBold, styles.textActive, s.mb0]}>
+                    <Text style={[portrait ? [s.h5, {lineHeight: 17}] : s.h2, styles.fontGilroyExtraBold, styles.textActive, s.mb0]}
+                        onPress={openBook}
+                    >
                         { coloring.lesson }
                     </Text>
                     <Text style={[portrait ? styles.fs10: styles.fs20, styles.fontGilroySemiBold, s.textWhite]}>
@@ -75,12 +79,12 @@ export default ({ navigation, route, coloring, deleteColoring }) => {
                 </View>
                 <View style={[s.col3, s.dFlex, s.flexColumn]}>
                     <View style={[s.flexRow, s.justifyContentEnd]}>
-                        <ImageIcon source={openIcon} height={35} style={[s.mr2]}
+                        <ScalableImage source={openIcon} height={35} style={[s.mr2]}
                             onPress={openBook}
                         />
                         {
                             favoritePage &&
-                            <ImageIcon source={trashIcon} height={35}
+                            <ScalableImage source={trashIcon} height={35}
                                 onPress={removeColoring}
                             />
                             ||

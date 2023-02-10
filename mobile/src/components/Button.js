@@ -14,18 +14,14 @@ export default ({ title, active, onPress, style }) => {
     const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
 
     return (
-        <TouchableOpacity
+        <TouchableOpacity onPress={onPress}
             style={[
                 styles.btn, active && styles.btnActive, s.px3,
                 {paddingTop: c.SPACER * .3, paddingBottom: c.SPACER * .3},
                 style
             ]}
-            onPress={onPress}
         >
-            <Text style={[
-                styles.fontGilroyMedium,
-                styles.textActive, styles.fs10, active && styles.textPrimary
-            ]}>
+            <Text style={[styles.fontGilroyMedium, styles.textActive, styles.fs10, active && styles.textPrimary]}>
                 { title }
             </Text>
         </TouchableOpacity>

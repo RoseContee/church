@@ -36,7 +36,7 @@ export default () => {
     return (
         <View style={[styles.loading, {width: vw100, height: vh100}]}>
             <View style={styles.loadingOverlay}></View>
-            <Animated.View style={{transform: [{rotate: rotateData}], zIndex: 3}}>
+            <Animated.View style={{transform: [{rotate: rotateData}], zIndex: 5}}>
                 <FontAwesomeIcon icon={faSpinner} size={40} />
             </Animated.View>
         </View>

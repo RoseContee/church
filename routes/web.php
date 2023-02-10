@@ -89,6 +89,9 @@ Route::group([
         Route::get('settings'       , 'HomeController@getSettings')->name('admin.settings');
         Route::post('settings'      , 'HomeController@postSettings');
 
+        Route::get('app-settings'   , 'HomeController@getAppSettings')->name('admin.app-settings');
+        Route::post('app-settings'  , 'HomeController@postAppSettings');
+
         Route::get('logout', function() {
             Auth::logout();
             return redirect('admin/login');

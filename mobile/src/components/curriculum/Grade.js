@@ -9,15 +9,13 @@ import RadioButton from './RadioButton'
 import CheckBox from './CheckBox'
 
 import openIcon from '../../assets/images/icons/curriculum.png'
-import favoritIcon from '../../assets/images/icons/favorite.png'
-import favoritedIcon from '../../assets/images/icons/favorite2.png'
 
 import BootstrapStyleSheet from 'react-native-bootstrap-styles'
 const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
-export default ({ page, type, selectedOne, selectedMulti, book, onPress, onOpenBook, toggleFavorite }) => {
+export default ({ page, type, selectedOne, selectedMulti, book, onPress, onOpenBook }) => {
     return (
         <TouchableOpacity
             style={[
@@ -43,9 +41,6 @@ export default ({ page, type, selectedOne, selectedMulti, book, onPress, onOpenB
                 <TouchableOpacity onPress={onOpenBook}>
                     <Image source={openIcon} style={[{width: 35, height: 35}, s.mr2]}/>
                 </TouchableOpacity>
-                {/* <TouchableOpacity onPress={toggleFavorite}>
-                    <Image source={book.favorite ? favoritedIcon : favoritIcon} style={{width: 35, height: 35}} />
-                </TouchableOpacity> */}
             </View>
         </TouchableOpacity>
     )

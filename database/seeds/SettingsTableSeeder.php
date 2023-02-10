@@ -49,6 +49,48 @@ class SettingsTableSeeder extends Seeder
         ]);
 
         DB::table('settings')->insert([
+            'meta_key' => 'app_version',
+            'meta_value' => 'CPSSC V1.0',
+            'created_at' => $now,
+            'updated_at' => $now,
+        ]);
+
+        DB::table('settings')->insert([
+            'meta_key' => 'app_developer',
+            'meta_value' => 'ECCENTRIC BUSINESS INTELLIGENCE',
+            'created_at' => $now,
+            'updated_at' => $now,
+        ]);
+
+        DB::table('settings')->insert([
+            'meta_key' => 'about',
+            'meta_value' => '',
+            'created_at' => $now,
+            'updated_at' => $now,
+        ]);
+
+        DB::table('settings')->insert([
+            'meta_key' => 'about_updated',
+            'meta_value' => '',
+            'created_at' => $now,
+            'updated_at' => $now,
+        ]);
+
+        DB::table('settings')->insert([
+            'meta_key' => 'terms',
+            'meta_value' => '',
+            'created_at' => $now,
+            'updated_at' => $now,
+        ]);
+
+        DB::table('settings')->insert([
+            'meta_key' => 'terms_updated',
+            'meta_value' => '',
+            'created_at' => $now,
+            'updated_at' => $now,
+        ]);
+
+        DB::table('settings')->insert([
             'meta_key' => 'books_update',
             'meta_value' => '2023-01-01 00:00:00',
             'created_at' => $now,
