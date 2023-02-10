@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { useFocusEffect } from '@react-navigation/native'
 import {
     useWindowDimensions,
     View,
@@ -66,10 +67,10 @@ export default ({ navigation, route }) => {
                 setLoadingVal(false)
             })
         }
-    }, [])
+    }, [route])
 
     const initSearchedResults = results => {
-        searchedCurriulums = results
+        searchedCurriulums = results, offset = 0
         setNumberVal(searchedCurriulums.length)
         setResultsVal(searchedCurriulums.slice(offset, limit))
     }
@@ -109,7 +110,7 @@ export default ({ navigation, route }) => {
 
     const searchThread = async keyword => {
         if (searchingKeyword != keyword || !searching) return
-        let curriculums, found = false, paragraph, resultsTemp = results
+        let curriculums, found = false, paragraph
         do {
             curriculums = await db.curriculums(selectedBook, offset, limit)
             offset += limit
@@ -119,12 +120,12 @@ export default ({ navigation, route }) => {
             }
             curriculums.map(item => {
                 if (paragraph = searchParagraph(keyword, item.paragraph)) {
-                    resultsTemp.push({ ...item, paragraph: paragraph })
-                    found = !firstSearch || resultsTemp.length >= 10
+                    searchedCurriulums.push({ ...item, paragraph: paragraph })
+                    found = !firstSearch || searchedCurriulums.length >= 10
                 }
             })
         } while (curriculums.length && !found)
-        setLoadingVal(false), setSearchedVal(true), setResultsVal(resultsTemp)
+        setLoadingVal(false), setSearchedVal(true), setResultsVal(searchedCurriulums)
         if (!curriculums.length) searching = false
     }
 
@@ -139,7 +140,7 @@ export default ({ navigation, route }) => {
             return alert('Please select book.')
         }
         searchingKeyword = keyword, offset = 0, searching = firstSearch = true, noMore = false
-        setLoadingVal(true), setResultsVal([]), setSearchedVal(false)
+        setLoadingVal(true), setResultsVal(searchedCurriulums = []), setSearchedVal(false)
         if (category == 1 && type === 'one') selectedBook = selectedOne
         else if (category == 1 && type === 'multiple') selectedBook = selectedMulti
         else selectedBook = books.map(el => el.id)
@@ -278,7 +279,7 @@ export default ({ navigation, route }) => {
                 </View>
             }
             {
-                (favoritePage || category != 1 || page === 'search') && searched &&
+                (favoritePage || ((category != 1 || page === 'search') && searched)) &&
                 <View>
                     {
                         results.length &&
@@ -302,6 +303,7 @@ export default ({ navigation, route }) => {
                             )
                         })
                         ||
+                        (!favoritePage || searchingKeyword) &&
                         <SearchEmpty />
                     }
                 </View>

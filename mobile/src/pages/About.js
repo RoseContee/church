@@ -53,7 +53,16 @@ export default ({ navigation, route }) => {
                 <Text style={[s.h5, styles.fontGilroyMedium, styles.textActive, s.mb2]} />
             }
             <Text style={[s.h5, styles.fontGilroyExtraBold, s.textWhite, s.mt1]}>ABOUT DEVELOPER</Text>
-            <Text style={[s.h5, styles.fontGilroyMedium, styles.textActive]}>{ developer }</Text>
+            {
+                developer &&
+                developer.split("\n").map((item, index) => {
+                    return <Text key={index} style={[s.h5, styles.fontGilroyMedium, styles.textActive]}>
+                        { item }
+                    </Text>
+                })
+                ||
+                <Text style={[s.h5, styles.fontGilroyMedium, styles.textActive]} />
+            }
         </Layouts>
     )
 }

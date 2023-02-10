@@ -61,7 +61,7 @@ export default ({ navigation, route }) => {
 
     const deleteSermonette = id => {
         sermonettes = sermonettes.filter(el => el.id != id)
-        searchSermonette(searchingKeyword)
+        searchSermonette(keyword)
     }
 
     const playSermonette = id => {

@@ -19,12 +19,12 @@ export default ({ page, type, selectedOne, selectedMulti, book, onPress, onOpenB
     return (
         <TouchableOpacity
             style={[
-                styles.bgActive, styles.br5, s.flexRow, s.alignItemsCenter, s.justifyContentBetween, s.pl3, s.pr2, s.py1,
+                styles.bgActive, styles.br5, s.flexRow, s.alignItemsCenter, s.pl3, s.pr2, s.py1,
                 {marginBottom: c.SPACER * .1}
             ]}
             onPress={onPress}
         >
-            <View style={[s.flexRow, s.alignItemsCenter]}>
+            <View style={[s.col8, s.flexRow, s.alignItemsCenter]}>
                 {
                     page !== 'list' && type === 'one' &&
                     <RadioButton checked={selectedOne == book.id} />
@@ -37,7 +37,7 @@ export default ({ page, type, selectedOne, selectedMulti, book, onPress, onOpenB
                     { book.title }
                 </Text>
             </View>
-            <View style={[s.flexRow, s.py1]}>
+            <View style={[s.col2, s.flexRow, s.alignItemsCenter, s.justifyContentEnd, s.py1]}>
                 <TouchableOpacity onPress={onOpenBook}>
                     <Image source={openIcon} style={[{width: 35, height: 35}, s.mr2]}/>
                 </TouchableOpacity>

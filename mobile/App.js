@@ -2,7 +2,6 @@ import React from 'react'
 import { NavigationContainer } from '@react-navigation/native'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 
-import Splash from './src/pages/Splash'
 import Home from './src/pages/Home'
 import Book from './src/pages/Book'
 import ViewBook from './src/pages/ViewBook'
@@ -20,8 +19,7 @@ const Stack = createNativeStackNavigator()
 export default () => {
     return (
         <NavigationContainer>
-            <Stack.Navigator initialRouteName="Splash">
-                <Stack.Screen name="Splash" component={Splash} options={{ headerShown: false }} />
+            <Stack.Navigator initialRouteName="Home">
                 <Stack.Screen name="Home" component={Home} options={{ headerShown: false }} />
                 <Stack.Screen name="Book" component={Book} options={{ headerShown: false }} />
                 <Stack.Screen name="ViewBook" component={ViewBook} options={{ headerShown: false }} />

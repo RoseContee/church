@@ -31,7 +31,7 @@ export default ({ route, icon, text, number, onPress }) => {
         >
             <ScalableImage source={icon} height={iconSize} />
             <Text style={[
-                mainPage ? [styles.fontGilroyBold, styles.fs14] : [favoritePage ? s.h5 : (portrait ? s.h3 : s.h5), styles.fontGilroyExtraBold, s.mb0],
+                mainPage ? [styles.fontGilroyBold, styles.fs16] : [favoritePage ? s.h5 : (portrait ? s.h3 : s.h5), styles.fontGilroyExtraBold, s.mb0],
                 styles.textActive, s.textCenter, s.mt2
             ]}>
                 { text }

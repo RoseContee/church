@@ -93,14 +93,14 @@ export default ({
     }
 
     const openPage = page => {
-        if (page == 'Curriculum') navigation.navigate('Book', {category: category})
+        if (page == 'Curriculum') navigation.navigate('Book', {category: 1})
         else navigation.navigate(page)
     }
 
     let titleWidth = 0
     if (!homePage) {
         titleWidth = vw100 - (portrait ? c.SPACERS[4] : c.SPACERS[5]) * 2
-        if (title === 'CURRICULUM') titleWidth -= c.SPACERS[1] + 35 + c.SPACERS[1] + 35
+        if (title === 'CURRICULUM') titleWidth -= c.SPACERS[1] + 35 + c.SPACERS[2] + 35
     }
 
     return (
@@ -129,7 +129,7 @@ export default ({
                         {
                             homePage &&
                             <View style={[s.flexRow, s.justifyContentEnd, s.alignItemsCenter]}>
-                                <ScalableImage source={heartIcon} height={35} style={s.mr2}
+                                <ScalableImage source={heartIcon} height={35} style={s.mr3}
                                     onPress={() => openPage('Favorites')}
                                 />
                                 <ScalableImage source={menuIcon} height={30}
@@ -154,15 +154,17 @@ export default ({
                                     <ScalableImage source={logo} width={95} />
                                 </View>
                                 <View style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter, s.mt1]}>
-                                    <ScalableImage source={backIcon} height={30} style={s.ml2}
+                                    <TouchableOpacity style={[s.ml2, s.pr3]}
                                         onPress={() => onBack ? onBack() : navigation.goBack()}
-                                    />
+                                    >
+                                        <ScalableImage source={backIcon} height={30} />
+                                    </TouchableOpacity>
                                     <View style={[s.flexRow, s.alignItemsCenter]}>
                                         {
                                             title === 'CURRICULUM' && !portrait &&
                                             <TouchableOpacity onPress={() => openCurriculumPage('list')}>
                                                 <Image source={curriculum === 'list' ? bookActiveIcon : bookIcon}
-                                                    style={[{width: 35, height: 35}, s.mr2]}
+                                                    style={[{width: 35, height: 35}, s.mr3]}
                                                 />
                                             </TouchableOpacity>
                                         }
@@ -170,17 +172,17 @@ export default ({
                                             title === 'CURRICULUM' && !portrait &&
                                             <TouchableOpacity onPress={() => openCurriculumPage('search')}>
                                                 <Image source={curriculum !== 'list' ? searchActiveIcon : searchIcon}
-                                                    style={[{width: 35, height: 35}, s.mr2]}
+                                                    style={[{width: 35, height: 35}, s.mr3]}
                                                 />
                                             </TouchableOpacity>
                                         }
                                         {
                                             route === 'ViewBook' && !portrait &&
-                                            <ScalableImage source={browserIcon} height={35} style={s.mr2}
+                                            <ScalableImage source={browserIcon} height={35} style={s.mr3}
                                                 onPress={onOpenBrowser}
                                             />
                                         }
-                                        <ScalableImage source={heartIcon} height={35} style={s.mr2}
+                                        <ScalableImage source={heartIcon} height={35} style={s.mr3}
                                             onPress={() => openPage('Favorites')}
                                         />
                                         <ScalableImage source={menuIcon} height={30}
@@ -207,7 +209,7 @@ export default ({
                                     <View style={[s.flexRow, s.alignItemsCenter]}>
                                         <TouchableOpacity onPress={() => openCurriculumPage('list')}>
                                             <Image source={curriculum === 'list' ? bookActiveIcon : bookIcon}
-                                                style={[{width: 35, height: 35}, s.mr1]}
+                                                style={[{width: 35, height: 35}, s.mr2]}
                                             />
                                         </TouchableOpacity>
                                         <TouchableOpacity onPress={() => openCurriculumPage('search')}>

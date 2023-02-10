@@ -12,7 +12,7 @@ class IndexController extends Controller
         $setting = Setting::getSetting(['app_version', 'app_developer', 'about', 'about_updated', 'terms', 'terms_updated']);
         return response()->json([
             'version' => $setting['app_version'] ?? 'CPSSC V1.0',
-            'developer' => $setting['developer'] ?? 'ECCENTRIC BUSINESS INTELLIGENCE',
+            'developer' => $setting['app_developer'] ?? 'ECCENTRIC BUSINESS INTELLIGENCE',
             'about' => $setting['about'],
             'about_updated' => $setting['about_updated'] ? date('F j, Y', strtotime($setting['about_updated'])) : '',
             'terms' => $setting['terms'],

@@ -1,16 +1,15 @@
 import React, { useEffect, useState } from 'react'
 import {
     useWindowDimensions,
-    StatusBar,
-    BackHandler,
     View,
     Text
 } from 'react-native'
-import { getStatusBarHeight } from 'react-native-status-bar-height'
-import { useIsFocused } from '@react-navigation/native'
+import SplashScreen from 'react-native-splash-screen'
 import ScalableImage from 'react-native-scalable-image'
 import Layouts from '../components/Layouts'
 import MenuItem from '../components/menu/MainMenu'
+import store from '../store'
+import download from '../libs/download'
 
 import logo from '../assets/images/logo/logo.png'
 import curriculumIcon from '../assets/images/icons/main-menu/curriculum.png'
@@ -29,26 +28,34 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
 
-let isHome
-
 export default ({ navigation, route }) => {
-    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
-        isFocused = useIsFocused(), statusbarHeight = getStatusBarHeight()
+    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
 
     const [version, setVersionVal] = useState('')
 
     useEffect(() => {
-        isHome = isFocused
-        const backHandler = BackHandler.addEventListener(
-            'hardwareBackPress',
-            () => {
-                isHome && BackHandler.exitApp()
-            },
-        )
-        return () => backHandler.remove()
+        initAPP()
+
+        SplashScreen.hide()
     }, [])
 
-    useEffect(() => {isHome = isFocused}, [isFocused])
+    const initAPP = () => {
+        download.existsDB().then(exist => {
+            if (exist) {
+                download.checkChanges().then(data => {
+                    data && download.getChanges(data.changes)
+                })
+            } else download.getChanges('all')
+        })
+        download.setting().then(setting => {
+            if (setting) {
+                store.dispatch({
+                    type: 'setting/saveSetting',
+                    payload: setting
+                })
+            }
+        })
+    }
 
     const openPage = (page, category) => navigation.navigate(page, {category: category})
 

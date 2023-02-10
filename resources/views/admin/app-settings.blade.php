@@ -56,8 +56,8 @@
                                         <label for="app_developer" class="col-sm-2 control-label">APP Developer: <span class="required">*</span></label>
 
                                         <div class="col-sm-9 @error('app_developer') has-error @enderror">
-                                            <input type="text" name="app_developer" id="app_developer" class="form-control" placeholder="APP DEVELOPER" required
-                                                value="{{ old('app_developer', $setting['app_developer']) }}">
+                                            <textarea id="app_developer" name="app_developer" class="form-control" placeholder="APP DEVELOPER" required
+                                                  rows="5">{{ old('app_developer', $setting['app_developer']) }}</textarea>
                                             @error('app_developer')
                                                 <span class="w-100 ml-2 small error">{{ $message }}</span>
                                             @enderror
