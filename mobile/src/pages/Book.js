@@ -58,6 +58,7 @@ export default ({ navigation, route }) => {
     useEffect(() => {
         if (!favoritePage) {
             limit = 1000
+			setBooksVal([])
             bookDB.select({category_id: category}).then(data => setBooksVal(data))
         } else {
             limit = 10
