@@ -13,7 +13,7 @@ import db from '../../models/sermonette'
 import download from '../../libs/download'
 
 import downloadIcon from '../../assets/images/icons/download2.png'
-import favoritIcon from '../../assets/images/icons/favorite.png'
+import favoriteIcon from '../../assets/images/icons/favorite.png'
 import favoritedIcon from '../../assets/images/icons/favorite3.png'
 import trashIcon from '../../assets/images/icons/trash.png'
 import videoIcon from '../../assets/images/icons/video.png'
@@ -71,7 +71,7 @@ export default ({ navigation, route, sermonette, deleteSermonette, onPlay }) => 
                 const sermonettes = store.getState().sermonette,
                     v = sermonettes.find(el => el.id == sermonette.id && el.taskId == taskId),
                     path = res.path()
-                if (!v || !v.downlaoding || !path) return resetDownloading()
+                if (!v || !v.downloading || !path) return resetDownloading()
                 db.update({id: sermonette.id}, {download: path})
                     .then(() => {
                         sermonette.download = path
@@ -151,7 +151,7 @@ export default ({ navigation, route, sermonette, deleteSermonette, onPlay }) => 
                             />
                             ||
                             <TouchableOpacity onPress={toggleFavorite}>
-                                <Image source={favorite ? favoritedIcon : favoritIcon} style={{width: 35, height: 35}} />
+                                <Image source={favorite ? favoritedIcon : favoriteIcon} style={{width: 35, height: 35}} />
                             </TouchableOpacity>
                         }
                     </View>

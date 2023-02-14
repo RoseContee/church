@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import {
     View,
     TouchableOpacity,
@@ -7,22 +7,61 @@ import {
 } from 'react-native'
 import RadioButton from './RadioButton'
 import CheckBox from './CheckBox'
+import db from '../../models/book'
+import yearDB from '../../models/year'
 
 import openIcon from '../../assets/images/icons/curriculum.png'
+import favoriteIcon from '../../assets/images/icons/favorite.png'
+import favoritedIcon from '../../assets/images/icons/favorite2.png'
+import trashIcon from '../../assets/images/icons/trash.png'
 
 import BootstrapStyleSheet from 'react-native-bootstrap-styles'
 const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
-export default ({ page, type, selectedOne, selectedMulti, book, onPress, onOpenBook }) => {
+export default ({
+    navigation, favoritePage, book,
+    page, index, year, type, selectedOne, selectedMulti,
+    onWarning, onSelect, onDelete
+}) => {
+    const [favorite, setFavoriteVal] = useState(!!book.favorite)
+
+    const selectBook = () => {
+        if (page === 'search' && ['one', 'multiple'].includes(type)) {
+            onSelect()
+        } else {
+            openBook()
+        }
+    }
+
+    const openBook = async () => {
+        let number
+        if (page === 'list' && index === 'curriculum') {
+            if (!year || year.length < 4) return onWarning()
+            number = ((await yearDB.search(book.id, year)) || {}).page
+        }
+        navigation.navigate('ViewBook', {
+            path: book.download,
+            page: number,
+            url: book.link
+        })
+    }
+
+    const toggleFavorite = () => {
+        db.update({id: book.id}, {favorite: favorite ? 0 : 1})
+            .then(() => {
+                if (!favoritePage) setFavoriteVal(!favorite)
+                else onDelete()
+            })
+    }
     return (
         <TouchableOpacity
             style={[
                 styles.bgActive, styles.br5, s.flexRow, s.alignItemsCenter, s.pl3, s.pr2, s.py1,
                 {marginBottom: c.SPACER * .1}
             ]}
-            onPress={onPress}
+            onPress={selectBook}
         >
             <View style={[s.col8, s.flexRow, s.alignItemsCenter]}>
                 {
@@ -38,9 +77,19 @@ export default ({ page, type, selectedOne, selectedMulti, book, onPress, onOpenB
                 </Text>
             </View>
             <View style={[s.col2, s.flexRow, s.alignItemsCenter, s.justifyContentEnd, s.py1]}>
-                <TouchableOpacity onPress={onOpenBook}>
+                <TouchableOpacity onPress={openBook}>
                     <Image source={openIcon} style={[{width: 35, height: 35}, s.mr2]}/>
                 </TouchableOpacity>
+                {
+                    !favoritePage &&
+                    <TouchableOpacity onPress={toggleFavorite}>
+                        <Image source={favorite ? favoritedIcon : favoriteIcon} style={[{width: 35, height: 35}]}/>
+                    </TouchableOpacity>
+                    ||
+                    <TouchableOpacity onPress={toggleFavorite}>
+                        <Image source={trashIcon} style={[{width: 35, height: 35}]}/>
+                    </TouchableOpacity>
+                }
             </View>
         </TouchableOpacity>
     )

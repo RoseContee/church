@@ -12,7 +12,7 @@ import Hr from '../Hr'
 import db from '../../models/coloring'
 
 import openIcon from '../../assets/images/icons/curriculum2.png'
-import favoritIcon from '../../assets/images/icons/favorite.png'
+import favoriteIcon from '../../assets/images/icons/favorite.png'
 import favoritedIcon from '../../assets/images/icons/favorite3.png'
 import trashIcon from '../../assets/images/icons/trash.png'
 
@@ -89,7 +89,7 @@ export default ({ navigation, route, coloring, onDelete }) => {
                             />
                             ||
                             <TouchableOpacity onPress={toggleFavorite}>
-                                <Image source={favorite ? favoritedIcon : favoritIcon} style={{width: 35, height: 35}} />
+                                <Image source={favorite ? favoritedIcon : favoriteIcon} style={{width: 35, height: 35}} />
                             </TouchableOpacity>
                         }
                     </View>

@@ -104,7 +104,7 @@ export default ({
     }
 
     return (
-        <SafeAreaView style={[s.h100]}>
+        <SafeAreaView style={[s.h100, {backgroundColor: '#741d15'}]}>
             <ImageBackground source={portrait ? backgroundPortrait : backgroundLandscape} resizeMode="cover" style={s.h100}>
                 { /* Sidebar Menu Start */ }
                 {
@@ -235,7 +235,7 @@ export default ({
                                 {
                                     !['Downloads', 'Favorites', 'ViewBook', 'About', 'Terms'].includes(route) && !hideSearchBox &&
                                     <View>
-                                        <TextInput style={[styles.fontGilroyMedium, s.bgWhite, styles.fs12, styles.br30, s.pl5, s.pr3]}
+                                        <TextInput style={[styles.fontGilroyMedium, styles.textBlack, s.bgWhite, styles.fs12, styles.br30, s.pl5, s.pr3]}
                                             returnKeyType="search" returnKeyLabel="search"
                                             placeholder={placeholder || 'Search Keyword'}
                                             onChangeText={text => onChangeText && onChangeText(text)}

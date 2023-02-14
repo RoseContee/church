@@ -36,7 +36,7 @@ export default ({ navigation, route }) => {
     useEffect(() => {
         initAPP()
 
-        SplashScreen.hide()
+        setTimeout(() => SplashScreen.hide(), 100)
     }, [])
 
     const initAPP = () => {

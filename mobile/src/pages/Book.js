@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { useFocusEffect } from '@react-navigation/native'
 import {
     useWindowDimensions,
     View,
@@ -13,7 +12,6 @@ import Grade from '../components/curriculum/Grade'
 import SearchResultItem from '../components/search/Curriculum'
 import SearchEmpty from '../components/search/Empty'
 import bookDB from '../models/book'
-import yearDB from '../models/year'
 import db from '../models/curriculum'
 import { searchParagraph, searchString, isCloseToBottom } from '../libs/utils'
 
@@ -25,7 +23,7 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
 
-let searchingKeyword, searching, selectedBook, offset = 0, limit, noMore, firstSearch,
+let searchingKeyword, searching, selectedBooks, offset = 0, limit, noMore, firstSearch,
     curriculums = [], searchedCurriulums = []
 
 export default ({ navigation, route }) => {
@@ -59,10 +57,11 @@ export default ({ navigation, route }) => {
         if (!favoritePage) {
             limit = 1000
 			setBooksVal([])
-            bookDB.select({category_id: category}).then(data => setBooksVal(data))
+            bookDB.select({category_id: category}).then(books => setBooksVal(books))
         } else {
             limit = 10
             setLoadingVal(true)
+            bookDB.search().then(books => setBooksVal(books))
             db.search(null, 'favorite').then(data => {
                 initSearchedResults(curriculums = data)
                 setLoadingVal(false)
@@ -76,44 +75,11 @@ export default ({ navigation, route }) => {
         setResultsVal(searchedCurriulums.slice(offset, limit))
     }
 
-    const openBook = async id => {
-        const book = books.find(el => el.id == id)
-        if (!book) return alert('Cannot find book.')
-        let number
-        if (category == 1 && page === 'list' && index === 'curriculum') {
-            if (!year || year.length < 4) {
-                alert('Please input year.')
-                return yearRef.current.focus()
-            }
-            number = ((await yearDB.search(id, year)) || {}).page
-        }
-        navigation.navigate('ViewBook', {
-            path: book.download,
-            page: number,
-            url: book.link
-        })
-    }
-
-    const selectBook = id => {
-        if (category == 1 && type === 'one') {
-            setSelectedOneVal(id)
-        } else if (category == 1 && type === 'multiple') {
-            if (selectedMulti.find(el => el === id) !== undefined) {
-                setSelectedMultiVal(selectedMulti.filter(el => el !== id))
-            } else {
-                selectedMulti.push(id)
-                setSelectedMultiVal([...selectedMulti])
-            }
-        } else {
-            openBook(id)
-        }
-    }
-
     const searchThread = async keyword => {
         if (searchingKeyword != keyword || !searching) return
         let curriculums, found = false, paragraph
         do {
-            curriculums = await db.curriculums(selectedBook, offset, limit)
+            curriculums = await db.curriculums(selectedBooks, offset, limit)
             offset += limit
             if (!curriculums.length) {
                 noMore = true
@@ -132,19 +98,14 @@ export default ({ navigation, route }) => {
 
     const searchBook = keyword => {
         if (!keyword) return
-        if (category == 1
-            && (
-                (type === 'one' && !selectedOne)
-                || (type === 'multiple' && !selectedMulti.length)
-            )
-        ) {
+        if ((type === 'one' && !selectedOne) || (type === 'multiple' && !selectedMulti.length)) {
             return alert('Please select book.')
         }
         searchingKeyword = keyword, offset = 0, searching = firstSearch = true, noMore = false
         setLoadingVal(true), setResultsVal(searchedCurriulums = []), setSearchedVal(false)
-        if (category == 1 && type === 'one') selectedBook = selectedOne
-        else if (category == 1 && type === 'multiple') selectedBook = selectedMulti
-        else selectedBook = books.map(el => el.id)
+        if (page === 'search' && type === 'one') selectedBooks = [selectedOne]
+        else if (page === 'search' && type === 'multiple') selectedBooks = selectedMulti
+        else selectedBooks = books.map(el => el.id)
         setTimeout(() => searchThread(keyword), 100)
     }
 
@@ -168,7 +129,31 @@ export default ({ navigation, route }) => {
         }
     }
 
-    const deleteBook = id => {
+    const yearWarning = () => {
+        alert('Please input year.')
+        return yearRef.current.focus()
+    }
+
+    const selectBook = id => {
+        if (page === 'search') {
+            if (type === 'one') {
+                setSelectedOneVal(id)
+            } else if (type === 'multiple') {
+                if (selectedMulti.find(el => el === id) !== undefined) {
+                    setSelectedMultiVal(selectedMulti.filter(el => el !== id))
+                } else {
+                    selectedMulti.push(id)
+                    setSelectedMultiVal([...selectedMulti])
+                }
+            }
+        }
+    }
+
+    const deleteFavoriteBook = id => {
+        setBooksVal(books.filter(el => el.id != id))
+    }
+
+    const deleteFavoriteCurriculum = id => {
         curriculums = curriculums.filter(el => el.id != id)
         searchFavoriteBook(searchingKeyword)
     }
@@ -236,25 +221,28 @@ export default ({ navigation, route }) => {
                 </View>
             }
             {
-                !favoritePage &&
                 <View>
                     {
-                        category == 1 &&
+                        !favoritePage &&category == 1 &&
                         <Hr style={[!portrait && s.mb2]} />
                     }
-                    <Text style={[s.h4, styles.fontGilroyExtraBold, s.textWhite]}>Books</Text>
-                    {books.map((book, index) => {
+                    <Text style={[s.h4, styles.fontGilroyExtraBold, s.textWhite]}>
+                        { favoritePage && 'Favorite' } Books
+                    </Text>
+                    {books.map((book, i) => {
                         return (
-                            <Grade key={index} page={page} type={type}
+                            <Grade key={i} navigation={navigation} favoritePage={favoritePage} book={book}
+                                page={page} index={index} year={year} type={type}
                                 selectedOne={selectedOne} selectedMulti={selectedMulti}
-                                book={book}
-                                onPress={() => selectBook(book.id)}
-                                onOpenBook={() => openBook(book.id)}
+                                onWarning={yearWarning}
+                                onSelect={() => selectBook(book.id)}
+                                onDelete={() => deleteFavoriteBook(book.id)}
                             />
                         )
                     })}
                 </View>
             }
+            <Hr style={[s.mt4, s.mb2]} />
             {
                 !favoritePage && (category != 1 || page === 'search') && searched &&
                 <View onLayout={({nativeEvent: {layout: {y}}}) => {
@@ -263,7 +251,6 @@ export default ({ navigation, route }) => {
                         scrollRef.current.scrollTo({x: 0, y: y, animated: true})
                     }
                 }}>
-                    <Hr style={[s.mt4, s.mb2]} />
                     <Text style={[s.h4, styles.fontGilroyExtraBold, s.textWhite, {marginBottom: -c.SPACERS[1]}]}>
                         Search Results
                     </Text>
@@ -272,7 +259,7 @@ export default ({ navigation, route }) => {
                 favoritePage &&
                 <View style={[s.flexRow, s.justifyContentBetween]}>
                     <Text style={[s.h4, styles.fontGilroyExtraBold, s.textWhite, s.mb0]}>
-                        Favourite Books
+                        Favourite Search
                     </Text>
                     <Text style={[styles.fontGilroyExtraBold, s.small, styles.textActive]}>
                         ({ number })
@@ -299,7 +286,7 @@ export default ({ navigation, route }) => {
                                                 download: result.download
                                             }
                                     }
-                                    deleteBook={deleteBook}
+                                    deleteBook={deleteFavoriteCurriculum}
                                 />
                             )
                         })

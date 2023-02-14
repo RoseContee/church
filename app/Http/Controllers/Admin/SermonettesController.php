@@ -84,7 +84,9 @@ class SermonettesController extends Controller
                 if (!$row[0]) {
                     $title_error = true; break;
                 } else if (filter_var($row[1], FILTER_VALIDATE_URL) === false
-                    || (stripos($row[1], 'https://youtube.com/') !== false && stripos($row[1], 'https://www.youtube.com/') !== false)
+                    || (stripos($row[1], 'youtube.com/watch?v=') !== false
+                        && stripos($row[1], 'youtu.be/') !== false
+                    )
                 ) {
                     $link_error = true; break;
                 }
@@ -132,7 +134,9 @@ class SermonettesController extends Controller
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
         $link = $request['link'];
-        if (stripos($link, 'https://youtube.com/') !== false && stripos($link, 'https://www.youtube.com/') !== false) {
+        if (stripos($link, 'youtube.com/watch?v=') !== false
+            && stripos($link, 'youtu.be/') !== false
+        ) {
             $validator->errors()->add('link', 'Invalid video link. Please upload only the YouTube link.');
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
@@ -177,7 +181,9 @@ class SermonettesController extends Controller
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
         $link = $request['link'];
-        if (stripos($link, 'https://youtube.com/') !== false && stripos($link, 'https://www.youtube.com/') !== false) {
+        if (stripos($link, 'youtube.com/watch?v=') !== false
+            && stripos($link, 'youtu.be/') !== false
+        ) {
             $validator->errors()->add('link', 'Invalid video link. Please upload only the YouTube link.');
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }

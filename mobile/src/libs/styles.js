@@ -105,6 +105,9 @@ export default styles = StyleSheet.create({
     textActive: {
         color: '#c8ac7a',
     },
+    textBlack: {
+        color: '#000',
+    },
     bgPrimary: {
         backgroundColor: '#761c13'
     },

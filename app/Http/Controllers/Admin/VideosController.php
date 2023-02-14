@@ -100,7 +100,9 @@ class VideosController extends Controller
                 } else if (!$row[3] || !$row[4]) {
                     $title_error = true; break;
                 } else if (filter_var($row[5], FILTER_VALIDATE_URL) === false
-                    || (stripos($row[5], 'https://youtube.com/') !== false && stripos($row[5], 'https://www.youtube.com/') !== false)
+                    || (stripos($row[5], 'youtube.com/watch?v=') !== false
+                        && stripos($row[5], 'youtu.be/') !== false
+                    )
                 ) {
                     $link_error = true; break;
                 }
@@ -186,14 +188,16 @@ class VideosController extends Controller
             'section'   => ['nullable'],
             'lesson'    => ['required'],
             'title'     => ['required'],
-            'link'      => ['required'],
+            'link'      => ['required', 'url'],
         ];
         $validator = Validator::make($request->all(), $rule);
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
         $link = $request['link'];
-        if (stripos($link, 'https://youtube.com/') !== false && stripos($link, 'https://www.youtube.com/') !== false) {
+        if (stripos($link, 'youtube.com/watch?v=') !== false
+            && stripos($link, 'youtu.be/') !== false
+        ) {
             $validator->errors()->add('link', 'Invalid video link. Please upload only the YouTube link.');
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
@@ -238,14 +242,16 @@ class VideosController extends Controller
             'section'   => ['nullable'],
             'lesson'    => ['required'],
             'title'     => ['required'],
-            'link'      => ['required'],
+            'link'      => ['required', 'url'],
         ];
         $validator = Validator::make($request->all(), $rule);
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
         $link = $request['link'];
-        if (stripos($link, 'https://youtube.com/') !== false && stripos($link, 'https://www.youtube.com/') !== false) {
+        if (stripos($link, 'youtube.com/watch?v=') !== false
+            && stripos($link, 'youtu.be/') !== false
+        ) {
             $validator->errors()->add('link', 'Invalid video link. Please upload only the YouTube link.');
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }

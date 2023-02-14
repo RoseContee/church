@@ -13,7 +13,7 @@ import db from '../../models/video'
 import download from '../../libs/download'
 
 import downloadIcon from '../../assets/images/icons/download2.png'
-import favoritIcon from '../../assets/images/icons/favorite.png'
+import favoriteIcon from '../../assets/images/icons/favorite.png'
 import favoritedIcon from '../../assets/images/icons/favorite3.png'
 import trashIcon from '../../assets/images/icons/trash.png'
 import videoIcon from '../../assets/images/icons/video.png'
@@ -71,7 +71,7 @@ export default ({ navigation, route, video, deleteVideo, onPlay }) => {
                 const videos = store.getState().video,
                     v = videos.find(el => el.id == video.id && el.taskId == taskId),
                     path = res.path()
-                if (!v || !v.downlaoding || !path) return resetDownloading()
+                if (!v || !v.downloading || !path) return resetDownloading()
                 db.update({id: video.id}, {download: path})
                     .then(() => {
                         video.download = path
@@ -164,7 +164,7 @@ export default ({ navigation, route, video, deleteVideo, onPlay }) => {
                             />
                             ||
                             <TouchableOpacity onPress={toggleFavorite}>
-                                <Image source={favorite ? favoritedIcon : favoritIcon} style={{width: 35, height: 35}} />
+                                <Image source={favorite ? favoritedIcon : favoriteIcon} style={{width: 35, height: 35}} />
                             </TouchableOpacity>
                         }
                     </View>
