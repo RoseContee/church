@@ -1,8 +1,8 @@
 @extends('admin.partials.layout')
 
 @php
-    $title = empty($coloring) ? 'Add Coloring' : 'Edit Coloring';
-    $url = empty($coloring) ? route('admin.coloring.store') : route('admin.coloring.update', $coloring['id']);
+    $title = empty($colouring) ? 'Add Colouring' : 'Edit Colouring';
+    $url = empty($colouring) ? route('admin.colouring.store') : route('admin.colouring.update', $colouring['id']);
 @endphp
 @section('title', $title)
 
@@ -22,7 +22,7 @@
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="#">Home</a></li>
-                        <li class="breadcrumb-item active">Coloring</li>
+                        <li class="breadcrumb-item active">Colouring</li>
                     </ol>
                 </div><!-- /.col -->
             </div><!-- /.row -->
@@ -40,12 +40,12 @@
                 <div class="card">
                     <form action="{{ $url }}" class="form-horizontal" method="POST" enctype="multipart/form-data"
                           onsubmit="$('#loading').show();">
-                        @if (!empty($coloring)) @method('PUT') @endif
+                        @if (!empty($colouring)) @method('PUT') @endif
                         @csrf
                         <!-- /.card-header -->
                         <div class="card-body">
                             <div class="form-group">
-                                @if (empty($coloring))
+                                @if (empty($colouring))
                                     <div class="row">
                                         <label for="book" class="col-sm-2 control-label">Book: <span class="required">*</span></label>
 
@@ -67,7 +67,7 @@
 
                                     <div class="col-sm-9 @error('chapter') has-error @enderror">
                                         <input type="text" id="chapter" name="chapter" class="form-control"
-                                               value="{{ old('chapter', $coloring['chapter'] ?? '') }}" placeholder="Enter chapter">
+                                               value="{{ old('chapter', $colouring['chapter'] ?? '') }}" placeholder="Enter chapter">
                                         @error('chapter')
                                             <span class="w-100 ml-2 small error">{{ $message }}</span>
                                         @enderror
@@ -79,7 +79,7 @@
 
                                     <div class="col-sm-9 @error('section') has-error @enderror">
                                         <input type="text" id="section" name="section" class="form-control"
-                                               value="{{ old('section', $coloring['section'] ?? '') }}" placeholder="Enter section">
+                                               value="{{ old('section', $colouring['section'] ?? '') }}" placeholder="Enter section">
                                         @error('section')
                                             <span class="w-100 ml-2 small error">{{ $message }}</span>
                                         @enderror
@@ -91,7 +91,7 @@
 
                                     <div class="col-sm-9 @error('lesson') has-error @enderror">
                                         <input type="text" id="lesson" name="lesson" class="form-control" required
-                                               value="{{ old('lesson', $coloring['lesson'] ?? '') }}" placeholder="Enter lesson">
+                                               value="{{ old('lesson', $colouring['lesson'] ?? '') }}" placeholder="Enter lesson">
                                         @error('lesson')
                                             <span class="w-100 ml-2 small error">{{ $message }}</span>
                                         @enderror
@@ -103,7 +103,7 @@
 
                                     <div class="col-sm-9 @error('page') has-error @enderror">
                                         <input type="number" id="page" name="page" class="form-control" required
-                                                value="{{ old('page', $coloring['page'] ?? '') }}" placeholder="Enter page number">
+                                                value="{{ old('page', $colouring['page'] ?? '') }}" placeholder="Enter page number">
                                         @error('page')
                                             <span class="w-100 ml-2 small error">{{ $message }}</span>
                                         @enderror
@@ -115,7 +115,7 @@
 
                                     <div class="col-sm-9 @error('pdf_page') has-error @enderror">
                                         <input type="text" id="pdf_page" name="pdf_page" class="form-control" required
-                                                value="{{ old('pdf_page', $coloring['real_page'] ?? '') }}" placeholder="Enter pdf page number">
+                                                value="{{ old('pdf_page', $colouring['real_page'] ?? '') }}" placeholder="Enter pdf page number">
                                         @error('pdf_page')
                                             <span class="w-100 ml-2 small error">{{ $message }}</span>
                                         @enderror
@@ -126,7 +126,7 @@
                         <!-- /.card-body -->
                         <div class="card-footer">
                             <button type="submit" class="btn btn-sm btn-primary mr-2">Save</button>
-                            <a href="{{ route('admin.coloring.index') }}" class="btn btn-sm btn-danger">Cancel</a>
+                            <a href="{{ route('admin.colouring.index') }}" class="btn btn-sm btn-danger">Cancel</a>
                         </div>
                         <!-- /.card-footer -->
                     </form>

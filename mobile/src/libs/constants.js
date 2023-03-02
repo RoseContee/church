@@ -24,7 +24,8 @@ const IP14PRO_HEIGHT = 852
 const IP14PROMAX_WIDTH = 430
 const IP14PROMAX_HEIGHT = 932
 
-const {height: W_HEIGHT, width: W_WIDTH} = Dimensions.get('window')
+const {width: W_WIDTH, height: W_HEIGHT} = Dimensions.get('window'),
+    vw = Math.min(W_WIDTH, W_HEIGHT)
 
 let statusBarHeight = STATUSBAR_DEFAULT_HEIGHT
 
@@ -50,6 +51,15 @@ export const StatusBarHeight = Platform.select({
         default: 0,
     }),
     AndroidStatusBarLandscapeHeight = 28,
-    SidebarWidth = 270,
-    BottombarPortraitHeight = 80, BottombarLandscapeHeight = 60,
-    APP_VERSION = 'CPSSC V1.0', APP_DEVELOPER = 'ECCENTRIC BUSINESS INTELLIGENCE'
+    isSM = vw < 249, isMD = vw < 367,
+    SidebarWidth = isSM ? 180
+                : isMD ? 250
+                : 270,
+    BottombarPortraitHeight = isSM ? 50
+                            : isMD ? 65
+                            : 80,
+    BottombarLandscapeHeight = isSM ? 40
+                            : isMD ? 50
+                            : 60,
+    APP_VERSION = 'CPSSC V1.0',
+    APP_DEVELOPER = 'ECCENTRIC BUSINESS INTELLIGENCE'

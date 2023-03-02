@@ -13,7 +13,7 @@ class UsersTableSeeder extends Seeder
     public function run()
     {
         DB::table('users')->insert([
-            'email' => 'admin@admin.com',
+            'email' => 'copticssc@gmail.com',
             'password' => bcrypt('lovely312'),
             'role' => false,
         ]);

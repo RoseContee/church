@@ -14,9 +14,15 @@ import SearchEmpty from '../components/search/Empty'
 import bookDB from '../models/book'
 import db from '../models/curriculum'
 import { searchParagraph, searchString, isCloseToBottom } from '../libs/utils'
+import { isSM, isMD } from '../libs/constants'
 
 import curriculumIcon from '../assets/images/icons/header/curriculum.png'
-import favoriteIcon from '../assets/images/icons/header/favorite.png'
+import servantsPrePIcon from '../assets/images/icons/header/servants-prep.png'
+import hymnsOfPraiseIcon from '../assets/images/icons/header/hymns-of-praise.png'
+import contemporaryIcon from '../assets/images/icons/header/contemporary.png'
+import churchAgapeIcon from '../assets/images/icons/header/church-agape.png'
+import spiritualSubjectsIcon from '../assets/images/icons/header/spiritual-subjects.png'
+import favouriteIcon from '../assets/images/icons/header/favourite.png'
 
 import BootstrapStyleSheet from 'react-native-bootstrap-styles'
 const bootstrapStyleSheet = new BootstrapStyleSheet()
@@ -28,14 +34,20 @@ let searchingKeyword, searching, selectedBooks, offset = 0, limit, noMore, first
 
 export default ({ navigation, route }) => {
     const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
-        favoritePage = route.name == 'FavoriteBooks',
+        favouritePage = route.name == 'FavouriteBooks',
         category = route.params && route.params.category,
-        titleIcon = !favoritePage ? curriculumIcon : favoriteIcon,
-        title = favoritePage ? 'FAVOURITES'
+        titleIcon = favouritePage ? favouriteIcon
+                : category == 1 ? curriculumIcon
+                : category == 2 ? servantsPrePIcon
+                : category == 3 ? hymnsOfPraiseIcon
+                : category == 4 ? contemporaryIcon
+                : category == 5 ? churchAgapeIcon
+                : spiritualSubjectsIcon,
+        title = favouritePage ? 'FAVOURITES'
             : category == 1 ? 'CURRICULUM'
             : category == 2 ? "SERVANT'S PREP"
             : category == 3 ? 'HYMNS OF PRAISE'
-            : category == 4 ? 'CONTEMPORARY'
+            : category == 4 ? 'CONTEMPORARY ISSUES'
             : category == 5 ? 'CHURCH AGAPE'
             : 'SPIRITUAL SUBJECTS'
     const scrollRef = useRef(), yearRef = useRef()
@@ -54,15 +66,15 @@ export default ({ navigation, route }) => {
     const [number, setNumberVal] = useState(0)
 
     useEffect(() => {
-        if (!favoritePage) {
+        searchingKeyword = null
+        if (!favouritePage) {
             limit = 1000
-			setBooksVal([])
             bookDB.select({category_id: category}).then(books => setBooksVal(books))
         } else {
             limit = 10
             setLoadingVal(true)
             bookDB.search().then(books => setBooksVal(books))
-            db.search(null, 'favorite').then(data => {
+            db.search(null, 'favourite').then(data => {
                 initSearchedResults(curriculums = data)
                 setLoadingVal(false)
             })
@@ -109,18 +121,19 @@ export default ({ navigation, route }) => {
         setTimeout(() => searchThread(keyword), 100)
     }
 
-    const searchFavoriteBook = keyword => {
+    const searchFavouriteBook = keyword => {
         searchingKeyword = keyword, offset = 0
         initSearchedResults(curriculums.filter(el => {
             return searchString(el.title, keyword) || searchString(el.chapter, keyword)
                 || searchString(el.section, keyword) || searchString(el.lesson, keyword)
+                || searchParagraph(keyword, el.paragraph)
         }))
         setSearchedVal(!!keyword || !!searchedCurriulums.length)
     }
 
     const onScroll = nativeEvent => { 
         if (isCloseToBottom(nativeEvent)) {
-            if (!favoritePage && (category != 1 || page === 'search') && searching && !noMore) {
+            if (!favouritePage && (category != 1 || page === 'search') && searching && !noMore) {
                 setLoadingVal(true)
                 setTimeout(() => searchThread(searchingKeyword), 100)
             } else if (offset + limit < searchedCurriulums.length) {
@@ -149,125 +162,220 @@ export default ({ navigation, route }) => {
         }
     }
 
-    const deleteFavoriteBook = id => {
+    const deleteFavouriteBook = id => {
         setBooksVal(books.filter(el => el.id != id))
     }
 
-    const deleteFavoriteCurriculum = id => {
+    const deleteFavouriteCurriculum = id => {
         curriculums = curriculums.filter(el => el.id != id)
-        searchFavoriteBook(searchingKeyword)
+        searchFavouriteBook(searchingKeyword)
     }
 
     return (
         <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={title}
-            loading={(category != 1 || page == 'search' || favoritePage) && loading} scrollRef={scrollRef} onScroll={onScroll}
+            loading={(category != 1 || page == 'search' || favouritePage) && loading} scrollRef={scrollRef} onScroll={onScroll}
             openCurriculum={page => setPageVal(page)}
-            hideSearchBox={category == 1 && page === 'list'}
-            placeholder={!favoritePage ? 'St. Mary and Humility. Piercing or Tattooing' : 'What Topic Are You Looking for?'}
-            onSubmit={!favoritePage && searchBook}
-            onChangeText={favoritePage && searchFavoriteBook}
+            hideSearchBox={(category == 1 && page === 'list') || (favouritePage && !curriculums.length)}
+            onSubmit={!favouritePage && searchBook}
+            onChangeText={favouritePage && searchFavouriteBook}
         >
             {
-                !favoritePage && category == 1 && page === 'list' &&
-                <View style={[s.flexRow, s.alignItemsCenter, portrait ? s.justifyContentCenter : s.justifyContentStart]}>
+                !favouritePage && category == 1 && page === 'list' &&
+                <View style={[
+                    s.flexRow, s.flexWrap, s.alignItemsCenter
+                ]}>
                     <Text style={[
-                        styles.fontGilroySemiBold, s.textWhite, portrait ? [styles.fs10, s.mr1] : [s.mr2]
+                        styles.fontGilroySemiBold, s.textWhite, styles.fs12,
+                        portrait ? s.mr1 : s.mr2,
+                        isSM || isMD ? s.mb2 : s.mb3
                     ]}>
                         Open Index Year On
                     </Text>
-                    <Button style={[portrait ? [s.px2, s.mr1] : s.mr2]}
-                        title={'Cover Page'}
-                        active={index === 'cover'}
-                        onPress={() => setIndexVal('cover')}
-                    />
-                    <Button style={[portrait ? [s.px2, s.mr1] : s.mr2]}
-                        title={'Curriculum Page For Year'}
-                        active={index === 'curriculum'}
-                        onPress={() => setIndexVal('curriculum')}
-                    />
-                    <TextInput maxLength={4}
-                        style={[
-                            styles.curriculumYearInput,
-                            portrait ? [{width: 40, height: 23}, styles.fs10] : [{width: 50, height: 25}, styles.fs12]
-                        ]}
-                        ref={yearRef} value={year}
-                        onChange={({ nativeEvent: { text} }) => setYearVal(text)}
-                        onPressIn={() => setIndexVal('curriculum')}
-                    />
+                    <View style={[s.flexRow, s.flexWrap]}>
+                        <View style={[
+                            s.flexRow, s.alignItemsCenter,
+                            portrait ? s.mr1 : s.mr2,
+                            isSM || isMD ? s.mb2 : s.mb3,
+                        ]}>
+                            <Button
+                                style={[
+                                    isSM && {paddingTop: c.SPACER * .1, paddingBottom: c.SPACER * .1},
+                                    isSM ? s.px1 : (portrait && s.px2)
+                                ]}
+                                title={'Cover Page'}
+                                active={index === 'cover'}
+                                onPress={() => setIndexVal('cover')}
+                            />
+                        </View>
+                        <View style={[
+                            s.flexRow, s.alignItemsCenter,
+                            isSM || isMD ? s.mb2 : s.mb3,
+                        ]}>
+                            <Button
+                                style={[
+                                    portrait ? s.mr1 : s.mr2,
+                                    isSM && {paddingTop: c.SPACER * .1, paddingBottom: c.SPACER * .1},
+                                    isSM ? s.px1 : (portrait && s.px2)
+                                ]}
+                                title={'Curriculum Page For Year'}
+                                active={index === 'curriculum'}
+                                onPress={() => setIndexVal('curriculum')}
+                            />
+                            <TextInput maxLength={4}
+                                keyboardType="number-pad"
+                                style={[
+                                    styles.curriculumYearInput, styles.fs10,
+                                    {width: portrait ? 40 : 50},
+                                    {height: isSM ? 18 : 23},
+                                ]}
+                                ref={yearRef} value={year}
+                                onChange={({ nativeEvent: { text} }) => setYearVal(text)}
+                                onPressIn={() => setIndexVal('curriculum')}
+                            />
+                        </View>
+                    </View>
                 </View>
                 ||
-                !favoritePage && category == 1 &&
-                <View style={[s.flexRow, s.alignItemsCenter, portrait ? s.justifyContentCenter : s.justifyContentStart]}>
+                !favouritePage && category == 1 &&
+                <View style={[
+                    s.flexRow, s.flexWrap, s.alignItemsCenter
+                ]}>
                     <Text style={[
-                        styles.fontGilroySemiBold, s.textWhite, portrait ? [styles.fs13, s.mr1] : [s.mr2]
+                        styles.fontGilroySemiBold, s.textWhite, styles.fs12,
+                        portrait ? s.mr1 : s.mr2,
+                        isSM || isMD ? s.mb2 : s.mb3,
                     ]}>
                         Select Book:
                     </Text>
-                    <Button style={[s.mr1]}
-                        title={'All Books'}
-                        active={type === 'all'}
-                        onPress={() => setTypeVal('all')}
-                    />
-                    <Button style={[s.mr1]}
-                        title={'One Book'}
-                        active={type === 'one'}
-                        onPress={() => setTypeVal('one')}
-                    />
-                    <Button
-                        title={'Multiple Books'}
-                        active={type === 'multiple'}
-                        onPress={() => setTypeVal('multiple')}
-                    />
+                    <View style={[s.flexRow, s.flexWrap, s.alignItemsCenter]}>
+                        <Button
+                            style={[
+                                s.mr1,
+                                isSM && {paddingTop: c.SPACER * .1, paddingBottom: c.SPACER * .1},
+                                isSM ? s.px1 : (portrait && s.px2),
+                                isSM || isMD ? s.mb2 : s.mb3
+                            ]}
+                            title={'All Books'}
+                            active={type === 'all'}
+                            onPress={() => setTypeVal('all')}
+                        />
+                        <Button
+                            style={[
+                                s.mr1,
+                                isSM && {paddingTop: c.SPACER * .1, paddingBottom: c.SPACER * .1},
+                                isSM ? s.px1 : (portrait && s.px2),
+                                isSM || isMD ? s.mb2 : s.mb3
+                            ]}
+                            title={'One Book'}
+                            active={type === 'one'}
+                            onPress={() => setTypeVal('one')}
+                        />
+                        <Button
+                            style={[
+                                isSM && {paddingTop: c.SPACER * .1, paddingBottom: c.SPACER * .1},
+                                isSM ? s.px1 : (portrait && s.px2),
+                                isSM || isMD ? s.mb2 : s.mb
+                            ]}
+                            title={'Multiple Books'}
+                            active={type === 'multiple'}
+                            onPress={() => setTypeVal('multiple')}
+                        />
+                    </View>
                 </View>
             }
             {
                 <View>
                     {
-                        !favoritePage &&category == 1 &&
-                        <Hr style={[!portrait && s.mb2]} />
+                        !favouritePage && category == 1 &&
+                        <Hr style={[s.mt1, isSM && s.mb2]} />
                     }
-                    <Text style={[s.h4, styles.fontGilroyExtraBold, s.textWhite]}>
-                        { favoritePage && 'Favorite' } Books
-                    </Text>
+                    <View style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter]}>
+                        <Text
+                            style={[
+                                styles.fontGilroyExtraBold, s.textWhite,
+                                (
+                                    isSM ? styles.fs14
+                                    : isMD ? styles.fs17
+                                    : styles.fs20
+                                )
+                            ]}
+                        >
+                            { favouritePage && 'Favourite' } Books
+                        </Text>
+                        {
+                            favouritePage &&
+                            <Text style={[
+                                styles.fontGilroyExtraBold, styles.textActive,
+                                (
+                                    isSM ? styles.fs10
+                                    : isMD ? styles.fs12
+                                    : styles.fs14
+                                )
+                            ]}>
+                                ({ books.length })
+                            </Text>
+                        }
+                    </View>
                     {books.map((book, i) => {
                         return (
-                            <Grade key={i} navigation={navigation} favoritePage={favoritePage} book={book}
+                            <Grade key={i} navigation={navigation} favouritePage={favouritePage} book={book}
                                 page={page} index={index} year={year} type={type}
                                 selectedOne={selectedOne} selectedMulti={selectedMulti}
                                 onWarning={yearWarning}
                                 onSelect={() => selectBook(book.id)}
-                                onDelete={() => deleteFavoriteBook(book.id)}
+                                onDelete={() => deleteFavouriteBook(book.id)}
                             />
                         )
                     })}
                 </View>
             }
-            <Hr style={[s.mt4, s.mb2]} />
+            <Hr style={[isSM && s.my2]} />
             {
-                !favoritePage && (category != 1 || page === 'search') && searched &&
+                !favouritePage && (category != 1 || page === 'search') && searched &&
                 <View onLayout={({nativeEvent: {layout: {y}}}) => {
                     if (firstSearch) {
                         firstSearch = false
                         scrollRef.current.scrollTo({x: 0, y: y, animated: true})
                     }
                 }}>
-                    <Text style={[s.h4, styles.fontGilroyExtraBold, s.textWhite, {marginBottom: -c.SPACERS[1]}]}>
+                    <Text style={[
+                        styles.fontGilroyExtraBold, s.textWhite, {marginBottom: -c.SPACERS[1]},
+                        (
+                            isSM ? styles.fs14
+                            : isMD ? styles.fs17
+                            : styles.fs20
+                        )
+                    ]}>
                         Search Results
                     </Text>
                 </View>
                 ||
-                favoritePage &&
-                <View style={[s.flexRow, s.justifyContentBetween]}>
-                    <Text style={[s.h4, styles.fontGilroyExtraBold, s.textWhite, s.mb0]}>
+                favouritePage &&
+                <View style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter]}>
+                    <Text style={[
+                        styles.fontGilroyExtraBold, s.textWhite, s.mb0,
+                        (
+                            isSM ? styles.fs14
+                            : isMD ? styles.fs17
+                            : styles.fs20
+                        )
+                    ]}>
                         Favourite Search
                     </Text>
-                    <Text style={[styles.fontGilroyExtraBold, s.small, styles.textActive]}>
+                    <Text style={[
+                        styles.fontGilroyExtraBold, styles.textActive,
+                        (
+                            isSM ? styles.fs10
+                            : isMD ? styles.fs12
+                            : styles.fs14
+                        )
+                    ]}>
                         ({ number })
                     </Text>
                 </View>
             }
             {
-                (favoritePage || ((category != 1 || page === 'search') && searched)) &&
+                (favouritePage || ((category != 1 || page === 'search') && searched)) &&
                 <View>
                     {
                         results.length &&
@@ -276,22 +384,22 @@ export default ({ navigation, route }) => {
                                 <SearchResultItem key={index} navigation={navigation} route={route.name}
                                     curriculum={result}
                                     book={
-                                        !favoritePage ?
+                                        !favouritePage ?
                                             books.find(el => el.id == result.book_id)
                                         :
                                             {
                                                 category_id: result.category_id,
                                                 title: result.title,
                                                 link: result.link,
-                                                download: result.download
+                                                downloaded: result.downloaded
                                             }
                                     }
-                                    deleteBook={deleteFavoriteCurriculum}
+                                    deleteBook={deleteFavouriteCurriculum}
                                 />
                             )
                         })
                         ||
-                        (!favoritePage || searchingKeyword) &&
+                        (!favouritePage || searchingKeyword) &&
                         <SearchEmpty />
                     }
                 </View>

@@ -60,9 +60,9 @@ Route::group([
         Route::get('years/upload'               , 'YearsController@uploadForm')->name('admin.years.upload');
         Route::post('years/upload'              , 'YearsController@upload');
 
-        Route::get('coloring/download'          , 'ColoringController@download')->name('admin.coloring.download');
-        Route::get('coloring/upload'            , 'ColoringController@uploadForm')->name('admin.coloring.upload');
-        Route::post('coloring/upload'           , 'ColoringController@upload');
+        Route::get('colouring/download'         , 'ColouringController@download')->name('admin.colouring.download');
+        Route::get('colouring/upload'           , 'ColouringController@uploadForm')->name('admin.colouring.upload');
+        Route::post('colouring/upload'          , 'ColouringController@upload');
 
         Route::get('songs/download'             , 'SongsController@download')->name('admin.songs.download');
         Route::get('songs/upload'               , 'SongsController@uploadForm')->name('admin.songs.upload');
@@ -78,7 +78,7 @@ Route::group([
 
         Route::resources([
             'years'         => 'YearsController',
-            'coloring'      => 'ColoringController',
+            'colouring'     => 'ColouringController',
             'songs'         => 'SongsController',
             'videos'        => 'VideosController',
             'sermonettes'   => 'SermonettesController',

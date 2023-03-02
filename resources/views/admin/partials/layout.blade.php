@@ -120,9 +120,9 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="{{ route('admin.coloring.index') }}" class="nav-link @if($menu == 'Coloring') active @endif">
+                        <a href="{{ route('admin.colouring.index') }}" class="nav-link @if($menu == 'Colouring') active @endif">
                             <i class="nav-icon fas fa-image"></i>
-                            <p>Coloring</p>
+                            <p>Colouring</p>
                         </a>
                     </li>
                     <li class="nav-item">

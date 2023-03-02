@@ -31,7 +31,7 @@ export default styles = StyleSheet.create({
         zIndex: 3,
         shadowColor: '#c8ac7a',
         shadowOffset: {width: 10, height: 0},
-        shadowOpacity: 0.3,
+        shadowOpacity: .3,
         shadowRadius: 5,
     },
     sidebarOverlay: {
@@ -41,7 +41,7 @@ export default styles = StyleSheet.create({
         right: 0,
         bottom: 0,
         backgroundColor: '#000',
-        opacity: 0.3,
+        opacity: .3,
         height: '100%',
     },
     sidebarContainer: {
@@ -60,7 +60,6 @@ export default styles = StyleSheet.create({
     },
     headerTitle: {
         fontFamily: 'gilroy-heavy',
-        fontSize: 33,
         color: '#fff'
     },
     bottomBar: {
@@ -97,7 +96,6 @@ export default styles = StyleSheet.create({
     },
     btnActive: {
         backgroundColor: '#c8ac7a',
-        borderWidth: 0,
     },
     textPrimary: {
         color: '#761c13',
@@ -128,6 +126,9 @@ export default styles = StyleSheet.create({
         borderColor: '#c8ac7a',
         borderWidth: 1,
     },
+    fs8: {
+        fontSize: 8,
+    },
     fs10: {
         fontSize: 10
     },
@@ -143,14 +144,50 @@ export default styles = StyleSheet.create({
     fs14: {
         fontSize: 14,
     },
+    fs15: {
+        fontSize: 15,
+    },
     fs16: {
         fontSize: 16,
+    },
+    fs17: {
+        fontSize: 17,
+    },
+    fs18: {
+        fontSize: 18,
     },
     fs20: {
         fontSize: 20,
     },
+    fs21: {
+        fontSize: 21,
+    },
+    fs22: {
+        fontSize: 22,
+    },
+    fs23: {
+        fontSize: 23,
+    },
     fs24: {
         fontSize: 24,
+    },
+    fs28: {
+        fontSize: 28,
+    },
+    fs30: {
+        fontSize: 30,
+    },
+    fs33: {
+        fontSize: 33,
+    },
+    fs50: {
+        fontSize: 50,
+    },
+    fs60: {
+        fontSize: 60,
+    },
+    fs70: {
+        fontSize: 70,
     },
     br5: {
         borderRadius: 5,
@@ -201,7 +238,7 @@ export default styles = StyleSheet.create({
         width: '100%',
         height: '100%',
         backgroundColor: '#000',
-        opacity: 0.3,
+        opacity: .3,
     },
     downloadingOverlay: {
         position: 'absolute',
@@ -214,7 +251,6 @@ export default styles = StyleSheet.create({
     },
     downloadingText: {        
         color: '#fff',
-        fontSize: 12,
     },
     songPlaySlider: {
         width: '100%',
@@ -260,7 +296,6 @@ export default styles = StyleSheet.create({
     },
     oppss: {
         fontFamily: 'bellarina',
-        fontSize: 70,
         textAlign: 'center',
     },
 

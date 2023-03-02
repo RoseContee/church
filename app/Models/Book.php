@@ -23,8 +23,8 @@ class Book extends Model
         return $this->hasMany(Year::class);
     }
 
-    public function colorings() {
-        return $this->hasMany(Coloring::class);
+    public function colourings() {
+        return $this->hasMany(Colouring::class);
     }
 
     public function songs() {

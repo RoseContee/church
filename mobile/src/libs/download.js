@@ -1,3 +1,4 @@
+import { Platform } from 'react-native'
 import axios from 'axios'
 import RNFetchBlob from 'rn-fetch-blob'
 import ytdl from 'react-native-ytdl'
@@ -5,7 +6,7 @@ import settingDB from '../models/setting'
 import bookDB from '../models/book'
 import curriculumDB from '../models/curriculum'
 import yearDB from '../models/year'
-import coloringDB from '../models/coloring'
+import colouringDB from '../models/colouring'
 import songDB from '../models/song'
 import videoDB from '../models/video'
 import sermonetteDB from '../models/sermonette'
@@ -25,6 +26,13 @@ class Download {
             baseURL: `${baseURL}/api`
         })
     }
+    freeSpace() {
+        return new Promise(resolve => {
+            RNFetchBlob.fs.df()
+                .then(disk => resolve(Platform.OS === 'ios' ? disk.free : disk.internal_free))
+                .catch(() => resolve(null))
+        })
+    }
     downloadMedia(url, filePath) {
         return RNFetchBlob.config({path: filePath}).fetch('GET', url)
     }
@@ -40,6 +48,7 @@ class Download {
     }
     fileExists(filePath) {
         return new Promise(resolve => {
+            if (!filePath) resolve(false)
             RNFetchBlob.fs.exists(filePath)
                 .then(exist => resolve(exist))
                 .catch(() => resolve(false))
@@ -59,7 +68,7 @@ class Download {
     }
     downloadData(url) {
         return new Promise(resolve => {
-            if (['all', 'books', 'curriculums', 'years', 'coloring',
+            if (['all', 'books', 'curriculums', 'years', 'colouring',
                 'songs', 'videos', 'sermonettes'].includes(url)
             ) url = `download/${url}`
             this.axios.get(url).then(({ data }) => resolve(data)).catch(() => resolve(null))
@@ -98,7 +107,7 @@ class Download {
                         if (!dbTmpPath) return
                         RNFetchBlob.fs.mv(dbTmpPath, bookDB.dbPath)
                         for (const id in paths) {
-                            if (!await bookDB.update({id: id}, {download: paths[id]})) return
+                            if (!await bookDB.update({id: id}, {downloaded: paths[id]})) return
                         }
                     } else if (type == 'books') {
                         for (let i = 0; i < data.books.length; i++) {
@@ -112,7 +121,7 @@ class Download {
                                     category_id: book.category_id,
                                     title: book.title,
                                     link: book.link,
-                                    download: `file://${path}`
+                                    downloaded: `file://${path}`
                                 })
                             ) return
                             ids.push(book.id)
@@ -156,10 +165,10 @@ class Download {
                         }
                         yearDB.deleteNotIn({id: ids})
                         settingDB.saveSetting('years_update', data.updated_at)
-                    } else if (type == 'coloring') {
-                        for (let i = 0; i < data.coloring.data.length; i++) {
-                            const item = data.coloring.data[i]
-                            if (!await coloringDB.updateOrCreate({
+                    } else if (type == 'colouring') {
+                        for (let i = 0; i < data.colouring.data.length; i++) {
+                            const item = data.colouring.data[i]
+                            if (!await colouringDB.updateOrCreate({
                                     id: item.id
                                 }, {
                                     id: item.id,
@@ -173,9 +182,9 @@ class Download {
                             ) return
                             ids.push(item.id)
                         }
-                        if (!data.coloring.next_page_url) {
-                            coloringDB.deleteNotIn({id: ids})
-                            settingDB.saveSetting('coloring_update', data.updated_at)
+                        if (!data.colouring.next_page_url) {
+                            colouringDB.deleteNotIn({id: ids})
+                            settingDB.saveSetting('colouring_update', data.updated_at)
                         }
                     } else if (type == 'songs') {
                         for (let i = 0; i < data.songs.data.length; i++) {
@@ -248,11 +257,10 @@ class Download {
     youtubeLinks(url) {
         return new Promise(resolve => {
             ytdl(url, {
-                filter: format => format.container === 'mp4'
+                filter: 'videoandaudio',
+                quality: 'highest'
             })
-            .then(urls => {
-                resolve(urls[0].url)
-            })
+            .then(urls => resolve(urls[0].url))
             .catch(() => resolve(null))
         })
     }

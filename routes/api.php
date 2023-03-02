@@ -26,7 +26,7 @@ Route::group([
         Route::get('books'      , 'DownloadController@books');
         Route::get('curriculums', 'DownloadController@curriculums');
         Route::get('years'      , 'DownloadController@years');
-        Route::get('coloring'   , 'DownloadController@coloring');
+        Route::get('colouring'  , 'DownloadController@colouring');
         Route::get('songs'      , 'DownloadController@songs');
         Route::get('videos'     , 'DownloadController@videos');
         Route::get('sermonettes', 'DownloadController@sermonettes');

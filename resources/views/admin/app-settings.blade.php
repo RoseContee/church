@@ -112,6 +112,30 @@
                                         @enderror
                                     </div>
                                 </div>
+
+                                <div class="row">
+                                    <label for="privacy" class="col-sm-2 control-label">Privacy Policy: <span class="required">*</span></label>
+
+                                    <div class="col-sm-9 @error('privacy') has-error @enderror">
+                                        <textarea id="privacy" name="privacy" class="form-control" placeholder="Privacy Policy" required
+                                            rows="5">{{ old('privacy', $setting['privacy']) }}</textarea>
+                                        @error('privacy')
+                                            <span class="w-100 ml-2 small error">{{ $message }}</span>
+                                        @enderror
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <label for="privacy_updated" class="col-sm-2 control-label">Privacy updated at: <span class="required">*</span></label>
+
+                                    <div class="col-sm-9 @error('privacy_updated') has-error @enderror">
+                                        <input type="date" name="privacy_updated" id="privacy_updated" class="form-control" placeholder="Privacy updated at" required
+                                            value="{{ old('privacy_updated', $setting['privacy_updated']) }}">
+                                        @error('privacy_updated')
+                                            <span class="w-100 ml-2 small error">{{ $message }}</span>
+                                        @enderror
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <!-- /.card-body -->

@@ -1,13 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react'
 import {
     Platform,
-    useWindowDimensions,
     View,
     Text
 } from 'react-native'
 import VideoPlayer from 'react-native-video'
 import ScalableImage from 'react-native-scalable-image'
 import { timeFormat } from '../../libs/utils'
+import { isSM, isMD } from '../../libs/constants'
 
 import prevIcon from '../../assets/images/icons/video/prev.png'
 import playIcon from '../../assets/images/icons/video/play.png'
@@ -15,7 +15,6 @@ import pauseIcon from '../../assets/images/icons/video/pause.png'
 import nextIcon from '../../assets/images/icons/video/next.png'
 import volumnMaxIcon from '../../assets/images/icons/video/volumn-max.png'
 import volumnMuteIcon from '../../assets/images/icons/video/mute.png'
-import fullscreenIcon from '../../assets/images/icons/video/fullscreen.png'
 
 import BootstrapStyleSheet from 'react-native-bootstrap-styles'
 const bootstrapStyleSheet = new BootstrapStyleSheet()
@@ -24,9 +23,8 @@ import styles from '../../libs/styles'
 
 let stopEvent, preventSeeking = false
 
-export default ({ videos, video }) => {
-    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
-        playerRef = useRef()
+export default ({ video, playList }) => {
+    const playerRef = useRef()
     const [playingVideo, setPlayingVideoVal] = useState(video)
     const [pause, setPauseVal] = useState(1) //0 - playing, 1 - paused, 2 -stopped
     const [muted, setMutedVal] = useState(false)
@@ -34,7 +32,6 @@ export default ({ videos, video }) => {
     const [duration, setDurationVal] = useState(0)
     const [playablePosition, setPlayablePositionVal] = useState(0)
     const [currentPosition, setCurrentPositionVal] = useState(0)
-    const [fullscreen, setFullscreenVal] = useState(false)
     const [timeLength, setTimeLengthVal] = useState(0)
 
     useEffect(() => setPauseVal(0), [playingVideo])
@@ -42,7 +39,7 @@ export default ({ videos, video }) => {
     useEffect(() => {
         if (pause == 2) {
             if (stopEvent === 'onEnd') onNext()
-            else if (stopEvent === 'onPrev') onPrev(true)
+            else if (stopEvent === 'onPrev') onPrev()
             else if (stopEvent === 'onNext') onNext(true)
         }
     }, [pause])
@@ -88,7 +85,7 @@ export default ({ videos, video }) => {
     }
 
     const prevVideo = () => {
-        stopPlay('onPrev')
+        if (playList.length > 1) stopPlay('onPrev')
     }
 
     const togglePlay = () => {
@@ -96,39 +93,42 @@ export default ({ videos, video }) => {
     }
 
     const nextVideo = () => {
-        stopPlay('onNext')
+        if (playList.length > 1) stopPlay('onNext')
     }
 
-    const toggleFullscreen = () => {
-        if (fullscreen) playerRef.current.dismissFullscreenPlayer()
-        else playerRef.current.presentFullscreenPlayer()
-        setFullscreenVal(!fullscreen)
-    }
-
-    const onPrev = repeat => {
-        let len = videos.length,
-            currentIndex = videos.findIndex(el => el.id == playingVideo.id),
+    const onPrev = () => {
+        let len = playList.length,
+            currentIndex = playList.findIndex(el => el.id == playingVideo.id),
             prevIndex = (currentIndex - 1 + len) % len
-        setPlayingVideoVal({...videos[prevIndex]})
+        setPlayingVideoVal({...playList[prevIndex]})
     }
 
     const onNext = repeat => {
-        let len = videos.length,
-            currentIndex = videos.findIndex(el => el.id == playingVideo.id),
+        let len = playList.length,
+            currentIndex = playList.findIndex(el => el.id == playingVideo.id),
             nextIndex = (currentIndex + 1) % len
         if (nextIndex == 0 && !repeat) return
-        setPlayingVideoVal({...videos[nextIndex]})
+        setPlayingVideoVal({...playList[nextIndex]})
     }
 
     return (
         <View>
             <View style={[s.p3, s.pb1, styles.bgBlack]}>
-                <VideoPlayer style={[{width: '100%', height: 300}, styles.bgBlack]}
+                <VideoPlayer
+                    style={[
+                        styles.bgBlack,
+                        {
+                            width: '100%',
+                            height: isSM ? 150
+                                : isMD ? 200
+                                : 300
+                        }
+                    ]}
                     source={{
                         uri: Platform.OS === 'ios' &&
-                        `ipod-library://${playingVideo.download}`
+                        `ipod-library://${playingVideo.downloaded}`
                         ||
-                        `file://${playingVideo.download}`
+                        `file://${playingVideo.downloaded}`
                     }}
                     ref={playerRef} controls={false}
                     paused={!!pause} muted={muted}
@@ -148,47 +148,124 @@ export default ({ videos, video }) => {
                     <View style={[styles.videoPlayProgress, {left: `${currentPosition}%`}]} />
                 </View>
             </View>
-            <View style={[s.flexRow, s.justifyContentBetween, s.p2, s.pb3, styles.bgBlack]}>
-                <View style={[s.flexRow]}>
-                    <View style={[s.flexRow, s.justifyContentCenter, {width: 34, height: 20}]}>
-                        <ScalableImage source={prevIcon} height={20} onPress={prevVideo} />
+            <View style={[s.flexRow, s.justifyContentBetween, s.p3, s.pt0, styles.bgBlack]}>
+                <View style={[s.flexRow, s.alignItemsCenter]}>
+                    {
+                        playList.length > 1 &&
+                        <ScalableImage source={prevIcon}
+                            height={
+                                isSM ? 10
+                                : isMD ? 15
+                                : 20
+                            }
+                            style={isSM || isMD ? s.mr2 : s.mr3}
+                            onPress={prevVideo}
+                        />
+                    }
+                    <View style={[
+                        s.flexRow, s.justifyContentCenter, s.alignItemsCenter,
+                        {
+                            width: isSM ? 8
+                                : isMD ? 12
+                                : 16
+                        }
+                    ]}>
+                        <ScalableImage source={pause ? playIcon : pauseIcon}
+                            height={
+                                isSM ? 10
+                                : isMD ? 15
+                                : 20
+                            }
+                            onPress={togglePlay}
+                        />
                     </View>
-                    <View style={[s.flexRow, s.justifyContentCenter, {width: 34, height: 20}]}>
-                        <ScalableImage source={pause ? playIcon : pauseIcon} height={20} onPress={togglePlay} />
-                    </View>
-                    <View style={[s.flexRow, s.justifyContentCenter, {width: 34, height: 20}]}>
-                        <ScalableImage source={nextIcon} height={20} onPress={nextVideo} />
-                    </View>
-                    <View style={[s.flexRow, s.justifyContentCenter, {width: 40, height: 20}]}>
-                        <ScalableImage source={muted ? volumnMuteIcon : volumnMaxIcon} height={20} onPress={() => setMutedVal(!muted)} />
-                    </View>
-                    <Text style={[s.textWhite, s.small, s.ml3]}>
+                    {
+                        playList.length > 1 &&
+                        <ScalableImage source={nextIcon}
+                        height={
+                            isSM ? 10
+                            : isMD ? 15
+                            : 20
+                        }
+                            style={isSM || isMD ? s.ml2 : s.ml3}
+                            onPress={nextVideo}
+                        />
+                    }
+                </View>
+                <View style={[s.flexRow, s.alignItemsCenter]}>
+                    <ScalableImage source={muted ? volumnMuteIcon : volumnMaxIcon}
+                            height={
+                                isSM ? 10
+                                : isMD ? 15
+                                : 20
+                            }
+                        onPress={() => setMutedVal(!muted)}
+                    />
+                    <Text style={[
+                        s.textWhite,
+                        (
+                            isSM ? [s.ml2, styles.fs10]
+                            : isMD ? [s.ml2, styles.fs11]
+                            : [s.ml3, styles.fs12]
+                        ),
+                    ]}>
                         <Text>{ timeFormat(currentTime) }</Text> / <Text>{ timeFormat(duration) }</Text>
                     </Text>
                 </View>
-                <View style={[]}>
-                    <View style={[s.flexRow, s.justifyContentCenter, {width: 40, height: 20}]}>
-                        <ScalableImage source={fullscreenIcon} height={20} onPress={toggleFullscreen} />
-                    </View>
-                </View>
             </View>
-            <Text style={[s.h3, styles.fontGilroySemiBold, s.textWhite, s.mt3]}>
+            <Text style={[
+                styles.fontGilroySemiBold, s.textWhite,
+                isSM || isMD ? s.mt2 : s.mt3,
+                (
+                    isSM ? styles.fs20
+                    : isMD ? styles.fs24
+                    : styles.fs28
+                )
+            ]}>
                 { playingVideo.title }
             </Text>
-            <View style={[s.flexRow, s.justifyContentBetween, {marginLeft: -c.SPACERS[2], marginRight: -c.SPACERS[2]}]}>
-                <View style={s.col8}>
-                    <Text style={[s.h6, styles.fontGilroyExtraBold, styles.textActive, s.mb0]}>
+            <View style={[s.flexRow, s.justifyContentBetween]}>
+                <View style={[s.col6, s.pl0, s.pr1]}>
+                    <Text style={[
+                        styles.fontGilroyExtraBold, styles.textActive, s.mb0,
+                        (
+                            isSM ? styles.fs12
+                            : isMD ? styles.fs13
+                            : styles.fs14
+                        )
+                    ]}>
                         { playingVideo.lesson }
                     </Text>
-                    <Text style={[s.textWhite, styles.fontGilroySemiBold]}>
+                    <Text style={[
+                        styles.fontGilroySemiBold, s.textWhite,
+                        (
+                            isSM ? styles.fs12
+                            : isMD ? styles.fs13
+                            : styles.fs14
+                        )
+                    ]}>
                         { playingVideo.book }
                     </Text>
                 </View>
-                <View style={s.col4}>
-                    <Text style={[s.textWhite, styles.fontGilroySemiBold]}>
+                <View style={[s.col4, s.pl0, s.pr0]}>
+                    <Text style={[
+                        styles.fontGilroySemiBold, s.textWhite,
+                        (
+                            isSM ? styles.fs12
+                            : isMD ? styles.fs13
+                            : styles.fs14
+                        )
+                    ]}>
                         { playingVideo.chapter }
                     </Text>
-                    <Text style={[s.textWhite, styles.fontGilroySemiBold]}>
+                    <Text style={[
+                        styles.fontGilroySemiBold, s.textWhite,
+                        (
+                            isSM ? styles.fs12
+                            : isMD ? styles.fs13
+                            : styles.fs14
+                        )
+                    ]}>
                         { playingVideo.section }
                     </Text>
                 </View>

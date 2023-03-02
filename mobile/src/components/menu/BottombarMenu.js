@@ -6,12 +6,12 @@ import {
     Text
 } from 'react-native'
 import ScalableImage from 'react-native-scalable-image'
-import { BottombarPortraitHeight, BottombarLandscapeHeight } from '../../libs/constants'
+import { BottombarPortraitHeight, BottombarLandscapeHeight, isSM, isMD } from '../../libs/constants'
 
 import homeIcon from '../../assets/images/icons/bottom/home.png'
 import curriculumIcon from '../../assets/images/icons/bottom/curriculum.png'
 import downloadIcon from '../../assets/images/icons/bottom/download.png'
-import favoriteIcon from '../../assets/images/icons/bottom/favorite.png'
+import favouriteIcon from '../../assets/images/icons/bottom/favourite.png'
 
 import BootstrapStyleSheet from 'react-native-bootstrap-styles'
 const bootstrapStyleSheet = new BootstrapStyleSheet()
@@ -21,8 +21,21 @@ import styles from '../../libs/styles'
 const MenuItem = ({ onPress, icon, text, style }) => {
     return (
         <TouchableOpacity onPress={onPress} style={[s.alignItemsCenter, style]}>
-            <ScalableImage source={icon} height={20} />
-            <Text style={[styles.fontGilroySemiBold, styles.textActive, {fontSize: 12}]}>
+            <ScalableImage source={icon}
+                height={
+                    isSM ? 15
+                    : isMD ? 20
+                    : 25
+                }
+            />
+            <Text style={[
+                styles.fontGilroySemiBold, styles.textActive,
+                (
+                    isSM ? styles.fs10
+                    : isMD ? styles.fs13
+                    : styles.fs16
+                )
+            ]}>
                 { text }
             </Text>
         </TouchableOpacity>
@@ -51,8 +64,8 @@ export default ({ style, onPress }) => {
                 style={[!portrait && {marginRight: c.SPACER * 5.3}]}
                 onPress={() => onPress('Downloads')}
             />
-            <MenuItem icon={favoriteIcon} text={'Favorites'}
-                onPress={() => onPress('Favorites')}
+            <MenuItem icon={favouriteIcon} text={'Favourites'}
+                onPress={() => onPress('Favourites')}
             />
         </View>
     )

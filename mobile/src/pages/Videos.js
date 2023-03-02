@@ -9,9 +9,10 @@ import SearchEmpty from '../components/search/Empty'
 import Player from '../components/media/Video'
 import db from '../models/video'
 import { searchString, isCloseToBottom } from '../libs/utils'
+import { isSM, isMD } from '../libs/constants'
 
-import videoIcon from '../assets/images/icons/header/video.png'
-import favoriteIcon from '../assets/images/icons/header/favorite.png'
+import videoIcon from '../assets/images/icons/header/videos.png'
+import favouriteIcon from '../assets/images/icons/header/favourite.png'
 import downloadIcon from '../assets/images/icons/header/download.png'
 
 import BootstrapStyleSheet from 'react-native-bootstrap-styles'
@@ -19,13 +20,13 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
 
-let videos = [], searchedVideos = [], offset, limit = 10
+let videos = [], searchedVideos = [], offset, limit = 10, playList = []
 
 export default ({ navigation, route }) => {
-    const favoritePage = route.name == 'FavoriteVideos',
+    const favouritePage = route.name == 'FavouriteVideos',
         downloadPage = route.name == 'DownloadVideos',
-        titleIcon = favoritePage ? favoriteIcon : downloadPage ? downloadIcon : videoIcon,
-        title = favoritePage ? 'FAVOURITES' : downloadPage ? 'DOWNLOADS' : 'VIDEOS'
+        titleIcon = favouritePage ? favouriteIcon : downloadPage ? downloadIcon : videoIcon,
+        title = favouritePage ? 'FAVOURITES' : downloadPage ? 'DOWNLOADS' : 'VIDEOS'
     const [loading, setLoadingVal] = useState(true)
     const [keyword, setKeywordVal] = useState('')
     const [number, setNumberVal] = useState(0)
@@ -33,7 +34,7 @@ export default ({ navigation, route }) => {
     const [playingVideo, setPlayingVideoVal] = useState(null)
 
     useEffect(() => {
-        db.search(null, favoritePage && 'favorite' || downloadPage && 'download').then(data => {
+        db.search(null, favouritePage && 'favourite' || downloadPage && 'download').then(data => {
             initSearchedResults(videos = data)
             setLoadingVal(false)
         })
@@ -67,8 +68,12 @@ export default ({ navigation, route }) => {
     }
 
     const playVideo = id => {
-        const index = results.findIndex(el => el.id == id)
-        setPlayingVideoVal(results[index])
+        let playingVideo
+        playList = searchedVideos.filter(el => {
+            if (el.id == id) playingVideo = el
+            return !!el.downloaded
+        })
+        setPlayingVideoVal(playingVideo)
     }
 
     const closePlayScreen = () => {
@@ -78,26 +83,49 @@ export default ({ navigation, route }) => {
     return (
         <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={title}
             loading={loading} onScroll={onScroll}
+            hideSearchBox={!!playingVideo || ((favouritePage || downloadPage) && !videos.length)}
+            playingMedia={!!playingVideo}
             onBack={() => playingVideo ? closePlayScreen() : navigation.goBack()}
-            onSubmit={!favoritePage && !downloadPage && searchVideo}
-            onChangeText={(favoritePage || downloadPage) && searchVideo}
+            onSubmit={!favouritePage && !downloadPage && searchVideo}
+            onChangeText={(favouritePage || downloadPage) && searchVideo}
         >
             {
                 playingVideo &&
-                <Player video={playingVideo} videos={downloadPage ? searchedVideos : [playingVideo]} />
+                <Player video={playingVideo} playList={playList} />
                 ||
                 <View>
                     {
-                        !favoritePage && !downloadPage &&
-                        <Text style={[s.h4, styles.fontGilroyExtraBold, s.textWhite, {marginBottom: -c.SPACERS[1]}]}>
+                        !favouritePage && !downloadPage &&
+                        <Text style={[
+                            styles.fontGilroyExtraBold, s.textWhite, {marginBottom: -c.SPACERS[1]},
+                            (
+                                isSM ? styles.fs14
+                                : isMD ? styles.fs17
+                                : styles.fs20
+                            )
+                        ]}>
                             { !keyword ? 'Available Videos' : 'Search Results' }
                         </Text>
                         ||
-                        <View style={[s.flexRow, s.justifyContentBetween]}>
-                            <Text style={[s.h4, styles.fontGilroyExtraBold, s.textWhite, s.mb0]}>
-                                {favoritePage ? 'Favourite' : 'Downloaded'} Videos
+                        <View style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter]}>
+                            <Text style={[
+                                styles.fontGilroyExtraBold, s.textWhite, s.mb0,
+                                (
+                                    isSM ? styles.fs14
+                                    : isMD ? styles.fs17
+                                    : styles.fs20
+                                )
+                            ]}>
+                                {favouritePage ? 'Favourite' : 'Downloaded'} Videos
                             </Text>
-                            <Text style={[styles.fontGilroyExtraBold, s.small, styles.textActive]}>
+                            <Text style={[
+                                styles.fontGilroyExtraBold, styles.textActive,
+                                (
+                                    isSM ? styles.fs10
+                                    : isMD ? styles.fs12
+                                    : styles.fs14
+                                )
+                            ]}>
                                 ({ number })
                             </Text>
                         </View>

@@ -1,6 +1,6 @@
 @extends('admin.partials.layout')
 
-@section('title', 'Coloring')
+@section('title', 'Colouring')
 
 @section('style')
 @endsection
@@ -13,12 +13,12 @@
         <div class="container-fluid">
             <div class="row mb-2">
                 <div class="col-sm-6">
-                    <h1 class="m-0 text-dark">Coloring</h1>
+                    <h1 class="m-0 text-dark">Colouring</h1>
                 </div><!-- /.col -->
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="#">Home</a></li>
-                        <li class="breadcrumb-item active">Coloring</li>
+                        <li class="breadcrumb-item active">Colouring</li>
                     </ol>
                 </div><!-- /.col -->
             </div><!-- /.row -->
@@ -37,14 +37,14 @@
                     <div class="card-header">
                         <div class="row">
                             <div class="col-12">
-                                <a href="{{ route('admin.coloring.create') }}" class="btn btn-sm btn-primary mr-2 mt-2 mt-sm-0">
+                                <a href="{{ route('admin.colouring.create') }}" class="btn btn-sm btn-primary mr-2 mt-2 mt-sm-0">
                                     <i class="fas fa-plus"></i> Add New
                                 </a>
                                 <div class="float-right mt-2 mt-sm-0">
-                                    <a href="{{ route('admin.coloring.download') }}" class="btn btn-sm btn-info mr-2">
+                                    <a href="{{ route('admin.colouring.download') }}" class="btn btn-sm btn-info mr-2">
                                         <i class="fa fa-download"></i> Download CSV
                                     </a>
-                                    <a href="{{ route('admin.coloring.upload') }}" class="btn btn-sm btn-success">
+                                    <a href="{{ route('admin.colouring.upload') }}" class="btn btn-sm btn-success">
                                         <i class="fa fa-upload"></i> Upload CSV
                                     </a>
                                 </div>
@@ -52,7 +52,7 @@
                         </div>
                     </div>
                     <div class="card-body">
-                        <table id="coloring" class="table table-bordered table-striped table-responsive">
+                        <table id="colouring" class="table table-bordered table-striped table-responsive">
                             <thead>
                             <tr>
                                 <th style="width: 10px;">No</th>
@@ -66,29 +66,29 @@
                             </tr>
                             </thead>
                             <tbody>
-                            @foreach ($colorings as $index => $coloring)
+                            @foreach ($colourings as $index => $colouring)
                                 <tr>
                                     <td>{{ ++$index }}</td>
-                                    <td>{{ $coloring['book']['title'] }}</td>
-                                    <td>{{ $coloring['chapter'] }}</td>
-                                    <td>{{ $coloring['section'] }}</td>
-                                    <td>{{ $coloring['lesson'] }}</td>
+                                    <td>{{ $colouring['book']['title'] }}</td>
+                                    <td>{{ $colouring['chapter'] }}</td>
+                                    <td>{{ $colouring['section'] }}</td>
+                                    <td>{{ $colouring['lesson'] }}</td>
                                     @php
-                                        $link = asset('public/uploads/'.$coloring['book']['pdf']);
-                                        if (Browser::isSafari() && (Browser::isMobile() || Browser::isTablet())) $link .= '#page'.$coloring['page'];
-                                        else $link .= '#page='.$coloring['page'];
+                                        $link = asset('public/uploads/'.$colouring['book']['pdf']);
+                                        if (Browser::isSafari() && (Browser::isMobile() || Browser::isTablet())) $link .= '#page'.$colouring['page'];
+                                        else $link .= '#page='.$colouring['page'];
                                     @endphp
                                     <td>
-                                        <a href="{{ $link }}" target="_blank">{{ $coloring['page'] }}</a>
+                                        <a href="{{ $link }}" target="_blank">{{ $colouring['page'] }}</a>
                                     </td>
                                     <td>
-                                        <a href="{{ $link }}" target="_blank">{{ $coloring['real_page'] }}</a>
+                                        <a href="{{ $link }}" target="_blank">{{ $colouring['real_page'] }}</a>
                                     </td>
                                     <td class="text-center">
-                                        <a class="btn btn-sm btn-success" href="{{ route('admin.coloring.edit', $coloring['id']) }}">
+                                        <a class="btn btn-sm btn-success" href="{{ route('admin.colouring.edit', $colouring['id']) }}">
                                             <i class="fas fa-edit"></i>
                                         </a>
-                                        <a class="btn btn-sm btn-danger" href="javascript:void(0);" onclick="deleteColoring({{ $coloring['id'] }})">
+                                        <a class="btn btn-sm btn-danger" href="javascript:void(0);" onclick="deleteColouring({{ $colouring['id'] }})">
                                             <i class="fas fa-trash"></i>
                                         </a>
                                     </td>
@@ -128,7 +128,7 @@
             @csrf
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title">Delete Coloring</h4>
+                    <h4 class="modal-title">Delete Colouring</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -157,7 +157,7 @@
 <!-- page script -->
 <script type="text/javascript">
     $(function () {
-        $("#coloring").DataTable({
+        $("#colouring").DataTable({
             "columnDefs": [
                 { "orderable": false, "targets": [7] },
                 { "searchable": false, "targets": [0, 7] }
@@ -170,8 +170,8 @@
         })
     })
 
-    function deleteColoring(id) {
-        $('#deleteModal').modal('show').find('form').attr('action', '{{ url('/admin/coloring') }}/' + id)
+    function deleteColouring(id) {
+        $('#deleteModal').modal('show').find('form').attr('action', '{{ url('/admin/colouring') }}/' + id)
     }
 </script>
 @endsection

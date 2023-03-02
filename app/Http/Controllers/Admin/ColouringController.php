@@ -4,55 +4,55 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Book;
-use App\Models\Coloring;
+use App\Models\Colouring;
 use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\View;
 
-class ColoringController extends Controller
+class ColouringController extends Controller
 {
     public function __construct() {
-        View::share('menu', 'Coloring');
+        View::share('menu', 'Colouring');
     }
 
     public function index() {
-        $colorings = Coloring::with(['book'])
+        $colourings = Colouring::with(['book'])
             ->has('book')
             ->orderBy('book_id')
             ->orderBy('page')
             ->get();
-        return view('admin.coloring.index', [
-            'colorings' => $colorings,
+        return view('admin.colouring.index', [
+            'colourings' => $colourings,
         ]);
     }
 
     public function download() {
-        $colorings = Coloring::with(['book'])
+        $colourings = Colouring::with(['book'])
             ->has('book')
             ->orderBy('book_id')
             ->orderBy('page')
             ->get();
-        $callback = function() use($colorings) {
+        $callback = function() use($colourings) {
             $file = fopen('php://output', 'w');
             fputcsv($file, [
                 'Book', 'Chapter', 'Section', 'Lesson', 'Page', 'PDF Page',
             ]);
-            foreach ($colorings as $coloring) {
+            foreach ($colourings as $colouring) {
                 fputcsv($file, [
-                    $coloring['book']['title'],
-                    $coloring['chapter'],
-                    $coloring['section'],
-                    $coloring['lesson'],
-                    $coloring['page'],
-                    $coloring['real_page'],
+                    $colouring['book']['title'],
+                    $colouring['chapter'],
+                    $colouring['section'],
+                    $colouring['lesson'],
+                    $colouring['page'],
+                    $colouring['real_page'],
                 ]);
             }
             fclose($file);
         };
         $date = date('Y-m-d');
-        $fileName = "coloring-$date.csv";
+        $fileName = "colouring-$date.csv";
         return response()->stream($callback, 200, [
             'Content-type'        => 'text/csv',
             'Content-Disposition' => "attachment; filename=$fileName",
@@ -64,8 +64,8 @@ class ColoringController extends Controller
 
     public function uploadForm() {
         return view('admin.upload-csv', [
-            'url'        => route('admin.coloring.upload'),
-            'cancel_url' => route('admin.coloring.index'),
+            'url'        => route('admin.colouring.upload'),
+            'cancel_url' => route('admin.colouring.index'),
         ]);
     }
 
@@ -104,17 +104,17 @@ class ColoringController extends Controller
                 }
                 $book_id = $books[$row[0]]; $chapter = $row[1] ?: null; $section = $row[2] ?: null;
                 $lesson = $row[3]; $page = $row[4]; $real_page = $row[5];
-                $coloring = Coloring::where('book_id', $book_id)
+                $colouring = Colouring::where('book_id', $book_id)
                     ->where('chapter', $chapter)
                     ->where('section', $section)
                     ->where('lesson', $lesson)
                     ->where('page', $page)
                     ->first();
-                if ($coloring) {
-                    $coloring['real_page'] = $real_page;
-                    $coloring->save();
+                if ($colouring) {
+                    $colouring['real_page'] = $real_page;
+                    $colouring->save();
                 } else {
-                    $coloring = Coloring::create([
+                    $colouring = Colouring::create([
                         'book_id'   => $book_id,
                         'chapter'   => $chapter,
                         'section'   => $section,
@@ -123,20 +123,20 @@ class ColoringController extends Controller
                         'real_page' => $real_page,
                     ]);
                 }
-                $ids[] = $coloring['id'];
-                $coloring = DB::connection('sqlite')->table('colorings')
+                $ids[] = $colouring['id'];
+                $colouring = DB::connection('sqlite')->table('colourings')
                     ->where('book_id', $book_id)
                     ->where('chapter', $chapter)
                     ->where('section', $section)
                     ->where('lesson', $lesson)
                     ->where('page', $page)
                     ->first();
-                if ($coloring) {
-                    $coloring->real_page = $real_page;
-                    $coloring->save();
-                    $coloring_id = $coloring->id;
+                if ($colouring) {
+                    $colouring->real_page = $real_page;
+                    $colouring->save();
+                    $colouring_id = $colouring->id;
                 } else {
-                    $coloring_id = DB::connection('sqlite')->table('colorings')
+                    $colouring_id = DB::connection('sqlite')->table('colourings')
                         ->insertGetId([
                             'book_id'   => $book_id,
                             'chapter'   => $chapter,
@@ -146,7 +146,7 @@ class ColoringController extends Controller
                             'real_page' => $real_page,
                         ]);
                 }
-                $ids_sqlite[] = $coloring_id;
+                $ids_sqlite[] = $colouring_id;
             }
             fclose($csv_file);
             if ($error || $book_error || $title_error) {
@@ -156,22 +156,22 @@ class ColoringController extends Controller
                 else $message = 'Incorrect book title. Please check all book titles to see if they exist in book list.';
                 return back()->with('error_message', $message);
             }
-            Coloring::whereNotIn('id', $ids)->delete();
-            DB::connection('sqlite')->table('colorings')
+            Colouring::whereNotIn('id', $ids)->delete();
+            DB::connection('sqlite')->table('colourings')
                 ->whereNotIn('id', $ids_sqlite)
                 ->delete();
-            Setting::saveSetting('coloring_update', date('Y-m-d H:i:s'));
+            Setting::saveSetting('colouring_update', date('Y-m-d H:i:s'));
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
             return back()->with('error_message', 'Something went wrong.');
         }
-        return redirect()->route('admin.coloring.index')->with('success_message', 'Colorings has been updated!');
+        return redirect()->route('admin.colouring.index')->with('success_message', 'Colourings has been updated!');
     }
 
     public function create() {
         $books = Book::get(['id', 'title']);
-        return view('admin.coloring.add', [
+        return view('admin.colouring.add', [
             'books' => $books,
         ]);
     }
@@ -189,15 +189,15 @@ class ColoringController extends Controller
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
-        $coloring               = new Coloring();
-        $coloring['book_id']    = $request['book'];
-        $coloring['chapter']    = $request['chapter'];
-        $coloring['section']    = $request['section'];
-        $coloring['lesson']     = $request['lesson'];
-        $coloring['page']       = $request['page'];
-        $coloring['real_page']  = $request['pdf_page'];
-        $coloring->save();
-        DB::connection('sqlite')->table('colorings')
+        $colouring               = new Colouring();
+        $colouring['book_id']    = $request['book'];
+        $colouring['chapter']    = $request['chapter'];
+        $colouring['section']    = $request['section'];
+        $colouring['lesson']     = $request['lesson'];
+        $colouring['page']       = $request['page'];
+        $colouring['real_page']  = $request['pdf_page'];
+        $colouring->save();
+        DB::connection('sqlite')->table('colourings')
             ->insert([
                 'book_id'   => $request['book'],
                 'chapter'   => $request['chapter'],
@@ -206,24 +206,24 @@ class ColoringController extends Controller
                 'page'      => $request['page'],
                 'real_page' => $request['pdf_page'],
             ]);
-        Setting::saveSetting('coloring_update', date('Y-m-d H:i:s'));
-        return redirect()->route('admin.coloring.index')->with('success_message', 'Successfully added!');
+        Setting::saveSetting('colouring_update', date('Y-m-d H:i:s'));
+        return redirect()->route('admin.colouring.index')->with('success_message', 'Successfully added!');
     }
 
     public function edit($id) {
-        $coloring = Coloring::find($id);
-        if (!$coloring) {
-            return back()->with('error_message', 'Cannot find coloring information.');
+        $colouring = Colouring::find($id);
+        if (!$colouring) {
+            return back()->with('error_message', 'Cannot find colouring information.');
         }
-        return view('admin.coloring.add', [
-            'coloring' => $coloring,
+        return view('admin.colouring.add', [
+            'colouring' => $colouring,
         ]);
     }
 
     public function update(Request $request, $id) {
-        $coloring = Coloring::find($id);
-        if (!$coloring) {
-            return back()->with('error_message', 'Cannot find coloring information.');
+        $colouring = Colouring::find($id);
+        if (!$colouring) {
+            return back()->with('error_message', 'Cannot find colouring information.');
         }
         $rule = [
             'chapter'   => ['nullable'],
@@ -236,19 +236,19 @@ class ColoringController extends Controller
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
-        if ($coloring['chapter'] != $request['chapter']
-            || $coloring['section'] != $request['section']
-            || $coloring['lesson'] != $request['lesson']
-            || $coloring['page'] != $request['page']
-            || $coloring['real_page'] != $request['pdf_page']
+        if ($colouring['chapter'] != $request['chapter']
+            || $colouring['section'] != $request['section']
+            || $colouring['lesson'] != $request['lesson']
+            || $colouring['page'] != $request['page']
+            || $colouring['real_page'] != $request['pdf_page']
         ) {
-            $coloring['chapter']    = $request['chapter'];
-            $coloring['section']    = $request['section'];
-            $coloring['lesson']     = $request['lesson'];
-            $coloring['page']       = $request['page'];
-            $coloring['real_page']  = $request['pdf_page'];
-            $coloring->save();
-            DB::connection('sqlite')->table('colorings')
+            $colouring['chapter']    = $request['chapter'];
+            $colouring['section']    = $request['section'];
+            $colouring['lesson']     = $request['lesson'];
+            $colouring['page']       = $request['page'];
+            $colouring['real_page']  = $request['pdf_page'];
+            $colouring->save();
+            DB::connection('sqlite')->table('colourings')
                 ->where('id', $id)
                 ->update([
                     'chapter'   => $request['chapter'],
@@ -257,21 +257,21 @@ class ColoringController extends Controller
                     'page'      => $request['page'],
                     'real_page' => $request['pdf_page'],
                 ]);
-            Setting::saveSetting('coloring_update', date('Y-m-d H:i:s'));
+            Setting::saveSetting('colouring_update', date('Y-m-d H:i:s'));
         }
         return back()->with('success_message', 'Successfully updated!');
     }
 
     public function destroy($id) {
-        $coloring = Coloring::find($id);
-        if (!$coloring) {
-            return back()->with('error_message', 'Cannot find coloring information.');
+        $colouring = Colouring::find($id);
+        if (!$colouring) {
+            return back()->with('error_message', 'Cannot find colouring information.');
         }
-        $coloring->delete();
-        DB::connection('sqlite')->table('colorings')
+        $colouring->delete();
+        DB::connection('sqlite')->table('colourings')
             ->where('id', $id)
             ->delete();
-        Setting::saveSetting('coloring_update', date('Y-m-d H:i:s'));
+        Setting::saveSetting('colouring_update', date('Y-m-d H:i:s'));
         return back()->with('info_message', 'Successfully deleted!');
     }
 }

@@ -35,6 +35,7 @@
     "react-native-sqlite-storage-api30": "^1.0.1",
     "react-native-status-bar-height": "^2.6.0",
     "react-native-svg": "^13.6.0",
+    "react-native-toast-notifications": "^3.3.1",
     "react-native-video": "^5.2.1",
     "react-native-ytdl": "^4.8.3",
     "rn-fetch-blob": "^0.12.0"

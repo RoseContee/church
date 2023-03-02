@@ -9,6 +9,8 @@ const settingSlice = createSlice({
         about: '',
         terms_updated: '',
         terms: '',
+        privacy_updated: '',
+        privacy: '',
     },
     reducers: {
         saveSetting(state, action) {
@@ -18,6 +20,8 @@ const settingSlice = createSlice({
             state.about = action.payload.about
             state.terms_updated = action.payload.terms_updated
             state.terms = action.payload.terms
+            state.privacy_updated = action.payload.privacy_updated
+            state.privacy = action.payload.privacy
         },
     }
 })

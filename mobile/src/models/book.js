@@ -10,7 +10,7 @@ export class Book extends Database {
         return await new Promise(resolve => {
             if (!db) return resolve([])
             db.executeSql(
-                `SELECT * FROM ${this.table} WHERE favorite = 1 Order By category_id`,
+                `SELECT * FROM ${this.table} WHERE favourite = 1 Order By category_id`,
                 [],
                 res => {
                     const data = []

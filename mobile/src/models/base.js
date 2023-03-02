@@ -216,8 +216,8 @@ export default class Database {
                 cond = `WHERE (books.title LIKE ? OR chapter LIKE ? OR section LIKE ? OR lesson LIKE ? OR ${this.table}.title LIKE ?)`
                 args = [`%${keyword}%`, `%${keyword}%`, `%${keyword}%`, `%${keyword}%`, `%${keyword}%`]
             }
-            if (where == 'favorite') cond += `${cond ? ' AND' : ' WHERE'} ${this.table}.favorite = 1`
-            else if (where == 'download') cond += `${cond ? ' AND' : ' WHERE'} ${this.table}.download IS NOT NULL`
+            if (where == 'favourite') cond += `${cond ? ' AND' : ' WHERE'} ${this.table}.favourite = 1`
+            else if (where == 'download') cond += `${cond ? ' AND' : ' WHERE'} ${this.table}.downloaded IS NOT NULL`
             db.executeSql(
                 `SELECT ${this.table}.*, books.title as book FROM ${this.table}
                     JOIN books ON ${this.table}.book_id = books.id ${cond}`,

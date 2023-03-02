@@ -108,3 +108,12 @@ export const isCloseToBottom = ({layoutMeasurement, contentOffset, contentSize})
     const paddingToBottom = 5
     return layoutMeasurement.height + contentOffset.y >= contentSize.height - paddingToBottom
 }
+
+export const byteFormat = byte => {
+    byte /= 1024
+    if (byte < 1024) return `${Math.floor(byte)}KB`
+    byte /= 1024
+    if (byte < 1024) return `${Math.floor(byte)}MB`
+    byte /= 1024
+    return `${Math.floor(byte)}GB`
+}

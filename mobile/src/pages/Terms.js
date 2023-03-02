@@ -4,8 +4,9 @@ import {
 } from 'react-native'
 import Layouts from '../components/Layouts'
 import store from '../store'
+import { isSM, isMD } from '../libs/constants'
 
-import titleIcon from '../assets/images/icons/header/song.png'
+import titleIcon from '../assets/images/icons/header/about.png'
 
 import BootstrapStyleSheet from 'react-native-bootstrap-styles'
 const bootstrapStyleSheet = new BootstrapStyleSheet()
@@ -31,19 +32,64 @@ export default ({ navigation, route }) => {
     }
 
     return (
-        <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={"TERMS OF USE"}>
-            <Text style={[s.h5, styles.fontGilroyExtraBold, s.textWhite, s.mt3]}>LAST UPDATE</Text>
-            <Text style={[s.h5, styles.fontGilroyMedium, styles.textActive]}>{ updated }</Text>
-            <Text style={[s.h5, styles.fontGilroyExtraBold, s.textWhite, s.mt3]}>TERMS OF USE</Text>
+        <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={'TERMS OF USE'}>
+            <Text style={[
+                styles.fontGilroyExtraBold, s.textWhite,
+                (
+                    isSM ? styles.fs14
+                    : isMD ? styles.fs16
+                    : styles.fs18
+                )
+            ]}>
+                LAST UPDATE
+            </Text>
+            <Text style={[
+                styles.fontGilroyMedium, styles.textActive,
+                (
+                    isSM ? styles.fs14
+                    : isMD ? styles.fs16
+                    : styles.fs18
+                )
+            ]}>
+                { updated }
+            </Text>
+            <Text style={[
+                styles.fontGilroyExtraBold, s.textWhite, s.mt3,
+                (
+                    isSM ? styles.fs14
+                    : isMD ? styles.fs16
+                    : styles.fs18
+                )
+            ]}>
+                TERMS OF USE
+            </Text>
             {
                 terms &&
                 terms.split("\n").map((paragraph, index) => {
-                    return <Text key={index} style={[s.h5, styles.fontGilroyMedium, styles.textActive, s.mb2]}>
-                        { paragraph }
-                    </Text>
+                    return (
+                        <Text key={index}
+                            style={[
+                                styles.fontGilroyMedium, styles.textActive, s.mb2,
+                                (
+                                    isSM ? styles.fs14
+                                    : isMD ? styles.fs16
+                                    : styles.fs18
+                                )
+                            ]}
+                        >
+                            { paragraph }
+                        </Text>
+                    )
                 })
                 ||
-                <Text style={[s.h5, styles.fontGilroyMedium, styles.textActive, s.mb2]} />
+                <Text style={[
+                    styles.fontGilroyMedium, styles.textActive, s.mb2,
+                    (
+                        isSM ? styles.fs14
+                        : isMD ? styles.fs16
+                        : styles.fs18
+                    )
+                ]} />
             }
         </Layouts>
     )

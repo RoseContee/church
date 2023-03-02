@@ -5,6 +5,7 @@ import {
     Text
 } from 'react-native'
 import ScalableImage from 'react-native-scalable-image'
+import { isSM, isMD } from '../../libs/constants'
 
 import BootstrapStyleSheet from 'react-native-bootstrap-styles'
 const bootstrapStyleSheet = new BootstrapStyleSheet()
@@ -13,32 +14,52 @@ import styles from '../../libs/styles'
 
 export default ({ route, icon, text, number, onPress }) => {
     const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
-        mainPage = route === 'Home', favoritePage = route === 'Favorites',
+        mainPage = route === 'Home',
+        favouritePage = route === 'Favourites',
         downloadPage = route === 'Downloads',
-        portraitCols = mainPage ? 3 : favoritePage ? 2 : 2,
-        landscapeCols = mainPage ? 5 : favoritePage ? 5 : 3,
+        portraitCols = isSM || isMD ? 2 : 3,
+        landscapeCols = isSM || isMD ? 4 : 5,
         cols = portrait ? portraitCols : landscapeCols,
-        portraitIconSize = mainPage ? 80 : favoritePage ? 80 : 140,
-        landscapeIconSize = mainPage ? 70 : favoritePage ? 70 : 80,
-        iconSize = portrait ? portraitIconSize : landscapeIconSize
+        portraitIconSize = isSM ? 50
+                        : isMD ? 65
+                        : 80,
+        landscapeIconSize = isSM ? 35
+                        : isMD ? 55
+                        : 70,
+        iconSize = portrait ? portraitIconSize : landscapeIconSize,
+        paddingSpace = (
+                        isSM ? (portrait ? c.SPACERS[2] : c.SPACERS[3])
+                        : isMD ? (portrait ? c.SPACERS[3] : c.SPACERS[4])
+                        : (portrait ? c.SPACERS[4] : c.SPACERS[5])
+                    ) * 2 + c.SPACERS[3] * 2
 
     return (
         <TouchableOpacity onPress={onPress}
             style={[
-                s.alignItemsCenter, s.mt3,
-                {width: (vw100 - c.SPACER * (portrait ? 4 : 5 * 3)) / cols}
+                s.alignItemsCenter,
+                (isSM || isMD ? s.mt2 : s.mt3),
+                {width: (vw100 - paddingSpace) / cols}
             ]}
         >
             <ScalableImage source={icon} height={iconSize} />
             <Text style={[
-                mainPage ? [styles.fontGilroyBold, styles.fs16] : [favoritePage ? s.h5 : (portrait ? s.h3 : s.h5), styles.fontGilroyExtraBold, s.mb0],
-                styles.textActive, s.textCenter, s.mt2
+                styles.fontGilroyExtraBold, styles.textActive, s.textCenter, s.mt2, s.mb0,
+                (
+                    isSM ? styles.fs10
+                    : isMD ? styles.fs13
+                    : styles.fs15
+                ),
             ]}>
                 { text }
             </Text>
             {
-                (favoritePage || downloadPage) &&
-                <Text style={[styles.fontGilroyMedium, styles.textActive]}>({ number })</Text>
+                (favouritePage || downloadPage) &&
+                <Text style={[
+                    styles.fontGilroyMedium, styles.textActive,
+                    isSM || isMD ? styles.fs10 : styles.fs12
+                ]}>
+                    ({ number })
+                </Text>
             }
         </TouchableOpacity>
     )

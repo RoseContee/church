@@ -1,9 +1,9 @@
 import Database from './base'
 
-export class Coloring extends Database {
+export class Colouring extends Database {
     constructor() {
         super()
-        this.table = 'colorings'
+        this.table = 'colourings'
     }
     async search(keyword, where) {
         const db = await this.connectDB()
@@ -15,9 +15,9 @@ export class Coloring extends Database {
                 cond = ` WHERE (books.title LIKE ? OR chapter LIKE ? OR section LIKE ? OR lesson LIKE ?) `
                 args = [`%${keyword}%`, `%${keyword}%`, `%${keyword}%`, `%${keyword}%`]
             }
-            if (where == 'favorite') cond += `${cond ? ' AND' : ' WHERE'} ${this.table}.favorite = 1`
+            if (where == 'favourite') cond += `${cond ? ' AND' : ' WHERE'} ${this.table}.favourite = 1`
             db.executeSql(
-                `SELECT ${this.table}.*, books.title as book, books.link, books.download FROM ${this.table}
+                `SELECT ${this.table}.*, books.title as book, books.link, books.downloaded FROM ${this.table}
                     JOIN books ON ${this.table}.book_id = books.id ${cond}`,
                 args,
                 res => {
@@ -27,10 +27,10 @@ export class Coloring extends Database {
                     }
                     resolve(data)
                 },
-                () => resolve([])
+                (err) => {console.log(err); resolve([])}
             )
         })
     }
 }
 
-export default new Coloring()
+export default new Colouring()

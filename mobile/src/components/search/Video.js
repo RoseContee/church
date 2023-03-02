@@ -11,10 +11,12 @@ import Hr from '../Hr'
 import store from '../../store'
 import db from '../../models/video'
 import download from '../../libs/download'
+import { byteFormat } from '../../libs/utils'
+import { isSM, isMD } from '../../libs/constants'
 
 import downloadIcon from '../../assets/images/icons/download2.png'
-import favoriteIcon from '../../assets/images/icons/favorite.png'
-import favoritedIcon from '../../assets/images/icons/favorite3.png'
+import favouriteIcon from '../../assets/images/icons/favourite.png'
+import favouritedIcon from '../../assets/images/icons/favourite3.png'
 import trashIcon from '../../assets/images/icons/trash.png'
 import videoIcon from '../../assets/images/icons/video.png'
 import playIcon from '../../assets/images/icons/play.png'
@@ -25,15 +27,15 @@ const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
 export default ({ navigation, route, video, deleteVideo, onPlay }) => {
-    const favoritePage = route && route.indexOf('Favorite') === 0
-    const downloadPage = route && route.indexOf('Download') === 0
+    const favouritePage = route && route.indexOf('Favourite') === 0,
+        downloadPage = route && route.indexOf('Download') === 0
     const [downloading, setDownloadingVal] = useState(false)
     const [downloadingProgress, setDownloadingProgressVal] = useState(0)
     const [downloaded, setDownloadedVal] = useState(false)
-    const [favorite, setFavoriteVal] = useState(!!video.favorite)
+    const [favourite, setFavouriteVal] = useState(!!video.favourite)
 
     useEffect(() => {
-        download.fileExists(video.download).then(exist => setDownloadedVal(exist))
+        download.fileExists(video.downloaded).then(exist => setDownloadedVal(exist))
     }, [])
 
     store.subscribe(() => {
@@ -55,6 +57,9 @@ export default ({ navigation, route, video, deleteVideo, onPlay }) => {
             if (!url) return resetDownloading()
             const videoPath = download.videoPath + `/${video.id}.mp4`
             const downloadTask = download.downloadMedia(url, videoPath), taskId = downloadTask.taskId
+            download.freeSpace().then(free => {
+                if (free !== null) toast.show(`Available space ${byteFormat(free)}`)
+            })
             store.dispatch({
                 type: 'video/download',
                 payload: {id: video.id, taskId: taskId}
@@ -71,10 +76,13 @@ export default ({ navigation, route, video, deleteVideo, onPlay }) => {
                 const videos = store.getState().video,
                     v = videos.find(el => el.id == video.id && el.taskId == taskId),
                     path = res.path()
-                if (!v || !v.downloading || !path) return resetDownloading()
-                db.update({id: video.id}, {download: path})
+                if (!v || !v.downloading || !path) {
+                    download.deleteDownload(path)
+                    return resetDownloading()
+                }
+                db.update({id: video.id}, {downloaded: path})
                     .then(() => {
-                        video.download = path
+                        video.downloaded = path
                         store.dispatch({
                             type: 'video/complete',
                             payload: {id: video.id}
@@ -98,19 +106,19 @@ export default ({ navigation, route, video, deleteVideo, onPlay }) => {
         setDownloadingProgressVal(0)
     }
 
-    const toggleFavorite = () => {
-        db.update({id: video.id}, {favorite: favorite ? 0 : 1})
-            .then(() => setFavoriteVal(!favorite))        
+    const toggleFavourite = () => {
+        db.update({id: video.id}, {favourite: favourite ? 0 : 1})
+            .then(() => setFavouriteVal(!favourite))        
     }
 
     const removeVideo = () => {
-        if (favoritePage) {
-            db.update({id: video.id}, {favorite: 0})
+        if (favouritePage) {
+            db.update({id: video.id}, {favourite: 0})
                 .then(() => deleteVideo(video.id))
         } else if (downloadPage) {
-            db.update({id: video.id}, {download: null})
+            db.update({id: video.id}, {downloaded: null})
                 .then(() => {
-                    download.deleteDownload(video.download)
+                    download.deleteDownload(video.downloaded)
                     deleteVideo(video.id)
                 })
         }
@@ -122,16 +130,19 @@ export default ({ navigation, route, video, deleteVideo, onPlay }) => {
 
     return (
         <View>
-            <Hr />
+            <Hr style={[isSM && s.my2]} />
             <View style={s.row}>
                 <View style={[s.col8]}>
-                    <Text style={[s.h6, styles.fontGilroyExtraBold, styles.textActive, s.mb0]}>
+                    <Text style={[styles.fs14, styles.fontGilroyExtraBold, styles.textActive, s.mb0]}>
                         { video.lesson }
                     </Text>
                     <Text style={[styles.fs11, styles.fontGilroySemiBold, s.small, s.textWhite]}>
                         { video.book }
                     </Text>
-                    <Text style={[s.h5, styles.fontGilroyBold, s.textWhite]}>
+                    <Text style={[
+                        styles.fontGilroyBold, s.textWhite,
+                        isSM ? styles.fs14 : styles.fs16
+                    ]}>
                         { video.title }
                     </Text>
                     <Text style={[styles.fs11, styles.fontGilroySemiBold, s.textWhite, s.mt2, s.mb0]}>
@@ -145,37 +156,76 @@ export default ({ navigation, route, video, deleteVideo, onPlay }) => {
                     <View style={[s.flexRow, s.justifyContentEnd]}>
                         {
                             !downloadPage && !downloaded &&
-                            <TouchableOpacity style={s.mr2}
+                            <TouchableOpacity
+                                style={isSM || isMD ? s.mr1 : s.mr2}
                                 onPress={() => !downloading ? startDownload() : cancelDownload()}
                             >
                                 {
                                     downloading &&
                                     <View style={styles.downloadingOverlay}>
-                                        <Text style={styles.downloadingText}>{ downloadingProgress }%</Text>
+                                        <Text style={[
+                                            styles.downloadingText,
+                                            isSM ? styles.fs8 : styles.fs12
+                                        ]}>
+                                            { downloadingProgress }%
+                                        </Text>
                                     </View>
                                 }
-                                <Image source={downloadIcon} style={{width: 35, height: 35}} />
+                                <Image source={downloadIcon}
+                                    style={{
+                                        width: isSM ? 20
+                                            : isMD ? 27
+                                            : 35,
+                                        height: isSM ? 20
+                                            : isMD ? 27
+                                            : 35
+                                    }}
+                                />
                             </TouchableOpacity>
                         }
                         {
-                            (favoritePage || downloadPage) &&
-                            <ScalableImage source={trashIcon} height={35}
+                            (favouritePage || downloadPage) &&
+                            <ScalableImage source={trashIcon}
+                                height={
+                                    isSM ? 20
+                                    : isMD ? 27
+                                    : 35
+                                }
                                 onPress={removeVideo}
                             />
                             ||
-                            <TouchableOpacity onPress={toggleFavorite}>
-                                <Image source={favorite ? favoritedIcon : favoriteIcon} style={{width: 35, height: 35}} />
+                            <TouchableOpacity onPress={toggleFavourite}>
+                                <Image source={favourite ? favouritedIcon : favouriteIcon}
+                                    style={{
+                                        width: isSM ? 20
+                                            : isMD ? 27
+                                            : 35,
+                                        height: isSM ? 20
+                                            : isMD ? 27
+                                            : 35
+                                    }}
+                                />
                             </TouchableOpacity>
                         }
                     </View>
                     <View style={[s.flexRow, s.justifyContentEnd, s.mtAuto, s.mb1]}>
                         {
                             (downloadPage || downloaded) &&
-                            <ScalableImage source={playIcon} width={50}
+                            <ScalableImage source={playIcon}
+                                width={
+                                    isSM ? 35
+                                    : isMD ? 40
+                                    : 50
+                                }
                                 onPress={() => onPlay(video.id)}
                             />
                             ||
-                            <ScalableImage source={videoIcon} width={50}
+                            <ScalableImage source={videoIcon}
+                                width={
+                                    isSM ? 35
+                                    : isMD ? 40
+                                    : 50
+                                }
                                 onPress={playOnine}
                             />
                         }

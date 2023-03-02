@@ -94,6 +94,8 @@ class HomeController extends Controller
             'about_updated' => ['required', 'date'],
             'terms' => ['required'],
             'terms_updated' => ['required', 'date'],
+            'privacy' => ['required'],
+            'privacy_updated' => ['required', 'date'],
         ];
         if ($super_admin) {
             $rule['app_version'] = ['required'];
@@ -104,11 +106,11 @@ class HomeController extends Controller
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation');
         }
 
+        $fields = ['about', 'about_updated', 'terms', 'terms_updated', 'privacy', 'privacy_updated'];
         if ($super_admin) {
-            $setting = $request->only(['app_version', 'app_developer', 'about', 'about_updated', 'terms', 'terms_updated']);
-        } else {
-            $setting = $request->only(['about', 'about_updated', 'terms', 'terms_updated']);
+            $fields = array_merge($fields, ['app_version', 'app_developer']);
         }
+        $setting = $request->only($fields);
         Setting::saveSetting($setting);
         return back()->with('info_message', 'Successfully updated');
     }

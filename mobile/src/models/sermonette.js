@@ -15,8 +15,8 @@ export class Sermonette extends Database {
                 cond = ` WHERE title LIKE ? `
                 args = [`%${keyword}%`]
             }
-            if (where == 'favorite') cond += `${cond ? ' AND' : ' WHERE'} favorite = 1`
-            else if (where == 'download') cond += `${cond ? ' AND' : ' WHERE'} download IS NOT NULL`
+            if (where == 'favourite') cond += `${cond ? ' AND' : ' WHERE'} favourite = 1`
+            else if (where == 'download') cond += `${cond ? ' AND' : ' WHERE'} downloaded IS NOT NULL`
             db.executeSql(
                 `SELECT * FROM ${this.table} ${cond}`,
                 args,

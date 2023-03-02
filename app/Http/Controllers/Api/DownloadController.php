@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Book;
-use App\Models\Coloring;
+use App\Models\Colouring;
 use App\Models\Curriculum;
 use App\Models\Sermonette;
 use App\Models\Setting;
@@ -63,12 +63,12 @@ class DownloadController extends Controller
         ]);
     }
 
-    public function coloring() {
-        $coloring = Coloring::select(['id', 'book_id', 'chapter', 'section', 'lesson', 'page', 'real_page'])
+    public function colouring() {
+        $colouring = Colouring::select(['id', 'book_id', 'chapter', 'section', 'lesson', 'page', 'real_page'])
             ->paginate(1000);
-        $updated_at = Setting::getSetting('coloring_update');
+        $updated_at = Setting::getSetting('colouring_update');
         return response()->json([
-            'coloring'   => $coloring,
+            'colouring'   => $colouring,
             'updated_at' => $updated_at,
         ]);
     }

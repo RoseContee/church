@@ -9,9 +9,10 @@ import SearchEmpty from '../components/search/Empty'
 import Player from '../components/media/Sermonette'
 import db from '../models/sermonette'
 import { searchString, isCloseToBottom } from '../libs/utils'
+import { isSM, isMD } from '../libs/constants'
 
-import videoIcon from '../assets/images/icons/header/video.png'
-import favoriteIcon from '../assets/images/icons/header/favorite.png'
+import sermonettesIcon from '../assets/images/icons/header/sermonettes.png'
+import favouriteIcon from '../assets/images/icons/header/favourite.png'
 import downloadIcon from '../assets/images/icons/header/download.png'
 
 import BootstrapStyleSheet from 'react-native-bootstrap-styles'
@@ -19,13 +20,13 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
 
-let sermonettes = [], searchedSermonettes = [], offset, limit = 10
+let sermonettes = [], searchedSermonettes = [], offset, limit = 10, playList = []
 
 export default ({ navigation, route }) => {
-    const favoritePage = route.name == 'FavoriteSermonettes',
+    const favouritePage = route.name == 'FavouriteSermonettes',
         downloadPage = route.name == 'DownloadSermonettes',
-        titleIcon = favoritePage ? favoriteIcon : downloadPage ? downloadIcon : videoIcon,
-        title = favoritePage ? 'FAVOURITES' : downloadPage ? 'DOWNLOADS' : 'SERMONETTES'
+        titleIcon = favouritePage ? favouriteIcon : downloadPage ? downloadIcon : sermonettesIcon,
+        title = favouritePage ? 'FAVOURITES' : downloadPage ? 'DOWNLOADS' : 'SERMONETTES'
     const [loading, setLoadingVal] = useState(true)
     const [keyword, setKeywordVal] = useState('')
     const [number, setNumberVal] = useState(0)
@@ -33,7 +34,7 @@ export default ({ navigation, route }) => {
     const [playingSermonette, setPlayingSermonetteVal] = useState(null)
 
     useEffect(() => {
-        db.search(null, favoritePage && 'favorite' || downloadPage && 'download').then(data => {
+        db.search(null, favouritePage && 'favourite' || downloadPage && 'download').then(data => {
             initSearchedResults(sermonettes = data)
             setLoadingVal(false)
         })
@@ -65,8 +66,12 @@ export default ({ navigation, route }) => {
     }
 
     const playSermonette = id => {
-        const index = results.findIndex(el => el.id == id)
-        setPlayingSermonetteVal(results[index])
+        let playingSermonette
+        playList = searchedSermonettes.filter(el => {
+            if (el.id == id) playingSermonette = el
+            return !!el.downloaded
+        })
+        setPlayingSermonetteVal(playingSermonette)
     }
 
     const closePlayScreen = () => {
@@ -77,26 +82,49 @@ export default ({ navigation, route }) => {
     return (
         <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={title}
             loading={loading} onScroll={onScroll}
+            hideSearchBox={!!playingSermonette || ((favouritePage || downloadPage) && !sermonettes.length)}
+            playingMedia={!!playingSermonette}
             onBack={() => playingSermonette ? closePlayScreen() : navigation.goBack()}
-            onSubmit={!favoritePage && !downloadPage && searchSermonette}
-            onChangeText={(favoritePage || downloadPage) && searchSermonette}
+            onSubmit={!favouritePage && !downloadPage && searchSermonette}
+            onChangeText={(favouritePage || downloadPage) && searchSermonette}
         >
             {
                 playingSermonette &&
-                <Player sermonette={playingSermonette} sermonettes={downloadPage ? searchedSermonettes : [playingSermonette]} />
+                <Player sermonette={playingSermonette} playList={playList} />
                 ||
                 <View>
                     {
-                        !favoritePage && !downloadPage &&
-                        <Text style={[s.h4, styles.fontGilroyExtraBold, s.textWhite, {marginBottom: -c.SPACERS[1]}]}>
+                        !favouritePage && !downloadPage &&
+                        <Text style={[
+                            styles.fontGilroyExtraBold, s.textWhite, {marginBottom: -c.SPACERS[1]},
+                            (
+                                isSM ? styles.fs14
+                                : isMD ? styles.fs17
+                                : styles.fs20
+                            )
+                        ]}>
                             { !keyword ? 'Available Sermonettes' : 'Search Results' }
                         </Text>
                         ||
-                        <View style={[s.flexRow, s.justifyContentBetween]}>
-                            <Text style={[s.h4, styles.fontGilroyExtraBold, s.textWhite, s.mb0]}>
-                                { favoritePage ? 'Favourite' : 'Downloaded' } Sermonettes
+                        <View style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter]}>
+                            <Text style={[
+                                styles.fontGilroyExtraBold, s.textWhite, s.mb0,
+                                (
+                                    isSM ? styles.fs14
+                                    : isMD ? styles.fs17
+                                    : styles.fs20
+                                )
+                            ]}>
+                                { favouritePage ? 'Favourite' : 'Downloaded' } Sermonettes
                             </Text>
-                            <Text style={[styles.fontGilroyExtraBold, s.small, styles.textActive]}>
+                            <Text style={[
+                                styles.fontGilroyExtraBold, styles.textActive,
+                                (
+                                    isSM ? styles.fs10
+                                    : isMD ? styles.fs12
+                                    : styles.fs14
+                                )
+                            ]}>
                                 ({ number })
                             </Text>
                         </View>

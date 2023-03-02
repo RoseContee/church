@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateColoringsTable extends Migration
+class CreateColouringsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreateColoringsTable extends Migration
      */
     public function up()
     {
-        Schema::create('colorings', function (Blueprint $table) {
+        Schema::create('colourings', function (Blueprint $table) {
             $table->id();
             $table->integer('book_id');
             $table->string('chapter')->nullable();
@@ -32,6 +32,6 @@ class CreateColoringsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('colorings');
+        Schema::dropIfExists('colourings');
     }
 }

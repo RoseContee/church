@@ -4,9 +4,9 @@ import {
 } from 'react-native'
 import Layouts from '../components/Layouts'
 import store from '../store'
-import { APP_VERSION, APP_DEVELOPER } from '../libs/constants'
+import { APP_VERSION, APP_DEVELOPER, isSM, isMD } from '../libs/constants'
 
-import titleIcon from '../assets/images/icons/header/song.png'
+import titleIcon from '../assets/images/icons/header/about.png'
 
 import BootstrapStyleSheet from 'react-native-bootstrap-styles'
 const bootstrapStyleSheet = new BootstrapStyleSheet()
@@ -36,32 +36,122 @@ export default ({ navigation, route }) => {
     }
 
     return (
-        <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={"ABOUT"}>
-            <Text style={[s.h5, styles.fontGilroyExtraBold, s.textWhite]}>VERSION</Text>
-            <Text style={[s.h5, styles.fontGilroyMedium, styles.textActive]}>{ version }</Text>
-            <Text style={[s.h5, styles.fontGilroyExtraBold, s.textWhite, s.mt3]}>LAST UPDATE</Text>
-            <Text style={[s.h5, styles.fontGilroyMedium, styles.textActive]}>{ updated }</Text>
-            <Text style={[s.h5, styles.fontGilroyExtraBold, s.textWhite, s.mt3]}>ABOUT</Text>
+        <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={'ABOUT'}>
+            <Text style={[
+                styles.fontGilroyExtraBold, s.textWhite,
+                (
+                    isSM ? styles.fs14
+                    : isMD ? styles.fs16
+                    : styles.fs18
+                )
+            ]}>
+                VERSION
+            </Text>
+            <Text style={[
+                styles.fontGilroyMedium, styles.textActive,
+                (
+                    isSM ? styles.fs14
+                    : isMD ? styles.fs16
+                    : styles.fs18
+                )
+            ]}>
+                { version }
+            </Text>
+            <Text style={[
+                styles.fontGilroyExtraBold, s.textWhite, s.mt3,
+                (
+                    isSM ? styles.fs14
+                    : isMD ? styles.fs16
+                    : styles.fs18
+                )
+            ]}>
+                LAST UPDATE
+            </Text>
+            <Text style={[
+                styles.fontGilroyMedium, styles.textActive,
+                (
+                    isSM ? styles.fs14
+                    : isMD ? styles.fs16
+                    : styles.fs18
+                )
+            ]}>
+                { updated }
+            </Text>
+            <Text style={[
+                styles.fontGilroyExtraBold, s.textWhite, s.mt3,
+                (
+                    isSM ? styles.fs14
+                    : isMD ? styles.fs16
+                    : styles.fs18
+                )
+            ]}>
+                ABOUT
+            </Text>
             {
                 about &&
                 about.split("\n").map((paragraph, index) => {
-                    return <Text key={index} style={[s.h5, styles.fontGilroyMedium, styles.textActive, s.mb2]}>
-                        { paragraph }
-                    </Text>
+                    return (
+                        <Text key={index}
+                            style={[
+                                styles.fontGilroyMedium, styles.textActive, s.mb2,
+                                (
+                                    isSM ? styles.fs14
+                                    : isMD ? styles.fs16
+                                    : styles.fs18
+                                )
+                            ]}
+                        >
+                            { paragraph }
+                        </Text>
+                    )
                 })
                 ||
-                <Text style={[s.h5, styles.fontGilroyMedium, styles.textActive, s.mb2]} />
+                <Text style={[
+                    styles.fontGilroyMedium, styles.textActive, s.mb2,
+                    (
+                        isSM ? styles.fs14
+                        : isMD ? styles.fs16
+                        : styles.fs18
+                    )
+                ]} />
             }
-            <Text style={[s.h5, styles.fontGilroyExtraBold, s.textWhite, s.mt1]}>ABOUT DEVELOPER</Text>
+            <Text style={[
+                styles.fontGilroyExtraBold, s.textWhite, s.mt1,
+                (
+                    isSM ? styles.fs14
+                    : isMD ? styles.fs16
+                    : styles.fs18
+                )
+            ]}>
+                ABOUT DEVELOPER
+            </Text>
             {
                 developer &&
                 developer.split("\n").map((item, index) => {
-                    return <Text key={index} style={[s.h5, styles.fontGilroyMedium, styles.textActive]}>
-                        { item }
-                    </Text>
+                    return (
+                        <Text key={index}
+                            style={[
+                                styles.fontGilroyMedium, styles.textActive,
+                                (
+                                    isSM ? styles.fs14
+                                    : isMD ? styles.fs16
+                                    : styles.fs18
+                                )
+                            ]}
+                        >
+                            { item }
+                        </Text>
+                    )
                 })
                 ||
-                <Text style={[s.h5, styles.fontGilroyMedium, styles.textActive]} />
+                <Text style={[
+                    styles.fontGilroyMedium, styles.textActive,
+                    (
+                        isSM ? styles.fs14
+                        : isMD ? styles.fs16
+                        : styles.fs18
+                    )
+                ]} />
             }
         </Layouts>
     )

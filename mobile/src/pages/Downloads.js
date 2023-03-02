@@ -10,9 +10,10 @@ import songDB from '../models/song'
 import videoDB from '../models/video'
 import sermonetteDB from '../models/sermonette'
 import download from '../libs/download'
+import { isSM, isMD } from '../libs/constants'
 
 import titleIcon from '../assets/images/icons/header/download.png'
-import booksIcon from '../assets/images/icons/main-menu/books.png'
+import sermonettesIcon from '../assets/images/icons/main-menu/sermonettes.png'
 import videosIcon from '../assets/images/icons/main-menu/videos.png'
 import songsIcon from '../assets/images/icons/main-menu/hymns-songs.png'
 
@@ -31,13 +32,13 @@ export default ({ navigation, route }) => {
     useFocusEffect(
         React.useCallback(() => {
             songDB.search(null, where).then(songs => {
-                setSongsVal(songs.filter(async song => await download.fileExists(song.download)).length)
+                setSongsVal(songs.filter(async song => await download.fileExists(song.downloaded)).length)
             })
             videoDB.search(null, where).then(videos => {
-                setVideosVal(videos.filter(async video => await download.fileExists(video.download)).length)
+                setVideosVal(videos.filter(async video => await download.fileExists(video.downloaded)).length)
             })
             sermonetteDB.search(null, where).then(sermonettes => {
-                setSermonettesVal(sermonettes.filter(async sermonette => await download.fileExists(sermonette.download)).length)
+                setSermonettesVal(sermonettes.filter(async sermonette => await download.fileExists(sermonette.downloaded)).length)
             })
         }, [])
     )
@@ -45,15 +46,18 @@ export default ({ navigation, route }) => {
     const openPage = page => navigation.navigate(page)
     
     return (
-        <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={"DOWNLOADS"}>
-            <View style={[s.flexRow, s.flexWrap, s.justifyContentCenter, portrait && s.mt3]}>
+        <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={'DOWNLOADS'}>
+            <View style={[
+                s.flexRow, s.flexWrap, s.justifyContentCenter,
+                portrait && !isSM && !isMD && s.mt3
+            ]}>
                 <MenuItem route={route.name} icon={songsIcon} text={'Songs'} number={songs}
                     onPress={() => openPage('DownloadSongs')}
                 />
                 <MenuItem route={route.name} icon={videosIcon} text={'Videos'} number={videos}
                     onPress={() => openPage('DownloadVideos')}
                 />
-                <MenuItem route={route.name} icon={booksIcon} text={'Sermonettes'} number={sermonettes}
+                <MenuItem route={route.name} icon={sermonettesIcon} text={'Sermonettes'} number={sermonettes}
                     onPress={() => openPage('DownloadSermonettes')}
                 />
             </View>

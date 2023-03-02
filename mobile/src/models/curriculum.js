@@ -41,9 +41,9 @@ export class Curriculum extends Database {
                 cond = ` WHERE (books.title LIKE ? OR chapter LIKE ? OR section LIKE ? OR lesson LIKE ?) `
                 args = [`%${keyword}%`, `%${keyword}%`, `%${keyword}%`, `%${keyword}%`]
             }
-            if (where == 'favorite') cond += `${cond ? ' AND' : ' WHERE'} ${this.table}.favorite = 1 `
+            if (where == 'favourite') cond += `${cond ? ' AND' : ' WHERE'} ${this.table}.favourite = 1 `
             db.executeSql(
-                `SELECT ${this.table}.*, books.category_id, books.title, books.link, books.download FROM ${this.table}
+                `SELECT ${this.table}.*, books.category_id, books.title, books.link, books.downloaded FROM ${this.table}
                     JOIN books ON ${this.table}.book_id = books.id ${cond}`,
                 args,
                 res => {

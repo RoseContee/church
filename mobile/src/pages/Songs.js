@@ -9,9 +9,10 @@ import SearchEmpty from '../components/search/Empty'
 import Player from '../components/media/Song'
 import db from '../models/song'
 import { searchString, isCloseToBottom } from '../libs/utils'
+import { isSM, isMD } from '../libs/constants'
 
-import songIcon from '../assets/images/icons/header/song.png'
-import favoriteIcon from '../assets/images/icons/header/favorite.png'
+import songsIcon from '../assets/images/icons/header/hymns-songs.png'
+import favouriteIcon from '../assets/images/icons/header/favourite.png'
 import downloadIcon from '../assets/images/icons/header/download.png'
 
 import BootstrapStyleSheet from 'react-native-bootstrap-styles'
@@ -19,13 +20,13 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
 
-let songs = [], searchedSongs = [], offset, limit = 10
+let songs = [], searchedSongs = [], offset, limit = 10, playList = []
 
 export default ({ navigation, route }) => {
-    const favoritePage = route.name == 'FavoriteSongs',
+    const favouritePage = route.name == 'FavouriteSongs',
         downloadPage = route.name == 'DownloadSongs',
-        titleIcon = favoritePage ? favoriteIcon : downloadPage ? downloadIcon : songIcon,
-        title = favoritePage ? 'FAVOURITES' : downloadPage ? 'DOWNLOADS' : 'SONGS'
+        titleIcon = favouritePage ? favouriteIcon : downloadPage ? downloadIcon : songsIcon,
+        title = favouritePage ? 'FAVOURITES' : downloadPage ? 'DOWNLOADS' : 'HYMNS & SONGS'
     const [loading, setLoadingVal] = useState(true)
     const [keyword, setKeywordVal] = useState('')
     const [number, setNumberVal] = useState(0)
@@ -33,7 +34,7 @@ export default ({ navigation, route }) => {
     const [playingSong, setPlayingSongVal] = useState(null)
 
     useEffect(() => {
-        db.search(null, favoritePage && 'favorite' || downloadPage && 'download').then(data => {
+        db.search(null, favouritePage && 'favourite' || downloadPage && 'download').then(data => {
             initSearchedResults(songs = data)
             setLoadingVal(false)
         })
@@ -67,8 +68,12 @@ export default ({ navigation, route }) => {
     }
 
     const playSong = id => {
-        const index = results.findIndex(el => el.id == id)
-        setPlayingSongVal(results[index])
+        let playingSong
+        playList = searchedSongs.filter(el => {
+            if (el.id == id) playingSong = el
+            return !!el.downloaded
+        })
+        setPlayingSongVal(playingSong)
     }
 
     const closePlayScreen = () => {
@@ -78,26 +83,49 @@ export default ({ navigation, route }) => {
     return (
         <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={title}
             loading={loading} onScroll={onScroll}
+            hideSearchBox={!!playingSong || ((favouritePage || downloadPage) && !songs.length)}
+            playingMedia={!!playingSong}
             onBack={() => playingSong ? closePlayScreen() : navigation.goBack()}
-            onSubmit={!favoritePage && !downloadPage && searchSong}
-            onChangeText={(favoritePage || downloadPage) && searchSong}
+            onSubmit={!favouritePage && !downloadPage && searchSong}
+            onChangeText={(favouritePage || downloadPage) && searchSong}
         >
             {
                 playingSong &&
-                <Player song={playingSong} songs={downloadPage ? searchedSongs : [playingSong]} />
+                <Player song={playingSong} playList={playList} />
                 ||
                 <View>
                     {
-                        !favoritePage && !downloadPage &&
-                        <Text style={[s.h4, styles.fontGilroyExtraBold, s.textWhite, {marginBottom: -c.SPACERS[1]}]}>
+                        !favouritePage && !downloadPage &&
+                        <Text style={[
+                            styles.fontGilroyExtraBold, s.textWhite, {marginBottom: -c.SPACERS[1]},
+                            (
+                                isSM ? styles.fs14
+                                : isMD ? styles.fs17
+                                : styles.fs20
+                            )
+                        ]}>
                             { !keyword ? 'Available Songs' : 'Search Results' }
                         </Text>
                         ||
-                        <View style={[s.flexRow, s.justifyContentBetween]}>
-                            <Text style={[s.h4, styles.fontGilroyExtraBold, s.textWhite, s.mb0]}>
-                                {favoritePage ? 'Favourite' : 'Downloaded'} Songs
+                        <View style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter]}>
+                            <Text style={[
+                                styles.fontGilroyExtraBold, s.textWhite, s.mb0,
+                                (
+                                    isSM ? styles.fs14
+                                    : isMD ? styles.fs17
+                                    : styles.fs20
+                                )
+                            ]}>
+                                {favouritePage ? 'Favourite' : 'Downloaded'} Songs
                             </Text>
-                            <Text style={[styles.fontGilroyExtraBold, s.small, styles.textActive]}>
+                            <Text style={[
+                                styles.fontGilroyExtraBold, styles.textActive,
+                                (
+                                    isSM ? styles.fs10
+                                    : isMD ? styles.fs12
+                                    : styles.fs14
+                                )
+                            ]}>
                                 ({ number })
                             </Text>
                         </View>

@@ -10,6 +10,7 @@ import Layouts from '../components/Layouts'
 import MenuItem from '../components/menu/MainMenu'
 import store from '../store'
 import download from '../libs/download'
+import { isSM, isMD } from '../libs/constants' 
 
 import logo from '../assets/images/logo/logo.png'
 import curriculumIcon from '../assets/images/icons/main-menu/curriculum.png'
@@ -18,7 +19,7 @@ import hymnsOfPraiseIcon from '../assets/images/icons/main-menu/hymns-of-praise.
 import contemporaryIcon from '../assets/images/icons/main-menu/contemporary.png'
 import churchAgapeIcon from '../assets/images/icons/main-menu/church-agape.png'
 import spiritualSubjectsIcon from '../assets/images/icons/main-menu/spiritual-subjects.png'
-import coloringIcon from '../assets/images/icons/main-menu/coloring.png'
+import colouringIcon from '../assets/images/icons/main-menu/colouring.png'
 import hymnsSongsIcon from '../assets/images/icons/main-menu/hymns-songs.png'
 import videosIcon from '../assets/images/icons/main-menu/videos.png'
 import sermonettesIcon from '../assets/images/icons/main-menu/sermonettes.png'
@@ -58,17 +59,37 @@ export default ({ navigation, route }) => {
     }
 
     const openPage = (page, category) => navigation.navigate(page, {category: category})
-
+console.log(vw100)
     return (
         <Layouts navigation={navigation} route={route.name} changeVersion={setVersionVal}>
             <View style={[
                 s.alignItemsCenter, s.mt1,
-                {paddingTop: (portrait ? c.SPACER * 2.5 + 35 : c.SPACERS[4])},
-                portrait && {marginBottom: c.SPACER * 3}
+                {
+                    paddingTop: c.SPACER * (
+                                    isSM ? (portrait ? 1 : .25)
+                                    : isMD ? (portrait ? 1.5 : .5)
+                                    : (portrait ? 2.5 : 1.5)
+                                ) + (
+                                    isSM ? 20
+                                    : isMD ? 27
+                                    : 35
+                                ),
+                    marginBottom: isSM ? c.SPACERS[1]
+                                : isMD ? c.SPACERS[2]
+                                : c.SPACERS[3]
+                }
             ]}>
-                <ScalableImage source={logo} width={portrait ? 200 : 120} />
+                <ScalableImage source={logo}
+                    width={
+                        isSM ? (portrait ? 140 : 80)
+                        : isMD ? (portrait ? 170 : 100)
+                        : (portrait ? 200 : 120)
+                    }
+                />
             </View>
-            <View style={[s.flexRow, s.flexWrap, s.justifyContentCenter, !portrait && s.px5]}>
+            <View style={[
+                s.flexRow, s.flexWrap, s.justifyContentCenter,
+            ]}>
                 <MenuItem route={route.name} icon={curriculumIcon} text={'Curriculum'}
                     onPress={() => openPage('Book', 1)}
                 />
@@ -87,8 +108,8 @@ export default ({ navigation, route }) => {
                 <MenuItem route={route.name} icon={spiritualSubjectsIcon} text={'Spiritual Subjects'}
                     onPress={() => openPage('Book', 6)}
                 />
-                <MenuItem route={route.name} icon={coloringIcon} text={'Coloring'}
-                    onPress={() => openPage('Coloring')}
+                <MenuItem route={route.name} icon={colouringIcon} text={'Colouring'}
+                    onPress={() => openPage('Colouring')}
                 />
                 <MenuItem route={route.name} icon={hymnsSongsIcon} text={'Hymns & Songs'}
                     onPress={() => openPage('Songs')}
@@ -100,9 +121,16 @@ export default ({ navigation, route }) => {
                     onPress={() => openPage('Sermonettes')}
                 />
             </View>
-            <View style={portrait ? [s.mt5, s.mb4] : [s.mt4, s.mb3]}>
-                <Text style={[styles.copyright]}>{ version }</Text>
-                <Text style={[styles.copyright]}>© { new Date().getFullYear() } Coptic SSC. All Rights Reserved.</Text>
+            <View style={[
+                isSM || isMD ? [s.mt3, s.mb2]
+                : (portrait ? [s.mt5, s.mb4] : [s.mt4, s.mb3])
+            ]}>
+                <Text style={[styles.copyright]}>
+                    { version }
+                </Text>
+                <Text style={[styles.copyright]}>
+                    © { new Date().getFullYear() } Coptic SSC. All Rights Reserved.
+                </Text>
             </View>
         </Layouts>
     )

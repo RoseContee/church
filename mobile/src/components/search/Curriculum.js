@@ -10,10 +10,11 @@ import ScalableImage from 'react-native-scalable-image'
 import Hr from '../Hr'
 import db from '../../models/curriculum'
 import { open_tag, close_tag } from '../../libs/utils'
+import { isSM, isMD } from '../../libs/constants'
 
 import openIcon from '../../assets/images/icons/curriculum2.png'
-import favoriteIcon from '../../assets/images/icons/favorite.png'
-import favoritedIcon from '../../assets/images/icons/favorite3.png'
+import favouriteIcon from '../../assets/images/icons/favourite.png'
+import favouritedIcon from '../../assets/images/icons/favourite3.png'
 import trashIcon from '../../assets/images/icons/trash.png'
 
 import BootstrapStyleSheet from 'react-native-bootstrap-styles'
@@ -23,24 +24,24 @@ import styles from '../../libs/styles'
 
 export default ({ navigation, route, curriculum, book, deleteBook }) => {
     const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
-    const favoritePage = route && route.indexOf('Favorite') === 0
-    const [favorite, setFavoriteVal] = useState(!!curriculum.favorite)
+    const favouritePage = route && route.indexOf('Favourite') === 0
+    const [favourite, setFavouriteVal] = useState(!!curriculum.favourite)
 
     const openBook = () => {
         navigation.navigate('ViewBook', {
-            path: book.download,
+            path: book.downloaded,
             page: curriculum.page,
             url: book.link
         })
     }
 
-    const toggleFavorite = () => {
-        db.update({id: curriculum.id}, {favorite: favorite ? 0 : 1})
-            .then(() => setFavoriteVal(!favorite))
+    const toggleFavourite = () => {
+        db.update({id: curriculum.id}, {favourite: favourite ? 0 : 1})
+            .then(() => setFavouriteVal(!favourite))
     }
 
     const removeBook = () => {
-        db.update({id: curriculum.id}, {favorite: 0})
+        db.update({id: curriculum.id}, {favourite: 0})
             .then(() => deleteBook(curriculum.id))
     }
 
@@ -59,28 +60,61 @@ export default ({ navigation, route, curriculum, book, deleteBook }) => {
         return <Text>{ word }{ formatParagraph(paragraph) }</Text>
     }
 
+    let titleWidth = vw100 - (
+                        isSM ? (portrait ? c.SPACERS[2] : c.SPACERS[3])
+                        : isMD ? (portrait ? c.SPACERS[3] : c.SPACERS[4])
+                        : (portrait ? c.SPACERS[4] : c.SPACERS[5])
+                    ) * 2 - (
+                        isSM ? 40 + c.SPACERS[1]
+                        : isMD ? 54 + c.SPACERS[1]
+                        : 70 + c.SPACERS[2]
+                    )
+
     return (
         <View>
-            <Hr />
+            <Hr style={[isSM && s.my2]} />
             <View style={[s.flexRow, s.justifyContentBetween, s.mb1]}>
-                <Text style={[
-                    s.h5, styles.fontGilroyExtraBold, styles.textActive, s.mb0,
-                    {width: vw100 - 70 - c.SPACERS[2] - (portrait ? c.SPACERS[4] : c.SPACERS[5]) * 2}
-                ]} onPress={openBook}>
-                    { (book.category_id == 1 || favoritePage) ? book.title : curriculum.chapter }
+                <Text
+                    style={[
+                        s.h5, styles.fontGilroyExtraBold, styles.textActive, s.mb0,
+                        {width: titleWidth}
+                    ]}
+                    onPress={openBook}
+                >
+                    { (book.category_id == 1 || favouritePage) ? book.title : curriculum.chapter }
                 </Text>
                 <View style={[s.flexRow]}>
-                    <ScalableImage source={openIcon} height={35} style={[s.mr2]}
+                    <ScalableImage source={openIcon}
+                        style={[isSM || isMD ? s.mr1 : s.mr2]}
+                        height={
+                            isSM ? 20
+                            : isMD ? 27
+                            : 35
+                        }
                         onPress={openBook}
                     />
                     {
-                        favoritePage &&
-                        <ScalableImage source={trashIcon} height={35}
+                        favouritePage &&
+                        <ScalableImage source={trashIcon}
+                            height={
+                                isSM ? 20
+                                : isMD ? 27
+                                : 35
+                            }
                             onPress={removeBook}
                         />
                         ||
-                        <TouchableOpacity onPress={toggleFavorite}>
-                            <Image source={favorite ? favoritedIcon : favoriteIcon} style={{width: 35, height: 35}} />
+                        <TouchableOpacity onPress={toggleFavourite}>
+                            <Image source={favourite ? favouritedIcon : favouriteIcon}
+                                style={{
+                                    width: isSM ? 20
+                                        : isMD ? 27
+                                        : 35,
+                                    height: isSM ? 20
+                                        : isMD ? 27
+                                        : 35
+                                }}
+                            />
                         </TouchableOpacity>
                     }
                 </View>
@@ -103,7 +137,7 @@ export default ({ navigation, route, curriculum, book, deleteBook }) => {
                 ||
                 <View>
                     {
-                        favoritePage &&
+                        favouritePage &&
                         <Text style={[s.h6, styles.fontGilroySemiBold, s.textWhite, s.mb3]}>
                             { curriculum.chapter }
                         </Text>
