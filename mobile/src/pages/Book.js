@@ -191,7 +191,7 @@ export default ({ navigation, route }) => {
                     ]}>
                         Open Index Year On
                     </Text>
-                    <View style={[s.flexRow, s.flexWrap]}>
+                    <View style={[s.flexRow, s.flexWrap, s.alignItemsCenter]}>
                         <View style={[
                             s.flexRow, s.alignItemsCenter,
                             portrait ? s.mr1 : s.mr2,

@@ -8,6 +8,7 @@ import SearchResultItem from '../components/search/Video'
 import SearchEmpty from '../components/search/Empty'
 import Player from '../components/media/Video'
 import db from '../models/video'
+import download from '../libs/download'
 import { searchString, isCloseToBottom } from '../libs/utils'
 import { isSM, isMD } from '../libs/constants'
 
@@ -69,9 +70,9 @@ export default ({ navigation, route }) => {
 
     const playVideo = id => {
         let playingVideo
-        playList = searchedVideos.filter(el => {
+        playList = searchedVideos.filter(async el => {
             if (el.id == id) playingVideo = el
-            return !!el.downloaded
+            return await download.fileExists(el.downloaded)
         })
         setPlayingVideoVal(playingVideo)
     }

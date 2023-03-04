@@ -8,6 +8,7 @@ import SearchResultItem from '../components/search/Sermonette'
 import SearchEmpty from '../components/search/Empty'
 import Player from '../components/media/Sermonette'
 import db from '../models/sermonette'
+import download from '../libs/download'
 import { searchString, isCloseToBottom } from '../libs/utils'
 import { isSM, isMD } from '../libs/constants'
 
@@ -67,9 +68,9 @@ export default ({ navigation, route }) => {
 
     const playSermonette = id => {
         let playingSermonette
-        playList = searchedSermonettes.filter(el => {
+        playList = searchedSermonettes.filter(async el => {
             if (el.id == id) playingSermonette = el
-            return !!el.downloaded
+            return await download.fileExists(el.downloaded)
         })
         setPlayingSermonetteVal(playingSermonette)
     }

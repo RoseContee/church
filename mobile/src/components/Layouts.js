@@ -94,22 +94,30 @@ export default ({
         else navigation.navigate(page)
     }
 
-    let titleWidth = 0
+    let titleWidth = 0, halfWidth = 0
     if (!homePage) {
-        titleWidth = vw100
-                        - (
-                            isSM ? (portrait ? c.SPACERS[2] : c.SPACERS[3])
-                            : isMD ? (portrait ? c.SPACERS[3] : c.SPACERS[4])
-                            : (portrait ? c.SPACERS[4] : c.SPACERS[5])
-                        ) * 2
-                        - (isSM ? 20 : 26)
-        if (title === 'CURRICULUM') {
-            titleWidth -= c.SPACERS[1]
-                            + (
-                                isSM ? (20 + c.SPACERS[1] + 20)
-                                : isMD ? (27 + c.SPACERS[1] + 27)
-                                : (35 + c.SPACERS[2] + 35)
-                            )
+        if (portrait) {
+            titleWidth = vw100
+                            - (
+                                isSM ? (portrait ? c.SPACERS[2] : c.SPACERS[3])
+                                : isMD ? (portrait ? c.SPACERS[3] : c.SPACERS[4])
+                                : (portrait ? c.SPACERS[4] : c.SPACERS[5])
+                            ) * 2
+                            - c.SPACERS[1] - (isSM ? 20 : 26)
+            if (title === 'CURRICULUM') {
+                titleWidth -= c.SPACERS[1]
+                                + (
+                                    isSM ? (20 + c.SPACERS[1] + 20)
+                                    : isMD ? (27 + c.SPACERS[1] + 27)
+                                    : (35 + c.SPACERS[2] + 35)
+                                )
+            }
+        } else {
+            halfWidth = vw100 / 2 - (
+                                isSM ? (portrait ? c.SPACERS[2] : c.SPACERS[3])
+                                : isMD ? (portrait ? c.SPACERS[3] : c.SPACERS[4])
+                                : (portrait ? c.SPACERS[4] : c.SPACERS[5])
+                            ) - c.SPACERS[1]// * 2
         }
     }
 
@@ -137,8 +145,7 @@ export default ({
                             width: vw100,
                             paddingTop: c.SPACER * (
                                             isSM ? (portrait ? 1 : .25)
-                                            : isMD ? (portrait ? 1.5 : .5)
-                                            : (portrait ? 2.5 : 1.5)
+                                            : (portrait ? 1.5 : .5)
                                         )
                         },
                         (
@@ -177,9 +184,9 @@ export default ({
                                 {
                                     top: -1,
                                     width: vw100,
-                                    height: isSM ? (portrait ? c.SPACER * 1 + 41 : c.SPACER * .25 + 30) + 20 + (portrait ? 35 : 10)
-                                            : isMD ? (portrait ? c.SPACER * 1.5 + 50 : c.SPACER * .5 + 35) + 27 + (portrait ? 40 : 15)
-                                            : ((portrait ? c.SPACER * 2.5 + 75 : c.SPACER * 1.5 + 40) + 35 + c.SPACER * (portrait ? 1.2 : -2) + 40)
+                                    height: isSM ? (portrait ? c.SPACER * 1 + 41 + 20 + 35 : c.SPACER * .25 + 33 + 30)
+                                            : isMD ? (portrait ? c.SPACER * 1.5 + 50 + 27 + 40 : c.SPACER * .5 + 33 + 35)
+                                            : (portrait ? c.SPACER * 1.5 + 70 + 35 + 60 : c.SPACER * .5 + 55 + 50)
                                 }
                             ]}>
                                 <Image source={portrait ? backgroundPortraitHeader : backgroundLandscapeHeader}
@@ -191,14 +198,14 @@ export default ({
                             !homePage &&
                             <View style={[
                                 {
-                                    height: isSM ? (portrait ? 41 : 30)
-                                            : isMD ? (portrait ? 50 : 35)
-                                            : (portrait ? 75 : 40)
+                                    height: isSM ? (portrait ? 41 : 33)
+                                            : isMD ? (portrait ? 50 : 33)
+                                            : (portrait ? 70 : 55)
                                 }
                             ]}>
                                 <View style={[
                                     styles.logo,
-                                    {top: c.SPACER * (isSM || isMD ? (portrait ? -.5 : 0) : -.5)}
+                                    {top: c.SPACER * (isSM || isMD ? (portrait ? -.5 : 0) : -.25)}
                                 ]}>
                                     <ScalableImage source={logo}
                                         width={
@@ -292,7 +299,7 @@ export default ({
                             </View>
                         }
                         {
-                            !homePage && !playingMedia &&
+                            !homePage && !playingMedia && portrait &&
                             <View style={[
                                 s.flexRow, s.alignItemsCenter,
                                 route !== 'ViewBook' ? s.justifyContentBetween : s.justifyContentEnd,
@@ -321,7 +328,7 @@ export default ({
                                     </View>
                                 }
                                 {
-                                    title === 'CURRICULUM' && portrait &&
+                                    title === 'CURRICULUM' &&
                                     <View style={[s.flexRow, s.alignItemsCenter]}>
                                         <TouchableOpacity onPress={() => openCurriculumPage('list')}>
                                             <Image source={curriculum === 'list' ? bookActiveIcon : bookIcon}
@@ -355,7 +362,7 @@ export default ({
                                     </View>
                                 }
                                 {
-                                    route === 'ViewBook' && portrait &&
+                                    route === 'ViewBook' &&
                                     <ScalableImage source={browserIcon}
                                         height={
                                             isSM ? 20
@@ -370,21 +377,70 @@ export default ({
                         {
                             !homePage && !playingMedia && route != 'ViewBook' &&
                             <View style={[
-                                s.flexRow, s.alignItemsCenter,
+                                s.flexRow,
+                                portrait && s.alignItemsCenter,
                                 {
-                                    height: isSM ? (portrait ? 40 : 30)
-                                            : isMD ? (portrait ? 49 : 40)
-                                            : 49
-                                },
-                                !portrait && {
-                                    marginLeft: 'auto',
-                                    width: vw100 / 2 - c.SPACER * 3,
-                                    marginTop: c.SPACER * (isSM || isMD ? -1.25 : 0)
+                                    height: isSM ? (portrait ? 40 : 35)
+                                            : isMD ? (portrait ? 49 : 42)
+                                            : (portrait ? 70 : 60)
                                 }
                             ]}>
                                 {
+                                    !portrait &&
+                                    <View style={[{width: halfWidth}, s.mr1]}>
+                                        <View style={[
+                                            s.flexRow, s.alignItemsCenter,
+                                            {
+                                                marginTop: isSM ? -c.SPACERS[1]
+                                                            : isMD ? -c.SPACERS[2]
+                                                            : -c.SPACERS[3]
+                                            }
+                                        ]}>
+                                            <ScalableImage source={titleIcon}
+                                                height={
+                                                    isSM ? 15
+                                                    : isMD ? 16
+                                                    : 27
+                                                }
+                                            />
+                                            <Text style={[
+                                                styles.headerTitle, s.ml1,
+                                                (
+                                                    isSM ? styles.fs18
+                                                    : isMD ? styles.fs21
+                                                    : styles.fs33
+                                                ),
+                                                {
+                                                    width: halfWidth
+                                                            - (
+                                                                isSM ? 15
+                                                                : isMD ? 16
+                                                                : 27
+                                                            )
+                                                            - c.SPACERS[1]
+                                                }
+                                            ]}>
+                                                { title }
+                                            </Text>
+                                        </View>
+                                    </View>
+                                }
+                                {
                                     !['Downloads', 'Favourites', 'ViewBook', 'About', 'Terms', 'Privacy'].includes(route) && !hideSearchBox &&
-                                    <View style={[s.w100]}>
+                                    <View style={[
+                                        (
+                                            portrait ? s.w100
+                                            : [
+                                                s.ml1,
+                                                {
+                                                    width: halfWidth,
+                                                    marginTop: isSM ? 5
+                                                                : isMD ? 5
+                                                                : 10
+                                                }
+                                            ]
+                                        )
+                                    ]}>
                                         <TextInput
                                             style={[
                                                 styles.fontGilroyMedium, styles.textBlack, s.bgWhite, styles.br30, s.pr3,
@@ -439,18 +495,12 @@ export default ({
                             route == 'ViewBook' && s.mt1
                         ]}
                     >
-                        {/* {
-                            !['Downloads', 'Favourites', 'ViewBook', 'About', 'Terms', 'Privacy'].includes(route) &&
-                            <View style={{
-                                marginTop: c.SPACER * (isSM ? (portrait ? .5 : .25) : (portrait ? 1.25 : .5))
-                            }} />
-                        } */}
                         { children }
                     </ScrollView>
 
                     { /* Bottom Menu Start */ }
                     {
-                        !homePage && !playingMedia &&
+                        !homePage && (!playingMedia || (!isSM && !isMD && portrait)) &&
                         <BottombarMenu version={version} onPress={openPage} />
                     }
                     { /* Bottom Menu End */ }

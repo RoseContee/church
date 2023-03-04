@@ -9,6 +9,7 @@ import {
 } from 'react-native'
 import SoundPlayer from 'react-native-video'
 import ScalableImage from 'react-native-scalable-image'
+import Playbar from './Playbar'
 import { isSM, isMD } from '../../libs/constants'
 
 import playBackground from '../../assets/images/icons/audio/background.png'
@@ -175,16 +176,16 @@ export default ({ song, playList }) => {
                     ]}>
                         { playingSong.title }
                     </Text>
-                    <View style={[{height: 10, width: '100%', paddingLeft: 10}]}>
+                    {/* <View style={[{height: 10, width: '100%', paddingLeft: 10}]}
+                        onTouchEnd={seekTime}
+                    >
                         <View style={[styles.songPlaySlider]}
                             onLayout={e => setTimeLengthVal(e.nativeEvent.layout.width)}
-                            onTouchEnd={seekTime}
                         />
-                        <View style={[styles.songPlayProgressSlider, {width: `${currentPosition}%`}]}
-                            onTouchEnd={seekTime}
-                        />
+                        <View style={[styles.songPlayProgressSlider, {width: `${currentPosition}%`}]}/>
                         <View style={[styles.songPlayProgress, {left: `${currentPosition}%`}]} />
-                    </View>
+                    </View> */}
+                    <Playbar />
                     <View style={[
                         s.flexRow, s.justifyContentCenter, s.alignItemsCenter,
                         isSM ? s.mt1 : s.mt3

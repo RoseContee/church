@@ -31,7 +31,7 @@ export default ({ route, icon, text, number, onPress }) => {
                         isSM ? (portrait ? c.SPACERS[2] : c.SPACERS[3])
                         : isMD ? (portrait ? c.SPACERS[3] : c.SPACERS[4])
                         : (portrait ? c.SPACERS[4] : c.SPACERS[5])
-                    ) * 2 + c.SPACERS[3] * 2
+                    ) * 2 + (isSM || isMD ? c.SPACERS[3] * 2 : 0)
 
     return (
         <TouchableOpacity onPress={onPress}

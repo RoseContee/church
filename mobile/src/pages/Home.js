@@ -59,7 +59,7 @@ export default ({ navigation, route }) => {
     }
 
     const openPage = (page, category) => navigation.navigate(page, {category: category})
-console.log(vw100)
+
     return (
         <Layouts navigation={navigation} route={route.name} changeVersion={setVersionVal}>
             <View style={[
