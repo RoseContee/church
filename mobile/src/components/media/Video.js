@@ -1,11 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react'
 import {
     Platform,
+    useWindowDimensions,
     View,
     Text
 } from 'react-native'
 import VideoPlayer from 'react-native-video'
 import ScalableImage from 'react-native-scalable-image'
+import Playbar from './Playbar'
 import { timeFormat } from '../../libs/utils'
 import { isSM, isMD } from '../../libs/constants'
 
@@ -21,18 +23,17 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
-let stopEvent, preventSeeking = false
+let stopEvent, preventSeeking = false, duration = 0
 
-export default ({ video, playList }) => {
-    const playerRef = useRef()
+export default ({ video, playList, isSermonette = false }) => {
+    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
+        playerRef = useRef()
     const [playingVideo, setPlayingVideoVal] = useState(video)
     const [pause, setPauseVal] = useState(1) //0 - playing, 1 - paused, 2 -stopped
     const [muted, setMutedVal] = useState(false)
     const [currentTime, setCurrentTimeVal] = useState(0)
-    const [duration, setDurationVal] = useState(0)
     const [playablePosition, setPlayablePositionVal] = useState(0)
     const [currentPosition, setCurrentPositionVal] = useState(0)
-    const [timeLength, setTimeLengthVal] = useState(0)
 
     useEffect(() => setPauseVal(0), [playingVideo])
 
@@ -45,16 +46,15 @@ export default ({ video, playList }) => {
     }, [pause])
 
     const onLoad = e => {
+        duration = e.duration
         setCurrentTimeVal(e.currentPosition)
-        setDurationVal(e.duration)
     }
 
     const onProgress = e => {
         if (preventSeeking) return
-        setPlayablePositionVal(e.playableDuration / e.seekableDuration * 100)
-        setCurrentPositionVal(e.currentTime / e.seekableDuration * 100)
+        setPlayablePositionVal(e.playableDuration / e.seekableDuration)
+        setCurrentPositionVal(e.currentTime / e.seekableDuration)
         setCurrentTimeVal(e.currentTime)
-        setDurationVal(e.seekableDuration)
     }
 
     const onSeek = e => {
@@ -75,11 +75,9 @@ export default ({ video, playList }) => {
         setCurrentTimeVal(0)
     }
 
-    const seekTime = e => {
-        if (timeLength === undefined) return
+    const seekTime = pos => {
         preventSeeking = true
-        const pos = e.nativeEvent.locationX / timeLength
-        setCurrentPositionVal(pos * 100)
+        setCurrentPositionVal(pos)
         playerRef.current.seek(pos * duration)
         setCurrentTimeVal(pos * duration)
     }
@@ -137,16 +135,12 @@ export default ({ video, playList }) => {
                     onSeek={onSeek}
                     onEnd={onEnd}
                 />
-                <View style={[{height: 10}]}>
-                    <View style={[styles.videoPlaySlider]}
-                        onLayout={e => setTimeLengthVal(e.nativeEvent.layout.width)}
-                        onTouchEnd={seekTime}
-                    />
-                    <View style={[styles.videoPlayProgressSlider, {width: `${playablePosition}%`}]}
-                        onTouchEnd={seekTime}
-                    />
-                    <View style={[styles.videoPlayProgress, {left: `${currentPosition}%`}]} />
-                </View>
+                <Playbar maximumTrackTintColor="#a6aaad" minimumTrackTintColor="red"
+                    trackStyle={{height: 2, borderRadius: 0}}
+                    thumbStyle={{width: 3, height: 10, borderRadius: 0}}
+                    video={true} playablePosition={playablePosition}
+                    value={currentPosition} onChange={seekTime}
+                />
             </View>
             <View style={[s.flexRow, s.justifyContentBetween, s.p3, s.pt0, styles.bgBlack]}>
                 <View style={[s.flexRow, s.alignItemsCenter]}>
@@ -182,11 +176,11 @@ export default ({ video, playList }) => {
                     {
                         playList.length > 1 &&
                         <ScalableImage source={nextIcon}
-                        height={
-                            isSM ? 10
-                            : isMD ? 15
-                            : 20
-                        }
+                            height={
+                                isSM ? 10
+                                : isMD ? 15
+                                : 20
+                            }
                             style={isSM || isMD ? s.ml2 : s.ml3}
                             onPress={nextVideo}
                         />
@@ -194,11 +188,11 @@ export default ({ video, playList }) => {
                 </View>
                 <View style={[s.flexRow, s.alignItemsCenter]}>
                     <ScalableImage source={muted ? volumnMuteIcon : volumnMaxIcon}
-                            height={
-                                isSM ? 10
-                                : isMD ? 15
-                                : 20
-                            }
+                        height={
+                            isSM ? 10
+                            : isMD ? 15
+                            : 20
+                        }
                         onPress={() => setMutedVal(!muted)}
                     />
                     <Text style={[
@@ -213,63 +207,93 @@ export default ({ video, playList }) => {
                     </Text>
                 </View>
             </View>
-            <Text style={[
-                styles.fontGilroySemiBold, s.textWhite,
-                isSM || isMD ? s.mt2 : s.mt3,
-                (
-                    isSM ? styles.fs20
-                    : isMD ? styles.fs24
-                    : styles.fs28
-                )
-            ]}>
-                { playingVideo.title }
-            </Text>
-            <View style={[s.flexRow, s.justifyContentBetween]}>
-                <View style={[s.col6, s.pl0, s.pr1]}>
-                    <Text style={[
-                        styles.fontGilroyExtraBold, styles.textActive, s.mb0,
-                        (
-                            isSM ? styles.fs12
-                            : isMD ? styles.fs13
-                            : styles.fs14
-                        )
-                    ]}>
-                        { playingVideo.lesson }
-                    </Text>
-                    <Text style={[
-                        styles.fontGilroySemiBold, s.textWhite,
-                        (
-                            isSM ? styles.fs12
-                            : isMD ? styles.fs13
-                            : styles.fs14
-                        )
-                    ]}>
-                        { playingVideo.book }
-                    </Text>
+            {
+                isSermonette &&
+                <Text style={[
+                    styles.fontGilroySemiBold, s.textWhite,
+                    portrait || !isSM ? s.mt3 : s.mt2,
+                    (
+                        isSM ? styles.fs16
+                        : isMD ? styles.fs20
+                        : styles.fs24
+                    )
+                ]}>
+                    { playingVideo.title }
+                </Text>
+                ||
+                <Text style={[
+                    styles.fontGilroySemiBold, s.textWhite,
+                    isSM || isMD ? s.mt2 : s.mt3,
+                    (
+                        isSM ? styles.fs20
+                        : isMD ? styles.fs24
+                        : styles.fs28
+                    )
+                ]}>
+                    { playingVideo.title }
+                </Text>
+            }
+            {
+                isSermonette &&
+                <Text style={[
+                    s.textWhite, styles.fontGilroySemiBold,
+                    portrait || !isSM ? s.mt4 : s.mt2,
+                    (
+                        isSM ? styles.fs12
+                        : isMD ? styles.fs13
+                        : styles.fs14
+                    )
+                ]}>
+                    { playingVideo.created_at }
+                </Text>
+                ||
+                <View style={[s.flexRow, s.justifyContentBetween]}>
+                    <View style={[s.col6, s.pl0, s.pr1]}>
+                        <Text style={[
+                            styles.fontGilroyExtraBold, styles.textActive, s.mb0,
+                            (
+                                isSM ? styles.fs12
+                                : isMD ? styles.fs13
+                                : styles.fs14
+                            )
+                        ]}>
+                            { playingVideo.lesson }
+                        </Text>
+                        <Text style={[
+                            styles.fontGilroySemiBold, s.textWhite,
+                            (
+                                isSM ? styles.fs12
+                                : isMD ? styles.fs13
+                                : styles.fs14
+                            )
+                        ]}>
+                            { playingVideo.book }
+                        </Text>
+                    </View>
+                    <View style={[s.col4, s.pl0, s.pr0]}>
+                        <Text style={[
+                            styles.fontGilroySemiBold, s.textWhite,
+                            (
+                                isSM ? styles.fs12
+                                : isMD ? styles.fs13
+                                : styles.fs14
+                            )
+                        ]}>
+                            { playingVideo.chapter }
+                        </Text>
+                        <Text style={[
+                            styles.fontGilroySemiBold, s.textWhite,
+                            (
+                                isSM ? styles.fs12
+                                : isMD ? styles.fs13
+                                : styles.fs14
+                            )
+                        ]}>
+                            { playingVideo.section }
+                        </Text>
+                    </View>
                 </View>
-                <View style={[s.col4, s.pl0, s.pr0]}>
-                    <Text style={[
-                        styles.fontGilroySemiBold, s.textWhite,
-                        (
-                            isSM ? styles.fs12
-                            : isMD ? styles.fs13
-                            : styles.fs14
-                        )
-                    ]}>
-                        { playingVideo.chapter }
-                    </Text>
-                    <Text style={[
-                        styles.fontGilroySemiBold, s.textWhite,
-                        (
-                            isSM ? styles.fs12
-                            : isMD ? styles.fs13
-                            : styles.fs14
-                        )
-                    ]}>
-                        { playingVideo.section }
-                    </Text>
-                </View>
-            </View>
+            }
         </View>
     )
 }

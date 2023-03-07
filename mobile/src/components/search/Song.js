@@ -6,8 +6,11 @@ import {
     Image,
     Linking
 } from 'react-native'
+import { useNetInfo } from '@react-native-community/netinfo'
+import { useConfirm } from 'react-native-confirm-dialog'
 import ScalableImage from 'react-native-scalable-image'
 import Hr from '../Hr'
+import Button from '../Button'
 import store from '../../store'
 import db from '../../models/song'
 import download from '../../libs/download'
@@ -27,8 +30,10 @@ const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
 export default ({ navigation, route, song, deleteSong, onPlay }) => {
-    const favouritePage = route && route.indexOf('Favourite') === 0
-    const downloadPage = route && route.indexOf('Download') === 0
+    const favouritePage = route && route.indexOf('Favourite') === 0,
+        downloadPage = route && route.indexOf('Download') === 0,
+        netInfo = useNetInfo(),
+        confirm = useConfirm()
     const [downloading, setDownloadingVal] = useState(false)
     const [downloadingProgress, setDownloadingProgressVal] = useState(0)
     const [downloaded, setDownloadedVal] = useState(false)
@@ -36,20 +41,60 @@ export default ({ navigation, route, song, deleteSong, onPlay }) => {
 
     useEffect(() => {
         download.fileExists(song.downloaded).then(exist => setDownloadedVal(exist))
+
+        const unsubscribe = store.subscribe(() => {
+            const songs = store.getState().song,
+                s = songs.find(el => el.id == song.id)
+            if (s && s.downloading) {
+                if (s.progress == 100) {
+                    setDownloadedVal(true)
+                } else {
+                    setDownloadingVal(true)
+                    setDownloadingProgressVal(s.progress)
+                }
+            }
+        })
+
+        return () => {
+            setDownloadingVal(false)
+            setDownloadingProgressVal(0)
+            unsubscribe()
+        }
     }, [])
 
-    store.subscribe(() => {
-        const songs = store.getState().song,
-            s = songs.find(el => el.id == song.id)
-        if (s && s.downloading) {
-            if (s.progress == 100) {
-                setDownloadedVal(true)
-            } else {
-                setDownloadingVal(true)
-                setDownloadingProgressVal(s.progress)
-            }
+    const confirmDownload = () => {
+        if (netInfo.type != 'wifi' || !netInfo.isConnected || !netInfo.isInternetReachable) {
+            confirm({
+                title: 'ALERT!',
+                titleStyle: {textAlign: 'center'},
+                body: 'You are about to download a large file - Please connect to WiFi on your device.',
+                bodyStyle: {textAlign: 'center'},
+                actions: dismiss => (
+                    <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentCenter]}>
+                        <Button key={0} title="Proceed" active={true} onPress={() => {confirmLargeFile(); dismiss()}} />
+                        <Button key={1} title="Cancel" style={[s.ml3]} onPress={dismiss} />
+                    </View>
+                )
+            })
+            return
         }
-    })
+        confirmLargeFile()
+    }
+
+    const confirmLargeFile = () => {
+        confirm({
+            title: 'ALERT!',
+            titleStyle: {textAlign: 'center'},
+            body: 'You are about to download a large file that will take a large space on your device',
+            bodyStyle: {textAlign: 'center'},
+            actions: dismiss => (
+                <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentCenter]}>
+                    <Button key={0} title="Proceed" active={true} onPress={() => {startDownload(); dismiss()}} />
+                    <Button key={1} title="Cancel" style={[s.ml3]} onPress={dismiss} />
+                </View>
+            )
+        })
+    }
 
     const startDownload = () => {
         setDownloadingVal(true)
@@ -78,9 +123,11 @@ export default ({ navigation, route, song, deleteSong, onPlay }) => {
                 download.deleteDownload(path)
                 return resetDownloading()
             }
-            db.update({id: song.id}, {downloaded: path})
+            db.update({id: song.id}, {downloaded: path, favourite: 1})
                 .then(() => {
                     song.downloaded = path
+                    song.favourite = 1
+                    setFavouriteVal(true)
                     store.dispatch({
                         type: 'song/complete',
                         payload: {id: song.id}
@@ -155,7 +202,7 @@ export default ({ navigation, route, song, deleteSong, onPlay }) => {
                             !downloadPage && !downloaded &&
                             <TouchableOpacity
                                 style={isSM ? s.mr1 : s.mr2}
-                                onPress={() => !downloading ? startDownload() : cancelDownload()}
+                                onPress={() => !downloading ? confirmDownload() : cancelDownload()}
                             >
                                 {
                                     downloading &&

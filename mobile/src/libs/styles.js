@@ -252,56 +252,31 @@ export default styles = StyleSheet.create({
     downloadingText: {        
         color: '#fff',
     },
-    songPlaySlider: {
-        width: '100%',
-        backgroundColor: '#57585a',
-        paddingTop: 4,
-        borderRadius: 5,
-        marginTop: 3,
-    },
-    songPlayProgressSlider: {
-        position: 'absolute',
-        top: 0,
-        backgroundColor: '#c8ac7a',
-        paddingTop: 4,
-        borderTopLeftRadius: 5,
-        borderBottomLeftRadius: 5,
-        marginTop: 3,
-    },
-    songPlayProgress: {
-        position: 'absolute',
-        width: 10,
-        height: 10,
-        borderRadius: 50,
-        backgroundColor: '#fff'
-    },
-    videoPlaySlider: {
-        width: '100%',
-        backgroundColor: '#a6aaad',
-        paddingTop: 2,
-        marginTop: 4,
-    },
-    videoPlayProgressSlider: {
-        position: 'absolute',
-        top: 0,
-        backgroundColor: 'red',
-        paddingTop: 2,
-        marginTop: 4,
-    },
-    videoPlayProgress: {
-        position: 'absolute',
-        width: 3,
-        height: 10,
-        backgroundColor: '#fff',
-    },
     oppss: {
         fontFamily: 'bellarina',
         textAlign: 'center',
     },
-
-
-    testBorder: {
-        borderColor: '#0000ff',
-        borderWidth: 2,
+    playbarContainer: {
+        height: 20,
+        justifyContent: 'center'
     },
+    playbarThumb: {
+        position: 'absolute',
+        width: 10,
+        height: 10,
+        borderRadius: 5,
+        backgroundColor: '#fff',
+    },
+    playbarTrack: {
+        height: 4,
+        borderRadius: 2,
+    },
+    playbarTouchArea: {
+        position: 'absolute',
+        backgroundColor: 'transparent',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+    }
 })

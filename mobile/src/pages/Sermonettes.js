@@ -6,7 +6,7 @@ import {
 import Layouts from '../components/Layouts'
 import SearchResultItem from '../components/search/Sermonette'
 import SearchEmpty from '../components/search/Empty'
-import Player from '../components/media/Sermonette'
+import Player from '../components/media/Video'
 import db from '../models/sermonette'
 import download from '../libs/download'
 import { searchString, isCloseToBottom } from '../libs/utils'
@@ -66,12 +66,14 @@ export default ({ navigation, route }) => {
         searchSermonette(keyword)
     }
 
-    const playSermonette = id => {
+    const playSermonette = async id => {
         let playingSermonette
-        playList = searchedSermonettes.filter(async el => {
+        playList = []
+        for (let i = 0; i < searchedSermonettes.length; i++) {
+            const el = searchedSermonettes[i]
             if (el.id == id) playingSermonette = el
-            return await download.fileExists(el.downloaded)
-        })
+            if (await download.fileExists(el.downloaded)) playList.push(el)
+        }
         setPlayingSermonetteVal(playingSermonette)
     }
 
@@ -91,7 +93,7 @@ export default ({ navigation, route }) => {
         >
             {
                 playingSermonette &&
-                <Player sermonette={playingSermonette} playList={playList} />
+                <Player video={playingSermonette} playList={playList} isSermonette={true} />
                 ||
                 <View>
                     {

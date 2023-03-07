@@ -289,7 +289,7 @@ export default ({ navigation, route }) => {
                         !favouritePage && category == 1 &&
                         <Hr style={[s.mt1, isSM && s.mb2]} />
                     }
-                    <View style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter]}>
+                    <View style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter, s.mb2]}>
                         <Text
                             style={[
                                 styles.fontGilroyExtraBold, s.textWhite,

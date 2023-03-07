@@ -6,8 +6,11 @@ import {
     Image,
     Linking
 } from 'react-native'
+import { useNetInfo } from '@react-native-community/netinfo'
+import { useConfirm } from 'react-native-confirm-dialog'
 import ScalableImage from 'react-native-scalable-image'
 import Hr from '../Hr'
+import Button from '../Button'
 import store from '../../store'
 import db from '../../models/sermonette'
 import download from '../../libs/download'
@@ -28,28 +31,70 @@ import styles from '../../libs/styles'
 
 export default ({ navigation, route, sermonette, deleteSermonette, onPlay }) => {
     const favouritePage = route && route.indexOf('Favourite') === 0,
-        downloadPage = route && route.indexOf('Download') === 0
+        downloadPage = route && route.indexOf('Download') === 0,
+        netInfo = useNetInfo(),
+        confirm = useConfirm()
     const [downloading, setDownloadingVal] = useState(false)
     const [downloadingProgress, setDownloadingProgressVal] = useState(0)
     const [downloaded, setDownloadedVal] = useState(false)
     const [favourite, setFavouriteVal] = useState(!!sermonette.favourite)
 
     useEffect(() => {
-        download.fileExists(sermonette.downloaded).then(async exist => setDownloadedVal(exist))
+        download.fileExists(sermonette.downloaded).then(exist => setDownloadedVal(exist))
+
+        const unsubscribe = store.subscribe(() => {
+            const sermonettes = store.getState().sermonette,
+                v = sermonettes.find(el => el.id == sermonette.id)
+            if (v && v.downloading) {
+                if (v.progress == 100) {
+                    setDownloadedVal(true)
+                } else {
+                    setDownloadingVal(true)
+                    setDownloadingProgressVal(v.progress)
+                }
+            }
+        })
+
+        return () => {
+            setDownloadingVal(false)
+            setDownloadingProgressVal(0)
+            unsubscribe()
+        }
     }, [])
 
-    store.subscribe(() => {
-        const sermonettes = store.getState().sermonette,
-            v = sermonettes.find(el => el.id == sermonette.id)
-        if (v && v.downloading) {
-            if (v.progress == 100) {
-                setDownloadedVal(true)
-            } else {
-                setDownloadingVal(true)
-                setDownloadingProgressVal(v.progress)
-            }
+    const confirmDownload = () => {
+        if (netInfo.type != 'wifi' || !netInfo.isConnected || !netInfo.isInternetReachable) {
+            confirm({
+                title: 'ALERT!',
+                titleStyle: {textAlign: 'center'},
+                body: 'You are about to download a large file - Please connect to WiFi on your device.',
+                bodyStyle: {textAlign: 'center'},
+                actions: dismiss => (
+                    <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentCenter]}>
+                        <Button key={0} title="Proceed" active={true} onPress={() => {confirmLargeFile(); dismiss()}} />
+                        <Button key={1} title="Cancel" style={[s.ml3]} onPress={dismiss} />
+                    </View>
+                )
+            })
+            return
         }
-    })
+        confirmLargeFile()
+    }
+
+    const confirmLargeFile = () => {
+        confirm({
+            title: 'ALERT!',
+            titleStyle: {textAlign: 'center'},
+            body: 'You are about to download a large file that will take a large space on your device',
+            bodyStyle: {textAlign: 'center'},
+            actions: dismiss => (
+                <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentCenter]}>
+                    <Button key={0} title="Proceed" active={true} onPress={() => {startDownload(); dismiss()}} />
+                    <Button key={1} title="Cancel" style={[s.ml3]} onPress={dismiss} />
+                </View>
+            )
+        })
+    }
 
     const startDownload = () => {
         setDownloadingVal(true)
@@ -80,9 +125,11 @@ export default ({ navigation, route, sermonette, deleteSermonette, onPlay }) => 
                     download.deleteDownload(path)
                     return resetDownloading()
                 }
-                db.update({id: sermonette.id}, {downloaded: path})
+                db.update({id: sermonette.id}, {downloaded: path, favourite: 1})
                     .then(() => {
                         sermonette.downloaded = path
+                        sermonette.favourite = 1
+                        setFavouriteVal(true)
                         store.dispatch({
                             type: 'sermonette/complete',
                             payload: {id: sermonette.id}
@@ -137,7 +184,6 @@ export default ({ navigation, route, sermonette, deleteSermonette, onPlay }) => 
                         styles.fontGilroyExtraBold, styles.textActive,
                         (
                             isSM ? styles.fs14
-                            : isMD ? styles.fs15
                             : styles.fs16
                         )
                     ]}>
@@ -147,7 +193,6 @@ export default ({ navigation, route, sermonette, deleteSermonette, onPlay }) => 
                         styles.fontGilroySemiBold, s.textWhite, s.mtAuto, s.mb0,
                         (
                             isSM ? styles.fs12
-                            : isMD ? styles.fs13
                             : styles.fs14
                         )
                     ]}>
@@ -163,7 +208,7 @@ export default ({ navigation, route, sermonette, deleteSermonette, onPlay }) => 
                             !downloadPage && !downloaded &&
                             <TouchableOpacity
                                 style={isSM || isMD ? s.mr1 : s.mr2}
-                                onPress={() => !downloading ? startDownload() : cancelDownload()}
+                                onPress={() => !downloading ? confirmDownload() : cancelDownload()}
                             >
                                 {
                                     downloading &&

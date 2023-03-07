@@ -68,12 +68,14 @@ export default ({ navigation, route }) => {
         searchSong(keyword)
     }
 
-    const playSong = id => {
+    const playSong = async id => {
         let playingSong
-        playList = searchedSongs.filter(async el => {
+        playList = []
+        for (let i = 0; i < searchedSongs.length; i++) {
+            const el = searchedSongs[i]
             if (el.id == id) playingSong = el
-            return await download.fileExists(el.downloaded)
-        })
+            if (await download.fileExists(el.downloaded)) playList.push(el)
+        }
         setPlayingSongVal(playingSong)
     }
 

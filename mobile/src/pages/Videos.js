@@ -68,12 +68,14 @@ export default ({ navigation, route }) => {
         searchVideo(keyword)
     }
 
-    const playVideo = id => {
+    const playVideo = async id => {
         let playingVideo
-        playList = searchedVideos.filter(async el => {
+        playList = []
+        for (let i = 0; i < searchedVideos.length; i++) {
+            const el = searchedVideos[i]
             if (el.id == id) playingVideo = el
-            return await download.fileExists(el.downloaded)
-        })
+            if (await download.fileExists(el.downloaded)) playList.push(el)
+        }
         setPlayingVideoVal(playingVideo)
     }
 

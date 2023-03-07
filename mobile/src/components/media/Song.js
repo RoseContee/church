@@ -23,17 +23,15 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
-let stopEvent, preventSeeking = false
+let stopEvent, preventSeeking = false, duration = 0
 
 export default ({ song, playList }) => {
     const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
-        backgroundWidth = (portrait ? vw100 : (vw100 - (isSM ? c.SPACERS[2] : isMD ? c.SPACERS[3] : c.SPACERS[4]) * 2) / 2)
+        backgroundWidth = (portrait ? vw100 : (vw100 - (isSM ? c.SPACERS[3] : isMD ? c.SPACERS[4] : c.SPACERS[5]) * 2) / 2),
         playerRef = useRef()
     const [playingSong, setPlayingSongVal] = useState(song)
     const [pause, setPauseVal] = useState(1)        //0 - playing, 1 - paused, 2 -stopped
-    const [duration, setDurationVal] = useState(0)
     const [currentPosition, setCurrentPositionVal] = useState(0)
-    const [timeLength, setTimeLengthVal] = useState(0)
 
     useEffect(() => setPauseVal(0), [playingSong])
 
@@ -46,13 +44,13 @@ export default ({ song, playList }) => {
     }, [pause])
 
     const onLoad = e => {
-        setDurationVal(e.duration)
+        duration = e.duration
+        setCurrentPositionVal(0)
     }
 
     const onProgress = e => {
         if (preventSeeking) return
-        setCurrentPositionVal(e.currentTime / e.seekableDuration * 100)
-        setDurationVal(e.seekableDuration)
+        setCurrentPositionVal(e.currentTime / duration)
     }
 
     const onSeek = e => {
@@ -71,11 +69,9 @@ export default ({ song, playList }) => {
         playerRef.current.seek(0)
     }
 
-    const seekTime = e => {
-        if (timeLength === undefined) return
+    const seekTime = pos => {
         preventSeeking = true
-        const pos = e.nativeEvent.locationX / timeLength
-        setCurrentPositionVal(pos * 100)
+        setCurrentPositionVal(pos)
         playerRef.current.seek(pos * duration)
     }
 
@@ -132,7 +128,7 @@ export default ({ song, playList }) => {
                             isSM ? s.mt0
                             : isMD ? s.mt2
                             : s.mt3
-                        ),
+                        )
                     ]}>
                         <View style={[s.col6, s.pl0, s.pr1]}>
                             <Text style={[
@@ -176,16 +172,7 @@ export default ({ song, playList }) => {
                     ]}>
                         { playingSong.title }
                     </Text>
-                    {/* <View style={[{height: 10, width: '100%', paddingLeft: 10}]}
-                        onTouchEnd={seekTime}
-                    >
-                        <View style={[styles.songPlaySlider]}
-                            onLayout={e => setTimeLengthVal(e.nativeEvent.layout.width)}
-                        />
-                        <View style={[styles.songPlayProgressSlider, {width: `${currentPosition}%`}]}/>
-                        <View style={[styles.songPlayProgress, {left: `${currentPosition}%`}]} />
-                    </View> */}
-                    <Playbar />
+                    <Playbar value={currentPosition} onChange={seekTime} />
                     <View style={[
                         s.flexRow, s.justifyContentCenter, s.alignItemsCenter,
                         isSM ? s.mt1 : s.mt3

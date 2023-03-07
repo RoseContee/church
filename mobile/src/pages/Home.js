@@ -4,10 +4,13 @@ import {
     View,
     Text
 } from 'react-native'
+import NetInfo from '@react-native-community/netinfo'
+import { useConfirm } from 'react-native-confirm-dialog'
 import SplashScreen from 'react-native-splash-screen'
 import ScalableImage from 'react-native-scalable-image'
 import Layouts from '../components/Layouts'
 import MenuItem from '../components/menu/MainMenu'
+import Button from '../components/Button'
 import store from '../store'
 import download from '../libs/download'
 import { isSM, isMD } from '../libs/constants' 
@@ -30,7 +33,8 @@ const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
 
 export default ({ navigation, route }) => {
-    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
+    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
+        confirm = useConfirm()
 
     const [version, setVersionVal] = useState('')
 
@@ -40,14 +44,7 @@ export default ({ navigation, route }) => {
         setTimeout(() => SplashScreen.hide(), 100)
     }, [])
 
-    const initAPP = () => {
-        download.existsDB().then(exist => {
-            if (exist) {
-                download.checkChanges().then(data => {
-                    data && download.getChanges(data.changes)
-                })
-            } else download.getChanges('all')
-        })
+    const initAPP = async () => {
         download.setting().then(setting => {
             if (setting) {
                 store.dispatch({
@@ -56,6 +53,36 @@ export default ({ navigation, route }) => {
                 })
             }
         })
+        download.existsDB().then(async exist => {
+            let changes
+            if (exist) {
+                const data = await download.checkChanges()
+                if (data) changes = data.changes
+            } else changes = 'all'
+            if (changes) {
+                const state = await NetInfo.fetch()
+                if (state.type != 'wifi' || !state.isConnected || !state.isInternetReachable) {
+                    confirm({
+                        title: 'ALERT!',
+                        titleStyle: {textAlign: 'center'},
+                        body: 'Connect to WiFi on your device to get updated data.',
+                        bodyStyle: {textAlign: 'center'},
+                        actions: dismiss => (
+                            <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentCenter]}>
+                                <Button key={0} title="Download" active={true} onPress={() => {getChanges(changes); dismiss()}} />
+                                <Button key={1} title="Cancel" style={[s.ml3]} onPress={dismiss} />
+                            </View>
+                        )
+                    })
+                    return
+                }
+                getChanges(changes)
+            }
+        })
+    }
+
+    const getChanges = changes => {
+        download.getChanges(changes)
     }
 
     const openPage = (page, category) => navigation.navigate(page, {category: category})

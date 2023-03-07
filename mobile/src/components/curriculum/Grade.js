@@ -5,7 +5,6 @@ import {
     Text,
     Image
 } from 'react-native'
-import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen'
 import RadioButton from './RadioButton'
 import CheckBox from './CheckBox'
 import db from '../../models/book'
