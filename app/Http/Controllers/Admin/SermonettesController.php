@@ -67,9 +67,8 @@ class SermonettesController extends Controller
         try {
             DB::beginTransaction();
             Sermonette::truncate();
-            DB::connection('sqlite')->table('sermonettes')->truncate();
             $i = 0; $error = $title_error = $link_error = false;
-            $now = now(); $created_at = date('F Y');
+            $now = now();
             $csv = $request->file('csv');
             $filepath = $csv->getRealPath();
             $csv_file = fopen($filepath, 'r');
@@ -96,12 +95,6 @@ class SermonettesController extends Controller
                     'created_at' => $now,
                     'updated_at' => $now,
                 ]);
-                DB::connection('sqlite')->table('sermonettes')
-                    ->insert([
-                        'title' => $row[0],
-                        'link'  => $row[1],
-                        'created_at' => $created_at,
-                    ]);
             }
             fclose($csv_file);
             if ($error || $title_error || $link_error) {
@@ -140,19 +133,13 @@ class SermonettesController extends Controller
             $validator->errors()->add('link', 'Invalid video link. Please upload only the YouTube link.');
             return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
         }
-        $now = now(); $created_at = date('F Y');
+        $now = now();
         $sermonette          = new Sermonette();
         $sermonette['title'] = $request['title'];
         $sermonette['link']  = $link;
         $sermonette['created_at'] = $now;
         $sermonette['updated_at'] = $now;
         $sermonette->save();
-        DB::connection('sqlite')->table('sermonettes')
-            ->insert([
-                'title' => $request['title'],
-                'link'  => $link,
-                'created_at' => $created_at,
-            ]);
         Setting::saveSetting('sermonettes_update', date('Y-m-d H:i:s'));
         return redirect()->route('admin.sermonettes.index')->with('success_message', 'Successfully saved!');
     }
@@ -193,12 +180,6 @@ class SermonettesController extends Controller
             $sermonette['title'] = $request['title'];
             $sermonette['link']  = $link;
             $sermonette->save();
-            DB::connection('sqlite')->table('sermonettes')
-                ->where('id', $id)
-                ->update([
-                    'title' => $request['title'],
-                    'link'  => $link,
-                ]);
             Setting::saveSetting('sermonettes_update', date('Y-m-d H:i:s'));
         }
         return back()->with('success_message', 'Successfully updated!');
@@ -210,9 +191,6 @@ class SermonettesController extends Controller
             return back()->with('error_message', 'Cannot find sermonette information.');
         }
         $sermonette->delete();
-        DB::connection('sqlite')->table('sermonettes')
-            ->where('id', $id)
-            ->delete();
         return back()->with('info_message', 'Successfully deleted!');
     }
 }

@@ -18,7 +18,6 @@ class Download {
     constructor() {
         this.dirs           = RNFetchBlob.fs.dirs
         this.pdfPath        = this.dirs.DocumentDir + '/pdfs'
-        this.dbTmpPath      = this.dirs.DocumentDir + '/db/church1.db'
         this.songPath       = this.dirs.DocumentDir + '/songs'
         this.videoPath      = this.dirs.DocumentDir + '/videos'
         this.sermonettePath = this.dirs.DocumentDir + '/sermonettes'
@@ -68,22 +67,24 @@ class Download {
     }
     downloadData(url) {
         return new Promise(resolve => {
-            if (['all', 'books', 'curriculums', 'years', 'colouring',
-                'songs', 'videos', 'sermonettes'].includes(url)
-            ) url = `download/${url}`
-            this.axios.get(url).then(({ data }) => resolve(data)).catch(() => resolve(null))
+            if (['books', 'curriculums', 'years', 'colouring', 'songs', 'videos', 'sermonettes'].includes(url)) {
+                url = `download/${url}`
+            }
+            this.axios.get(url)
+                .then(({ data }) => resolve(data))
+                .catch(() => resolve(null))
         })
-    }
-    async existsDB() {
-        return await settingDB.exists()
     }
     checkChanges() {
         return new Promise(async resolve => {
             this.axios.get(`checker`, {
-                params: await settingDB.getSetting()
+                params: await settingDB.getSetting([
+                            'books_update', 'curriculums_update', 'years_update', 'colouring_update',
+                            'songs_update', 'videos_update', 'sermonettes_update'
+                        ])
             })
-            .then(({ data }) => resolve(data))
-            .catch(() => resolve(null))
+            .then(({ data: { changes } }) => resolve(changes || ''))
+            .catch(() => resolve(''))
         })
     }
     async getChanges(changes) {
@@ -93,23 +94,10 @@ class Download {
             for (let i = 0; i < types.length; i++) {
                 const type = types[i]
                 if (!type) continue
-                let data, url = type, ids = []
+                let data, url = type, ids = [], error = false
                 do {
-                    if (!(data = await this.downloadData(url))) return
-                    if (type == 'all') {
-                        const paths = {}
-                        for (const id in data.books) {
-                            const path = await this.downloadFile(data.books[id], `${this.pdfPath}/${id}.pdf`)
-                            if (!path) return
-                            paths[id] = `file://${path}`
-                        }
-                        const dbTmpPath = await this.downloadFile(data.db, this.dbTmpPath)
-                        if (!dbTmpPath) return
-                        RNFetchBlob.fs.mv(dbTmpPath, bookDB.dbPath)
-                        for (const id in paths) {
-                            if (!await bookDB.update({id: id}, {downloaded: paths[id]})) return
-                        }
-                    } else if (type == 'books') {
+                    if (!(data = await this.downloadData(url))) break
+                    if (type == 'books') {
                         for (let i = 0; i < data.books.length; i++) {
                             const book = data.books[i]
                             const path = await this.downloadFile(book.link, `${this.pdfPath}/${book.id}.pdf`)
@@ -121,11 +109,15 @@ class Download {
                                     category_id: book.category_id,
                                     title: book.title,
                                     link: book.link,
-                                    downloaded: `file://${path}`
+                                    downloaded: path
                                 })
-                            ) return
+                            ) {
+                                error = true
+                                break
+                            }
                             ids.push(book.id)
                         }
+                        if (error) break
                         bookDB.deleteNotIn({id: ids})
                         settingDB.saveSetting('books_update', data.updated_at)
                     } else if (type == 'curriculums') {
@@ -142,9 +134,13 @@ class Download {
                                     real_page: item.real_page,
                                     paragraph: item.paragraph
                                 })
-                            ) return
+                            ) {
+                                error = true
+                                break
+                            }
                             ids.push(item.id)
                         }
+                        if (error) break
                         if (!data.curriculums.next_page_url) {
                             curriculumDB.deleteNotIn({id: ids})
                             settingDB.saveSetting('curriculums_update', data.updated_at)
@@ -160,9 +156,13 @@ class Download {
                                     years: year.years,
                                     page: year.page
                                 })
-                            ) return
+                            ) {
+                                error = true
+                                break
+                            }
                             ids.push(book.id)
                         }
+                        if (error) break
                         yearDB.deleteNotIn({id: ids})
                         settingDB.saveSetting('years_update', data.updated_at)
                     } else if (type == 'colouring') {
@@ -179,9 +179,13 @@ class Download {
                                     page: item.page,
                                     real_page: item.real_page,
                                 })
-                            ) return
+                            ) {
+                                error = true
+                                break
+                            }
                             ids.push(item.id)
                         }
+                        if (error) break
                         if (!data.colouring.next_page_url) {
                             colouringDB.deleteNotIn({id: ids})
                             settingDB.saveSetting('colouring_update', data.updated_at)
@@ -200,9 +204,13 @@ class Download {
                                     title: item.title,
                                     link: item.link,
                                 })
-                            ) return
+                            ) {
+                                error = true
+                                break
+                            }
                             ids.push(item.id)
                         }
+                        if (error) break
                         if (!data.songs.next_page_url) {
                             songDB.deleteNotIn({id: ids})
                             settingDB.saveSetting('songs_update', data.updated_at)
@@ -221,9 +229,13 @@ class Download {
                                     title: item.title,
                                     link: item.link,
                                 })
-                            ) return
+                            ) {
+                                error = true
+                                break
+                            }
                             ids.push(item.id)
                         }
+                        if (error) break
                         if (!data.videos.next_page_url) {
                             videoDB.deleteNotIn({id: ids})
                             settingDB.saveSetting('videos_update', data.updated_at)
@@ -239,9 +251,13 @@ class Download {
                                     link: item.link,
                                     created_at: item.created_at,
                                 })
-                            ) return
+                            ) {
+                                error = true
+                                break
+                            }
                             ids.push(item.id)
                         }
+                        if (error) break
                         if (!data.sermonettes.next_page_url) {
                             sermonetteDB.deleteNotIn({id: ids})
                             settingDB.saveSetting('sermonettes_update', data.updated_at)
@@ -258,7 +274,7 @@ class Download {
         return new Promise(resolve => {
             ytdl(url, {
                 filter: 'videoandaudio',
-                quality: 'highest'
+                quality: 'lowest' //'highest'
             })
             .then(urls => resolve(urls[0].url))
             .catch(() => resolve(null))

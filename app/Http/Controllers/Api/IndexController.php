@@ -28,7 +28,7 @@ class IndexController extends Controller
         $books_update       = $request['books_update'];
         $curriculums_update = $request['curriculums_update'];
         $years_update       = $request['years_update'];
-        $colouring_update    = $request['colouring_update'];
+        $colouring_update   = $request['colouring_update'];
         $songs_update       = $request['songs_update'];
         $videos_update      = $request['videos_update'];
         $sermonettes_update = $request['sermonettes_update'];
@@ -36,29 +36,28 @@ class IndexController extends Controller
             'books_update', 'curriculums_update', 'years_update', 'colouring_update',
             'songs_update', 'videos_update', 'sermonettes_update'
         ]);
-        $changes = ''; $n = 0;
+        $changes = '';
         if ($books_update != $setting['books_update']) {
-            $changes .= 'books,'; $n++;
+            $changes .= 'books,';
         }
         if ($curriculums_update != $setting['curriculums_update']) {
-            $changes .= 'curriculums,'; $n++;
+            $changes .= 'curriculums,';
         }
         if ($years_update != $setting['years_update']) {
             $changes .= 'years,';
         }
         if ($colouring_update != $setting['colouring_update']) {
-            $changes .= 'colouring,'; $n++;
+            $changes .= 'colouring,';
         }
         if ($songs_update != $setting['songs_update']) {
-            $changes .= 'songs,'; $n++;
+            $changes .= 'songs,';
         }
         if ($videos_update != $setting['videos_update']) {
-            $changes .= 'videos,'; $n++;
+            $changes .= 'videos,';
         }
         if ($sermonettes_update != $setting['sermonettes_update']) {
-            $changes .= 'sermonettes,'; $n++;
+            $changes .= 'sermonettes,';
         }
-        if ($n >= 3) $changes = 'all';
         return response()->json([
             'changes' => $changes,
         ]);

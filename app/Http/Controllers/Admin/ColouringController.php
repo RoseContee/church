@@ -80,7 +80,7 @@ class ColouringController extends Controller
         $books = Book::pluck('id', 'title');
         try {
             DB::beginTransaction();
-            $ids = $ids_sqlite = [];
+            $ids = [];
             $i = 0; $error = $book_error = $title_error = false;
             $csv = $request->file('csv');
             $filepath = $csv->getRealPath();
@@ -124,29 +124,6 @@ class ColouringController extends Controller
                     ]);
                 }
                 $ids[] = $colouring['id'];
-                $colouring = DB::connection('sqlite')->table('colourings')
-                    ->where('book_id', $book_id)
-                    ->where('chapter', $chapter)
-                    ->where('section', $section)
-                    ->where('lesson', $lesson)
-                    ->where('page', $page)
-                    ->first();
-                if ($colouring) {
-                    $colouring->real_page = $real_page;
-                    $colouring->save();
-                    $colouring_id = $colouring->id;
-                } else {
-                    $colouring_id = DB::connection('sqlite')->table('colourings')
-                        ->insertGetId([
-                            'book_id'   => $book_id,
-                            'chapter'   => $chapter,
-                            'section'   => $section,
-                            'lesson'    => $lesson,
-                            'page'      => $page,
-                            'real_page' => $real_page,
-                        ]);
-                }
-                $ids_sqlite[] = $colouring_id;
             }
             fclose($csv_file);
             if ($error || $book_error || $title_error) {
@@ -157,9 +134,6 @@ class ColouringController extends Controller
                 return back()->with('error_message', $message);
             }
             Colouring::whereNotIn('id', $ids)->delete();
-            DB::connection('sqlite')->table('colourings')
-                ->whereNotIn('id', $ids_sqlite)
-                ->delete();
             Setting::saveSetting('colouring_update', date('Y-m-d H:i:s'));
             DB::commit();
         } catch (\Exception $e) {
@@ -197,15 +171,6 @@ class ColouringController extends Controller
         $colouring['page']       = $request['page'];
         $colouring['real_page']  = $request['pdf_page'];
         $colouring->save();
-        DB::connection('sqlite')->table('colourings')
-            ->insert([
-                'book_id'   => $request['book'],
-                'chapter'   => $request['chapter'],
-                'section'   => $request['section'],
-                'lesson'    => $request['lesson'],
-                'page'      => $request['page'],
-                'real_page' => $request['pdf_page'],
-            ]);
         Setting::saveSetting('colouring_update', date('Y-m-d H:i:s'));
         return redirect()->route('admin.colouring.index')->with('success_message', 'Successfully added!');
     }
@@ -248,15 +213,6 @@ class ColouringController extends Controller
             $colouring['page']       = $request['page'];
             $colouring['real_page']  = $request['pdf_page'];
             $colouring->save();
-            DB::connection('sqlite')->table('colourings')
-                ->where('id', $id)
-                ->update([
-                    'chapter'   => $request['chapter'],
-                    'section'   => $request['section'],
-                    'lesson'    => $request['lesson'],
-                    'page'      => $request['page'],
-                    'real_page' => $request['pdf_page'],
-                ]);
             Setting::saveSetting('colouring_update', date('Y-m-d H:i:s'));
         }
         return back()->with('success_message', 'Successfully updated!');
@@ -268,9 +224,6 @@ class ColouringController extends Controller
             return back()->with('error_message', 'Cannot find colouring information.');
         }
         $colouring->delete();
-        DB::connection('sqlite')->table('colourings')
-            ->where('id', $id)
-            ->delete();
         Setting::saveSetting('colouring_update', date('Y-m-d H:i:s'));
         return back()->with('info_message', 'Successfully deleted!');
     }

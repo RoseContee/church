@@ -78,7 +78,7 @@ class SongsController extends Controller
         $books = Book::pluck('id', 'title');
         try {
             DB::beginTransaction();
-            $ids = $ids_sqlite = [];
+            $ids = [];
             $i = 0; $error = $book_error = $title_error = $link_error = false;
             $csv = $request->file('csv');
             $filepath = $csv->getRealPath();
@@ -124,29 +124,6 @@ class SongsController extends Controller
                     ]);
                 }
                 $ids[] = $song['id'];
-                $song = DB::connection('sqlite')->table('songs')
-                    ->where('book_id', $book_id)
-                    ->where('chapter', $chapter)
-                    ->where('section', $section)
-                    ->where('lesson', $lesson)
-                    ->first();
-                if ($song) {
-                    $song->title = $title;
-                    $song->link  = $link;
-                    $song->save();
-                    $song_id = $song->id;
-                } else {
-                    $song_id = DB::connection('sqlite')->table('songs')
-                        ->insertGetId([
-                            'book_id'   => $book_id,
-                            'chapter'   => $chapter,
-                            'section'   => $section,
-                            'lesson'    => $lesson,
-                            'title'     => $title,
-                            'link'      => $link,
-                        ]);
-                }
-                $ids_sqlite[] = $song_id;
             }
             fclose($csv_file);
             if ($error || $book_error || $title_error || $link_error) {
@@ -158,9 +135,6 @@ class SongsController extends Controller
                 return back()->with('error_message', $message);
             }
             Song::whereNotIn('id', $ids)->delete();
-            DB::connection('sqlite')->table('songs')
-                ->whereNotIn('id', $ids_sqlite)
-                ->delete();
             Setting::saveSetting('songs_update', date('Y-m-d H:i:s'));
             DB::commit();
         } catch (\Exception $e) {
@@ -198,15 +172,6 @@ class SongsController extends Controller
         $song['title']   = $request['title'];
         $song['link']    = $request['link'];
         $song->save();
-        DB::connection('sqlite')->table('songs')
-            ->insert([
-                'book_id' => $request['book'],
-                'chapter' => $request['chapter'],
-                'section' => $request['section'],
-                'lesson'  => $request['lesson'],
-                'title'   => $request['title'],
-                'link'    => $request['link'],
-            ]);
         Setting::saveSetting('songs_update', date('Y-m-d H:i:s'));
         return redirect()->route('admin.songs.index')->with('success_message', 'Successfully added!');
     }
@@ -249,15 +214,6 @@ class SongsController extends Controller
             $song['title']      = $request['title'];
             $song['link']       = $request['link'];
             $song->save();
-            DB::connection('sqlite')->table('songs')
-                ->where('id', $id)
-                ->update([
-                    'chapter' => $request['chapter'],
-                    'section' => $request['section'],
-                    'lesson'  => $request['lesson'],
-                    'title'   => $request['title'],
-                    'link'    => $request['link'],
-                ]);
             Setting::saveSetting('songs_update', date('Y-m-d H:i:s'));
         }
         return back()->with('success_message', 'Successfully updated!');
@@ -269,9 +225,6 @@ class SongsController extends Controller
             return back()->with('error_message', 'Cannot find song information.');
         }
         $song->delete();
-        DB::connection('sqlite')->table('songs')
-            ->where('id', $id)
-            ->delete();
         return back()->with('info_message', 'Successfully deleted!');
     }
 }

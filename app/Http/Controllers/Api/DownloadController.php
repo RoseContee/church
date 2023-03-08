@@ -15,19 +15,8 @@ use Illuminate\Http\Request;
 
 class DownloadController extends Controller
 {
-    public function all() {
-        $books = Book::pluck('pdf', 'id');
-        foreach ($books as $key => $book) {
-            $books[$key] = asset('public/uploads/'.$book);
-        }
-        return response()->json([
-            'books' => $books,
-            'db'    => asset('database/church.db'),
-        ]);
-    }
-
     public function books() {
-        $books = Book::get(['id', 'title', 'pdf']);
+        $books = Book::get(['id', 'category_id', 'title', 'pdf']);
         $book_list = [];
         foreach ($books as $book) {
             $book_list[] = [

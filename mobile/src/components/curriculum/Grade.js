@@ -9,6 +9,7 @@ import RadioButton from './RadioButton'
 import CheckBox from './CheckBox'
 import db from '../../models/book'
 import yearDB from '../../models/year'
+import download from '../../libs/download'
 import { isSM, isMD } from '../../libs/constants'
 
 import openIcon from '../../assets/images/icons/curriculum.png'
@@ -42,8 +43,11 @@ export default ({
             if (!year || year.length < 4) return onWarning()
             number = ((await yearDB.search(book.id, year)) || {}).page
         }
+        let path = book.downloaded
+        if (await download.fileExists(path)) path = `file://${path}`
+        else path = book.default_path
         navigation.navigate('ViewBook', {
-            path: book.downloaded,
+            path: path,
             page: number,
             url: book.link
         })

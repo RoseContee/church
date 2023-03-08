@@ -43,7 +43,7 @@ export class Curriculum extends Database {
             }
             if (where == 'favourite') cond += `${cond ? ' AND' : ' WHERE'} ${this.table}.favourite = 1 `
             db.executeSql(
-                `SELECT ${this.table}.*, books.category_id, books.title, books.link, books.downloaded FROM ${this.table}
+                `SELECT ${this.table}.*, books.category_id, books.title, books.link, books.default_path, books.downloaded FROM ${this.table}
                     JOIN books ON ${this.table}.book_id = books.id ${cond}`,
                 args,
                 res => {

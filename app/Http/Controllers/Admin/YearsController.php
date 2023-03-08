@@ -88,7 +88,6 @@ class YearsController extends Controller
         try {
             DB::beginTransaction();
             Year::truncate();
-            DB::connection('sqlite')->table('years')->truncate();
             $i = 0; $error = false;
             $csv = $request->file('csv');
             $filepath = $csv->getRealPath();
@@ -110,12 +109,6 @@ class YearsController extends Controller
                     'years'     => $row[1],
                     'page'      => $row[2],
                 ]);
-                DB::connection('sqlite')->table('years')
-                    ->insert([
-                        'book_id'   => $books[$row[0]],
-                        'years'     => $row[1],
-                        'page'      => $row[2],
-                    ]);
             }
             fclose($csv_file);
             if ($error) {
@@ -159,12 +152,6 @@ class YearsController extends Controller
         $year['years']   = $years;
         $year['page']    = $request['page'];
         $year->save();
-        DB::connection('sqlite')->table('years')
-            ->insert([
-                'book_id' => $request['book'],
-                'years'   => $years,
-                'page'    => $request['page'],
-            ]);
         Setting::saveSetting('years_update', date('Y-m-d H:i:s'));
         return redirect()->route('admin.years.index')->with('success_message', 'Successfully added!');
     }
@@ -204,12 +191,6 @@ class YearsController extends Controller
             $year['years']  = $years;
             $year['page']   = $request['page'];
             $year->save();
-            DB::connection('sqlite')->table('years')
-                ->where('id', $id)
-                ->update([
-                    'years'   => $years,
-                    'page'    => $request['page'],
-                ]);
             Setting::saveSetting('years_update', date('Y-m-d H:i:s'));
         }
         return back()->with('success_message', 'Successfully updated!');
@@ -221,9 +202,6 @@ class YearsController extends Controller
             return back()->with('error_message', 'Cannot find year index.');
         }
         $year->delete();
-        DB::connection('sqlite')->table('years')
-            ->where('id', $id)
-            ->delete();
         return back()->with('info_message', 'Successfully deleted!');
     }
 }

@@ -7,9 +7,11 @@ import {
     TouchableOpacity,
     Text
 } from 'react-native'
+import { useConfirm } from 'react-native-confirm-dialog'
 import SoundPlayer from 'react-native-video'
 import ScalableImage from 'react-native-scalable-image'
 import Playbar from './Playbar'
+import download from '../../libs/download'
 import { isSM, isMD } from '../../libs/constants'
 
 import playBackground from '../../assets/images/icons/audio/background.png'
@@ -28,12 +30,16 @@ let stopEvent, preventSeeking = false, duration = 0
 export default ({ song, playList }) => {
     const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
         backgroundWidth = (portrait ? vw100 : (vw100 - (isSM ? c.SPACERS[3] : isMD ? c.SPACERS[4] : c.SPACERS[5]) * 2) / 2),
+        confirm = useConfirm(),
         playerRef = useRef()
     const [playingSong, setPlayingSongVal] = useState(song)
     const [pause, setPauseVal] = useState(1)        //0 - playing, 1 - paused, 2 -stopped
     const [currentPosition, setCurrentPositionVal] = useState(0)
 
-    useEffect(() => setPauseVal(0), [playingSong])
+    useEffect(() => {
+        setPauseVal(0)
+        checkFile()
+    }, [playingSong])
 
     useEffect(() => {
         if (pause == 2) {
@@ -42,6 +48,22 @@ export default ({ song, playList }) => {
             else if (stopEvent === 'onNext') onNext()
         }
     }, [pause])
+
+    const checkFile = async () => {
+        if (!playingSong.downloaded || !await download.fileExists(playingSong.downloaded)) {
+            confirm({
+                title: 'ALERT!',
+                titleStyle: {textAlign: 'center'},
+                body: 'This song cannot be played. File does not exist.',
+                bodyStyle: {textAlign: 'center'},
+                actions: dismiss => (
+                    <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentCenter]}>
+                        <Button key={0} title="OK" active={true} onPress={dismiss} />
+                    </View>
+                )
+            })
+        }
+    }
 
     const onLoad = e => {
         duration = e.duration

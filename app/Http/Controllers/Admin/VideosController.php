@@ -78,7 +78,7 @@ class VideosController extends Controller
         $books = Book::pluck('id', 'title');
         try {
             DB::beginTransaction();
-            $ids = $ids_sqlite = [];
+            $ids = [];
             $i = 0; $error = $book_error = $title_error = $link_error = false;
             $csv = $request->file('csv');
             $filepath = $csv->getRealPath();
@@ -128,29 +128,6 @@ class VideosController extends Controller
                     ]);
                 }
                 $ids[] = $video['id'];
-                $video = DB::connection('sqlite')->table('videos')
-                    ->where('book_id', $book_id)
-                    ->where('chapter', $chapter)
-                    ->where('section', $section)
-                    ->where('lesson', $lesson)
-                    ->where('title', $title)
-                    ->first();
-                if ($video) {
-                    $video->link = $link;
-                    $video->save();
-                    $video_id = $video->id;
-                } else {
-                    $video_id = DB::connection('sqlite')->table('videos')
-                        ->insertGetId([
-                            'book_id'   => $book_id,
-                            'chapter'   => $chapter,
-                            'section'   => $section,
-                            'lesson'    => $lesson,
-                            'title'     => $title,
-                            'link'      => $link,
-                        ]);
-                }
-                $ids_sqlite[] = $video_id;
             }
             fclose($csv_file);
             if ($error || $book_error || $title_error || $link_error) {
@@ -162,9 +139,6 @@ class VideosController extends Controller
                 return back()->with('error_message', $message);
             }
             Video::whereNotIn('id', $ids)->delete();
-            DB::connection('sqlite')->table('videos')
-                ->whereNotIn('id', $ids_sqlite)
-                ->delete();
             Setting::saveSetting('videos_update', date('Y-m-d H:i:s'));
             DB::commit();
         } catch (\Exception $e) {
@@ -209,15 +183,6 @@ class VideosController extends Controller
         $video['title']     = $request['title'];
         $video['link']      = $link;
         $video->save();
-        DB::connection('sqlite')->table('videos')
-            ->insert([
-                'book_id' => $request['book'],
-                'chapter' => $request['chapter'],
-                'section' => $request['section'],
-                'lesson'  => $request['lesson'],
-                'title'   => $request['title'],
-                'link'    => $link,
-            ]);
         Setting::saveSetting('videos_update', date('Y-m-d H:i:s'));
         return redirect()->route('admin.videos.index')->with('success_message', 'Successfully added!');
     }
@@ -267,15 +232,6 @@ class VideosController extends Controller
             $video['title'] = $request['title'];
             $video['link'] = $link;
             $video->save();
-            DB::connection('sqlite')->table('videos')
-                ->where('id', $id)
-                ->update([
-                    'chapter' => $request['chapter'],
-                    'section' => $request['section'],
-                    'lesson'  => $request['lesson'],
-                    'title'   => $request['title'],
-                    'link'    => $link,
-                ]);
             Setting::saveSetting('videos_update', date('Y-m-d H:i:s'));
         }
         return back()->with('success_message', 'Successfully updated!');
@@ -287,9 +243,6 @@ class VideosController extends Controller
             return back()->with('error_message', 'Cannot find video information.');
         }
         $video->delete();
-        DB::connection('sqlite')->table('videos')
-            ->where('id', $id)
-            ->delete();
         return back()->with('info_message', 'Successfully deleted!');
     }
 }

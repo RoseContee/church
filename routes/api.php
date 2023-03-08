@@ -22,7 +22,6 @@ Route::group([
     Route::group([
         'prefix' => 'download',
     ], function() {
-        Route::get('all'        , 'DownloadController@all');
         Route::get('books'      , 'DownloadController@books');
         Route::get('curriculums', 'DownloadController@curriculums');
         Route::get('years'      , 'DownloadController@years');

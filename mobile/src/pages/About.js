@@ -20,12 +20,13 @@ export default ({ navigation, route }) => {
     const [developer, setDeveloperVal] = useState('')
 
     useEffect(() => {
-        updateData()
+        const unsubscribe = store.subscribe(() => {
+            updateData()
+        })
+        return () => {
+            unsubscribe()
+        }
     }, [])
-
-    store.subscribe(() => {
-        updateData()
-    })
 
     const updateData = () => {
         const setting = store.getState().setting

@@ -9,6 +9,7 @@ import {
 import ScalableImage from 'react-native-scalable-image'
 import Hr from '../Hr'
 import db from '../../models/curriculum'
+import download from '../../libs/download'
 import { open_tag, close_tag } from '../../libs/utils'
 import { isSM, isMD } from '../../libs/constants'
 
@@ -27,9 +28,12 @@ export default ({ navigation, route, curriculum, book, deleteBook }) => {
     const favouritePage = route && route.indexOf('Favourite') === 0
     const [favourite, setFavouriteVal] = useState(!!curriculum.favourite)
 
-    const openBook = () => {
+    const openBook = async () => {
+        let path = book.downloaded
+        if (await download.fileExists(path)) path = `file://${path}`
+        else path = book.default_path
         navigation.navigate('ViewBook', {
-            path: book.downloaded,
+            path: path,
             page: curriculum.page,
             url: book.link
         })

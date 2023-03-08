@@ -391,6 +391,7 @@ export default ({ navigation, route }) => {
                                                 category_id: result.category_id,
                                                 title: result.title,
                                                 link: result.link,
+                                                default_path: result.default_path,
                                                 downloaded: result.downloaded
                                             }
                                     }

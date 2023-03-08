@@ -5,35 +5,21 @@ import RNFetchBlob from 'rn-fetch-blob'
 export default class Database {
     constructor() {
         this.dirs = RNFetchBlob.fs.dirs
-        this.dbPath = this.dirs.DocumentDir + '/db/church.db'
     }
     connectDB() {
         return new Promise(async resolve => {
-            const exist = await this.exists()
             let db
             if (Platform.OS === 'ios') {
                 db = SQLite.openDatabase(
-                    exist ?
-                    { name: 'church.db', location: 'Documents' }
-                    : { name : 'church.db', createFromLocation : 1 },
+                    { name : 'church.db', createFromLocation : 1 },
                     () => resolve(db),
                     err => resolve(null))
             } else {
                 db = SQLite.openDatabase(
-                    exist ?
-                    { name: 'church.db', location: 'default', createFromLocation: '/db/church.db' }
-                    :
                     {name : 'church.db', createFromLocation : 1},
                     () => resolve(db),
                     err => resolve(null))
             }
-        })
-    }
-    exists() {
-        return new Promise(resolve => {
-            RNFetchBlob.fs.exists(this.dbPath)
-                .then(exist => resolve(exist))
-                .catch(() => resolve(false))
         })
     }
     async executeSql(query, args) {
@@ -152,6 +138,7 @@ export default class Database {
         return new Promise(async resolve => {
             if (!db) return resolve(false)
             const res = await this.update(conds, data)
+            if (!res) return resolve(false)
             if (res.rowsAffected) return resolve(res)
             resolve(await this.insert(data))
         })

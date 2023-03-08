@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import {
     useWindowDimensions,
     View,
@@ -10,6 +10,7 @@ import ScalableImage from 'react-native-scalable-image'
 import Pdf from 'react-native-pdf'
 import Hr from '../Hr'
 import db from '../../models/colouring'
+import download from '../../libs/download'
 import { isSM, isMD } from '../../libs/constants'
 
 import openIcon from '../../assets/images/icons/curriculum2.png'
@@ -25,11 +26,22 @@ import styles from '../../libs/styles'
 export default ({ navigation, route, colouring, onDelete }) => {
     const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
     const favouritePage = route && route.indexOf('Favourite') === 0
+    const [path, setPathVal] = useState(null)
     const [favourite, setFavouriteVal] = useState(!!colouring.favourite)
+
+    useEffect(() => {
+        const checkDownloaded = async () => {
+            let path = colouring.downloaded
+            if (await download.fileExists(path)) path = `file://${path}`
+            else path = colouring.default_path
+            setPathVal(path)
+        }
+        checkDownloaded()
+    }, [])
 
     const openBook = () => {
         navigation.navigate('ViewBook', {
-            path: colouring.downloaded,
+            path: path,
             page: colouring.page,
             url: colouring.link
         })
@@ -55,18 +67,21 @@ export default ({ navigation, route, colouring, onDelete }) => {
                     ]}
                     onPress={openBook}
                 >
-                    <Pdf source={{uri: colouring.downloaded}}
-                        fitPolicy={0} enablePaging={true}
-                        style={[
-                            styles.bgTransparent,
-                            {
-                                width: vw100 / 11 * 2 - (portrait ? 0 : c.SPACER),
-                                height: (vw100 / 11 * 2 - (portrait ? 0 : c.SPACER)) * 1.4
-                            },
-                            styles.colorBorder
-                        ]}
-                        page={colouring.page}
-                    />
+                    {
+                        path &&
+                        <Pdf source={{uri: path}}
+                            fitPolicy={0} enablePaging={true}
+                            style={[
+                                styles.bgTransparent,
+                                {
+                                    width: vw100 / 11 * 2 - (portrait ? 0 : c.SPACER),
+                                    height: (vw100 / 11 * 2 - (portrait ? 0 : c.SPACER)) * 1.4
+                                },
+                                styles.colorBorder
+                            ]}
+                            page={colouring.page}
+                        />
+                    }
                 </TouchableOpacity>
                 <View style={[
                     s.col6, s.dFlex, s.flexColumn, s.pl1, s.pr1

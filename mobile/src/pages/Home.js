@@ -12,6 +12,8 @@ import Layouts from '../components/Layouts'
 import MenuItem from '../components/menu/MainMenu'
 import Button from '../components/Button'
 import store from '../store'
+import settingDB from '../models/setting'
+import bookDB from '../models/book'
 import download from '../libs/download'
 import { isSM, isMD } from '../libs/constants' 
 
@@ -45,39 +47,51 @@ export default ({ navigation, route }) => {
     }, [])
 
     const initAPP = async () => {
-        download.setting().then(setting => {
-            if (setting) {
+        settingDB.getSetting(['version', 'developer', 'about', 'about_updated', 'terms', 'terms_updated', 'privacy', 'privacy_updated'])
+            .then(setting => {
                 store.dispatch({
                     type: 'setting/saveSetting',
                     payload: setting
                 })
-            }
+            })
+        download.setting().then(setting => {
+            if (!setting) return
+            settingDB.saveSetting(setting)
+            store.dispatch({
+                type: 'setting/saveSetting',
+                payload: setting
+            })
         })
-        download.existsDB().then(async exist => {
-            let changes
-            if (exist) {
-                const data = await download.checkChanges()
-                if (data) changes = data.changes
-            } else changes = 'all'
-            if (changes) {
-                const state = await NetInfo.fetch()
-                if (state.type != 'wifi' || !state.isConnected || !state.isInternetReachable) {
-                    confirm({
-                        title: 'ALERT!',
-                        titleStyle: {textAlign: 'center'},
-                        body: 'Connect to WiFi on your device to get updated data.',
-                        bodyStyle: {textAlign: 'center'},
-                        actions: dismiss => (
-                            <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentCenter]}>
-                                <Button key={0} title="Download" active={true} onPress={() => {getChanges(changes); dismiss()}} />
-                                <Button key={1} title="Cancel" style={[s.ml3]} onPress={dismiss} />
-                            </View>
-                        )
-                    })
-                    return
+        download.checkChanges().then(async changes => {
+            if (!changes.includes('books')) {
+                const books = await bookDB.select(null, ['id', 'downloaded'])
+                for (let i = 0; i < books.length; i++) {
+                    const book = books[i]
+                    if (!book.downloaded || !await download.fileExists(book.downloaded)) {
+                        changes += 'books,'
+                        break
+                    }
                 }
-                getChanges(changes)
             }
+            console.log('Check Changes = ', changes)
+            if (!changes) return
+            const state = await NetInfo.fetch()
+            if (state.type != 'wifi' || !state.isConnected || !state.isInternetReachable) {
+                confirm({
+                    title: 'ALERT!',
+                    titleStyle: {textAlign: 'center'},
+                    body: 'Connect to WiFi on your device to get updated data.',
+                    bodyStyle: {textAlign: 'center'},
+                    actions: dismiss => (
+                        <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentCenter]}>
+                            <Button key={0} title="Download" active={true} onPress={() => {getChanges(changes); dismiss()}} />
+                            <Button key={1} title="Cancel" style={[s.ml3]} onPress={dismiss} />
+                        </View>
+                    )
+                })
+                return
+            }
+            getChanges(changes)
         })
     }
 
