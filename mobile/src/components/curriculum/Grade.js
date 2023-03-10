@@ -78,12 +78,16 @@ export default ({
                 s.col7, s.flexRow, s.alignItemsCenter, s.pl0, s.pr0
             ]}>
                 {
-                    page !== 'list' && type === 'one' &&
-                    <RadioButton checked={selectedOne == book.id} />
-                }
-                {
-                    page !== 'list' && type === 'multiple' &&
-                    <CheckBox checked={selectedMulti.includes(book.id)} />
+                    page !== 'list' &&
+                    <>
+                        {
+                            type === 'one' &&
+                            <RadioButton checked={selectedOne == book.id} />
+                            ||
+                            type === 'multiple' &&
+                            <CheckBox checked={selectedMulti.includes(book.id)} />
+                        }
+                    </>
                 }
                 <Text style={[
                     styles.fontGilroySemiBold, styles.textPrimary, s.mb0,

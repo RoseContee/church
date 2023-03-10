@@ -8,6 +8,7 @@ import {
 import { useConfirm } from 'react-native-confirm-dialog'
 import VideoPlayer from 'react-native-video'
 import ScalableImage from 'react-native-scalable-image'
+import Button from '../Button'
 import Playbar from './Playbar'
 import download from '../../libs/download'
 import { timeFormat } from '../../libs/utils'
@@ -39,8 +40,26 @@ export default ({ video, playList, isSermonette = false }) => {
     const [currentPosition, setCurrentPositionVal] = useState(0)
 
     useEffect(() => {
-        setPauseVal(0)
+        const checkFile = async () => {
+            setPauseVal(0)
+            if (!playingVideo.downloaded || !await download.fileExists(playingVideo.downloaded)) {
+                confirm({
+                    title: 'ALERT!',
+                    titleStyle: {textAlign: 'center'},
+                    body: 'This video cannot be played. File does not exist.',
+                    bodyStyle: {textAlign: 'center'},
+                    actions: dismiss => (
+                        <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentCenter]}>
+                            <Button key={0} title="OK" active={true} onPress={dismiss} />
+                        </View>
+                    )
+                })
+            }
+        }
         checkFile()
+        return () => {
+            duration = 0
+        }
     }, [playingVideo])
 
     useEffect(() => {
@@ -50,22 +69,6 @@ export default ({ video, playList, isSermonette = false }) => {
             else if (stopEvent === 'onNext') onNext(true)
         }
     }, [pause])
-
-    const checkFile = async () => {
-        if (!playingVideo.downloaded || !await download.fileExists(playingVideo.downloaded)) {
-            confirm({
-                title: 'ALERT!',
-                titleStyle: {textAlign: 'center'},
-                body: 'This video cannot be played. File does not exist.',
-                bodyStyle: {textAlign: 'center'},
-                actions: dismiss => (
-                    <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentCenter]}>
-                        <Button key={0} title="OK" active={true} onPress={dismiss} />
-                    </View>
-                )
-            })
-        }
-    }
 
     const onLoad = e => {
         duration = e.duration
@@ -144,12 +147,7 @@ export default ({ video, playList, isSermonette = false }) => {
                                 : 300
                         }
                     ]}
-                    source={{
-                        uri: Platform.OS === 'ios' &&
-                        `ipod-library://${playingVideo.downloaded}`
-                        ||
-                        `file://${playingVideo.downloaded}`
-                    }}
+                    source={{uri: (Platform.OS === 'ios' ? 'ipod-library://' : 'file://') + playingVideo.downloaded}}
                     ref={playerRef} controls={false}
                     paused={!!pause} muted={muted}
                     onLoad={onLoad}
@@ -159,7 +157,7 @@ export default ({ video, playList, isSermonette = false }) => {
                 />
                 <Playbar maximumTrackTintColor="#a6aaad" minimumTrackTintColor="red"
                     trackStyle={{height: 2, borderRadius: 0}}
-                    thumbStyle={{width: 3, height: 10, borderRadius: 0}}
+                    // thumbStyle={{width: 3, height: 10, borderRadius: 0}}
                     video={true} playablePosition={playablePosition}
                     value={currentPosition} onChange={seekTime}
                 />

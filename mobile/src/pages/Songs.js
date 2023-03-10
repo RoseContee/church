@@ -20,6 +20,7 @@ import BootstrapStyleSheet from 'react-native-bootstrap-styles'
 const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
+import { useFocusEffect } from '@react-navigation/native'
 
 let songs = [], searchedSongs = [], offset, limit = 10, playList = []
 
@@ -35,11 +36,33 @@ export default ({ navigation, route }) => {
     const [playingSong, setPlayingSongVal] = useState(null)
 
     useEffect(() => {
+        initPage()
+        return () => {
+            clearPage()
+        }
+    }, [])
+
+    useFocusEffect(
+        React.useCallback(() => {
+            initPage()
+            return () => {
+                clearPage()
+            }
+        }, [])
+    )
+
+    const initPage = () => {
         db.search(null, favouritePage && 'favourite' || downloadPage && 'download').then(data => {
             initSearchedResults(songs = data)
             setLoadingVal(false)
         })
-    }, [])
+    }
+
+    const clearPage = () => {
+        songs = searchedSongs = []
+        offset = 0
+        setLoadingVal(true), setKeywordVal(''), setNumberVal(0), setResultsVal([]), setPlayingSongVal(null)
+    }
 
     const initSearchedResults = results => {
         searchedSongs = results, offset = 0
@@ -61,6 +84,17 @@ export default ({ navigation, route }) => {
         if (isCloseToBottom(nativeEvent) && !playingSong && offset + limit < searchedSongs.length) {
             setResultsVal(results.concat(searchedSongs.slice(offset += limit, offset + limit)))
         }
+    }
+
+    const updateSong = (id, path) => {
+        songs = songs.map(el => {
+            if (el.id == id) {el.downloaded = path, el.favourite = 1}
+            return el
+        })
+        searchedSongs = searchedSongs.map(el => {
+            if (el.id == id) {el.downloaded = path, el.favourite = 1}
+            return el
+        })
     }
 
     const deleteSong = id => {
@@ -138,7 +172,7 @@ export default ({ navigation, route }) => {
                         results.map((result, index) => {
                             return (
                                 <SearchResultItem key={index} navigation={navigation} route={route.name}
-                                    song={result} deleteSong={deleteSong} onPlay={playSong}
+                                    song={result} updateSong={updateSong} deleteSong={deleteSong} onPlay={playSong}
                                 />
                             )
                         })

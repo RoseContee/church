@@ -28,7 +28,6 @@ export default ({ navigation, route }) => {
             <Pdf source={{uri: path}}
                 fitPolicy={0} spacing={3}
                 style={[styles.bgTransparent, {height: height}]}
-                ref={pdf => this.pdf = pdf}
                 page={page || 1}
             />
         </Layouts>

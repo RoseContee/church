@@ -20,6 +20,7 @@ import BootstrapStyleSheet from 'react-native-bootstrap-styles'
 const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
+import { useFocusEffect } from '@react-navigation/native'
 
 let videos = [], searchedVideos = [], offset, limit = 10, playList = []
 
@@ -35,11 +36,33 @@ export default ({ navigation, route }) => {
     const [playingVideo, setPlayingVideoVal] = useState(null)
 
     useEffect(() => {
+        initPage()
+        return () => {
+            clearPage()
+        }
+    }, [])
+
+    useFocusEffect(
+        React.useCallback(() => {
+            initPage()
+            return () => {
+                clearPage()
+            }
+        }, [])
+    )
+
+    const initPage = () => {
         db.search(null, favouritePage && 'favourite' || downloadPage && 'download').then(data => {
             initSearchedResults(videos = data)
             setLoadingVal(false)
         })
-    }, [])
+    }
+
+    const clearPage = () => {
+        videos = searchedVideos = []
+        offset = 0
+        setLoadingVal(true), setKeywordVal(''), setNumberVal(0), setResultsVal([]), setPlayingVideoVal(null)
+    }
 
     const initSearchedResults = results => {
         searchedVideos = results, offset = 0
@@ -61,6 +84,17 @@ export default ({ navigation, route }) => {
         if (isCloseToBottom(nativeEvent) && !playingVideo && offset + limit < searchedVideos.length) {
             setResultsVal(results.concat(searchedVideos.slice(offset += limit, offset + limit)))
         }
+    }
+
+    const updateVideo = (id, path) => {
+        videos = videos.map(el => {
+            if (el.id == id) {el.downloaded = path, el.favourite = 1}
+            return el
+        })
+        searchedVideos = searchedVideos.map(el => {
+            if (el.id == id) {el.downloaded = path, el.favourite = 1}
+            return el
+        })
     }
 
     const deleteVideo = id => {
@@ -138,7 +172,7 @@ export default ({ navigation, route }) => {
                         results.map((result, index) => {
                             return (
                                 <SearchResultItem key={index} navigation={navigation} route={route.name}
-                                    video={result} deleteVideo={deleteVideo} onPlay={playVideo}
+                                    video={result} updateVideo={updateVideo} deleteVideo={deleteVideo} onPlay={playVideo}
                                 />
                             )
                         })

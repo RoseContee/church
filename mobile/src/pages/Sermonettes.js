@@ -20,6 +20,7 @@ import BootstrapStyleSheet from 'react-native-bootstrap-styles'
 const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
+import { useFocusEffect } from '@react-navigation/native'
 
 let sermonettes = [], searchedSermonettes = [], offset, limit = 10, playList = []
 
@@ -35,11 +36,33 @@ export default ({ navigation, route }) => {
     const [playingSermonette, setPlayingSermonetteVal] = useState(null)
 
     useEffect(() => {
+        initPage()
+        return () => {
+            clearPage()
+        }
+    }, [])
+
+    useFocusEffect(
+        React.useCallback(() => {
+            initPage()
+            return () => {
+                clearPage()
+            }
+        }, [])
+    )
+
+    const initPage = () => {
         db.search(null, favouritePage && 'favourite' || downloadPage && 'download').then(data => {
             initSearchedResults(sermonettes = data)
             setLoadingVal(false)
         })
-    }, [])
+    }
+
+    const clearPage = () => {
+        sermonettes = searchedSermonettes = []
+        offset = 0
+        setLoadingVal(true), setKeywordVal(''), setNumberVal(0), setResultsVal([]), setPlayingSermonetteVal(null)
+    }
 
     const initSearchedResults = results => {
         searchedSermonettes = results, offset = 0
@@ -59,6 +82,17 @@ export default ({ navigation, route }) => {
         if (isCloseToBottom(nativeEvent) && !playingSermonette && offset + limit < searchedSermonettes.length) {
             setResultsVal(results.concat(searchedSermonettes.slice(offset += limit, offset + limit)))
         }
+    }
+
+    const updateSermonette = (id, path) => {
+        sermonettes = sermonettes.map(el => {
+            if (el.id == id) {el.downloaded = path, el.favourite = 1}
+            return el
+        })
+        searchedSermonettes = searchedSermonettes.map(el => {
+            if (el.id == id) {el.downloaded = path, el.favourite = 1}
+            return el
+        })
     }
 
     const deleteSermonette = id => {
@@ -137,7 +171,7 @@ export default ({ navigation, route }) => {
                         results.map((result, index) => {
                             return (
                                 <SearchResultItem key={index} navigation={navigation} route={route.name}
-                                    sermonette={result} deleteSermonette={deleteSermonette} onPlay={playSermonette}
+                                    sermonette={result} updateSermonette={updateSermonette} deleteSermonette={deleteSermonette} onPlay={playSermonette}
                                 />
                             )
                         })

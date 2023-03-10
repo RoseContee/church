@@ -14,7 +14,6 @@ import Button from '../Button'
 import store from '../../store'
 import db from '../../models/sermonette'
 import download from '../../libs/download'
-import { byteFormat } from '../../libs/utils'
 import { isSM, isMD } from '../../libs/constants'
 
 import downloadIcon from '../../assets/images/icons/download2.png'
@@ -29,7 +28,7 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
-export default ({ navigation, route, sermonette, deleteSermonette, onPlay }) => {
+export default ({ navigation, route, sermonette, updateSermonette, deleteSermonette, onPlay }) => {
     const favouritePage = route && route.indexOf('Favourite') === 0,
         downloadPage = route && route.indexOf('Download') === 0,
         netInfo = useNetInfo(),
@@ -41,23 +40,20 @@ export default ({ navigation, route, sermonette, deleteSermonette, onPlay }) => 
 
     useEffect(() => {
         download.fileExists(sermonette.downloaded).then(exist => setDownloadedVal(exist))
-
         const unsubscribe = store.subscribe(() => {
             const sermonettes = store.getState().sermonette,
                 v = sermonettes.find(el => el.id == sermonette.id)
             if (v && v.downloading) {
                 if (v.progress == 100) {
-                    setDownloadedVal(true)
+                    updateSermonette(v.id, v.path)
+                    setFavouriteVal(true), setDownloadedVal(true)
                 } else {
-                    setDownloadingVal(true)
-                    setDownloadingProgressVal(v.progress)
+                    setDownloadingVal(true), setDownloadingProgressVal(v.progress)
                 }
             }
         })
-
         return () => {
-            setDownloadingVal(false)
-            setDownloadingProgressVal(0)
+            setDownloadingVal(false), setDownloadingProgressVal(0), setDownloadedVal(false), setFavouriteVal(false)
             unsubscribe()
         }
     }, [])
@@ -100,11 +96,9 @@ export default ({ navigation, route, sermonette, deleteSermonette, onPlay }) => 
         setDownloadingVal(true)
         download.youtubeLinks(sermonette.link).then(url => {
             if (!url) return resetDownloading()
-            const sermonettePath = download.sermonettePath + `/${sermonette.id}.mp4`
-            const downloadTask = download.downloadMedia(url, sermonettePath), taskId = downloadTask.taskId
-            download.freeSpace().then(free => {
-                if (free !== null) toast.show(`Available space ${byteFormat(free)}`)
-            })
+            const sermonettePath = download.sermonettePath + `/${sermonette.id}.mp4`,
+                downloadTask = download.downloadMedia(url, sermonettePath),
+                taskId = downloadTask.taskId
             store.dispatch({
                 type: 'sermonette/download',
                 payload: {id: sermonette.id, taskId: taskId}
@@ -132,7 +126,7 @@ export default ({ navigation, route, sermonette, deleteSermonette, onPlay }) => 
                         setFavouriteVal(true)
                         store.dispatch({
                             type: 'sermonette/complete',
-                            payload: {id: sermonette.id}
+                            payload: {id: sermonette.id, path: path}
                         })
                     })
             })
@@ -166,6 +160,7 @@ export default ({ navigation, route, sermonette, deleteSermonette, onPlay }) => 
             db.update({id: sermonette.id}, {downloaded: null})
                 .then(() => {
                     download.deleteDownload(sermonette.downloaded)
+                    cancelDownload()
                     deleteSermonette(sermonette.id)
                 })
         }

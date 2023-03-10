@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { useFocusEffect } from '@react-navigation/native'
 import {
     useWindowDimensions,
     View,
@@ -49,13 +50,17 @@ export default ({ navigation, route }) => {
             : category == 3 ? 'HYMNS OF PRAISE'
             : category == 4 ? 'CONTEMPORARY ISSUES'
             : category == 5 ? 'CHURCH AGAPE'
-            : 'SPIRITUAL SUBJECTS'
-    const scrollRef = useRef(), yearRef = useRef()
+            : 'SPIRITUAL SUBJECTS',
+        currentYear = new Date().getFullYear().toString(),
+        scrollRef = useRef(),
+        yearRef = useRef()
+
+
     const [books, setBooksVal] = useState([])
     const [page, setPageVal] = useState('list') //list, search
 
     const [index, setIndexVal] = useState('cover')
-    const [year, setYearVal] = useState(new Date().getFullYear().toString())
+    const [year, setYearVal] = useState(currentYear)
 
     const [loading, setLoadingVal] = useState(false)
     const [type, setTypeVal] = useState('all')
@@ -66,7 +71,22 @@ export default ({ navigation, route }) => {
     const [number, setNumberVal] = useState(0)
 
     useEffect(() => {
-        searchingKeyword = null
+        initPage()
+        return () => {
+            clearPage()
+        }
+    }, [route])
+
+    useFocusEffect(
+        React.useCallback(() => {
+            initPage()
+            return () => {
+                clearPage()
+            }
+        }, [route])
+    )
+
+    const initPage = () => {
         if (!favouritePage) {
             limit = 1000
             bookDB.select({category_id: category}).then(books => setBooksVal(books))
@@ -79,7 +99,16 @@ export default ({ navigation, route }) => {
                 setLoadingVal(false)
             })
         }
-    }, [route])
+    }
+
+    const clearPage = () => {
+        searchingKeyword = searching = selectedBooks = noMore = firstSearch = false
+        offset = 0
+        curriculums = searchedCurriulums = []
+        setBooksVal([]), setPageVal('list'), setIndexVal('cover'), setYearVal(currentYear)
+        setLoadingVal(false), setTypeVal('all'), setSelectedOneVal(null), setSelectedMultiVal([])
+        setSearchedVal(false), setResultsVal([]), setNumberVal(0)
+    }
 
     const initSearchedResults = results => {
         searchedCurriulums = results, offset = 0
@@ -172,7 +201,7 @@ export default ({ navigation, route }) => {
     }
 
     return (
-        <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={title}
+        <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={title} curriculum={page}
             loading={(category != 1 || page == 'search' || favouritePage) && loading} scrollRef={scrollRef} onScroll={onScroll}
             openCurriculum={page => setPageVal(page)}
             hideSearchBox={(category == 1 && page === 'list') || (favouritePage && !curriculums.length)}
@@ -180,176 +209,156 @@ export default ({ navigation, route }) => {
             onChangeText={favouritePage && searchFavouriteBook}
         >
             {
-                !favouritePage && category == 1 && page === 'list' &&
-                <View style={[
-                    s.flexRow, s.flexWrap, s.alignItemsCenter
-                ]}>
-                    <Text style={[
-                        styles.fontGilroySemiBold, s.textWhite, styles.fs12,
-                        portrait ? s.mr1 : s.mr2,
-                        isSM || isMD ? s.mb2 : s.mb3
-                    ]}>
-                        Open Index Year On
-                    </Text>
-                    <View style={[s.flexRow, s.flexWrap, s.alignItemsCenter]}>
-                        <View style={[
-                            s.flexRow, s.alignItemsCenter,
-                            portrait ? s.mr1 : s.mr2,
-                            isSM || isMD ? s.mb2 : s.mb3,
-                        ]}>
-                            <Button
-                                style={[
-                                    isSM && {paddingTop: c.SPACER * .1, paddingBottom: c.SPACER * .1},
-                                    isSM ? s.px1 : (portrait && s.px2)
-                                ]}
-                                title={'Cover Page'}
-                                active={index === 'cover'}
-                                onPress={() => setIndexVal('cover')}
-                            />
-                        </View>
-                        <View style={[
-                            s.flexRow, s.alignItemsCenter,
-                            isSM || isMD ? s.mb2 : s.mb3,
-                        ]}>
-                            <Button
-                                style={[
-                                    portrait ? s.mr1 : s.mr2,
-                                    isSM && {paddingTop: c.SPACER * .1, paddingBottom: c.SPACER * .1},
-                                    isSM ? s.px1 : (portrait && s.px2)
-                                ]}
-                                title={'Curriculum Page For Year'}
-                                active={index === 'curriculum'}
-                                onPress={() => setIndexVal('curriculum')}
-                            />
-                            <TextInput maxLength={4}
-                                keyboardType="number-pad"
-                                style={[
-                                    styles.curriculumYearInput, styles.fs10,
-                                    {width: portrait ? 40 : 50},
-                                    {height: isSM ? 18 : 23},
-                                ]}
-                                ref={yearRef} value={year}
-                                onChange={({ nativeEvent: { text} }) => setYearVal(text)}
-                                onPressIn={() => setIndexVal('curriculum')}
-                            />
-                        </View>
-                    </View>
-                </View>
-                ||
                 !favouritePage && category == 1 &&
-                <View style={[
-                    s.flexRow, s.flexWrap, s.alignItemsCenter
-                ]}>
-                    <Text style={[
-                        styles.fontGilroySemiBold, s.textWhite, styles.fs12,
-                        portrait ? s.mr1 : s.mr2,
-                        isSM || isMD ? s.mb2 : s.mb3,
-                    ]}>
-                        Select Book:
-                    </Text>
-                    <View style={[s.flexRow, s.flexWrap, s.alignItemsCenter]}>
-                        <Button
-                            style={[
-                                s.mr1,
-                                isSM && {paddingTop: c.SPACER * .1, paddingBottom: c.SPACER * .1},
-                                isSM ? s.px1 : (portrait && s.px2),
-                                isSM || isMD ? s.mb2 : s.mb3
-                            ]}
-                            title={'All Books'}
-                            active={type === 'all'}
-                            onPress={() => setTypeVal('all')}
-                        />
-                        <Button
-                            style={[
-                                s.mr1,
-                                isSM && {paddingTop: c.SPACER * .1, paddingBottom: c.SPACER * .1},
-                                isSM ? s.px1 : (portrait && s.px2),
-                                isSM || isMD ? s.mb2 : s.mb3
-                            ]}
-                            title={'One Book'}
-                            active={type === 'one'}
-                            onPress={() => setTypeVal('one')}
-                        />
-                        <Button
-                            style={[
-                                isSM && {paddingTop: c.SPACER * .1, paddingBottom: c.SPACER * .1},
-                                isSM ? s.px1 : (portrait && s.px2),
-                                isSM || isMD ? s.mb2 : s.mb
-                            ]}
-                            title={'Multiple Books'}
-                            active={type === 'multiple'}
-                            onPress={() => setTypeVal('multiple')}
-                        />
-                    </View>
-                </View>
-            }
-            {
-                <View>
+                <>
                     {
-                        !favouritePage && category == 1 &&
-                        <Hr style={[s.mt1, isSM && s.mb2]} />
-                    }
-                    <View style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter, s.mb2]}>
-                        <Text
-                            style={[
-                                styles.fontGilroyExtraBold, s.textWhite,
-                                (
-                                    isSM ? styles.fs14
-                                    : isMD ? styles.fs17
-                                    : styles.fs20
-                                )
-                            ]}
-                        >
-                            { favouritePage && 'Favourite' } Books
-                        </Text>
-                        {
-                            favouritePage &&
+                        page === 'list' &&
+                        <View style={[
+                            s.flexRow, s.flexWrap, s.alignItemsCenter
+                        ]}>
                             <Text style={[
-                                styles.fontGilroyExtraBold, styles.textActive,
-                                (
-                                    isSM ? styles.fs10
-                                    : isMD ? styles.fs12
-                                    : styles.fs14
-                                )
+                                styles.fontGilroySemiBold, s.textWhite, styles.fs12,
+                                portrait ? s.mr1 : s.mr2,
+                                isSM || isMD ? s.mb2 : s.mb3
                             ]}>
-                                ({ books.length })
+                                Open Index Year On
                             </Text>
-                        }
-                    </View>
-                    {books.map((book, i) => {
-                        return (
-                            <Grade key={i} navigation={navigation} favouritePage={favouritePage} book={book}
-                                page={page} index={index} year={year} type={type}
-                                selectedOne={selectedOne} selectedMulti={selectedMulti}
-                                onWarning={yearWarning}
-                                onSelect={() => selectBook(book.id)}
-                                onDelete={() => deleteFavouriteBook(book.id)}
-                            />
-                        )
-                    })}
-                </View>
-            }
-            <Hr style={[isSM && s.my2]} />
-            {
-                !favouritePage && (category != 1 || page === 'search') && searched &&
-                <View onLayout={({nativeEvent: {layout: {y}}}) => {
-                    if (firstSearch) {
-                        firstSearch = false
-                        scrollRef.current.scrollTo({x: 0, y: y, animated: true})
+                            <View style={[s.flexRow, s.flexWrap, s.alignItemsCenter]}>
+                                <View style={[
+                                    s.flexRow, s.alignItemsCenter,
+                                    portrait ? s.mr1 : s.mr2,
+                                    isSM || isMD ? s.mb2 : s.mb3,
+                                ]}>
+                                    <Button
+                                        style={[
+                                            isSM && {paddingTop: c.SPACER * .1, paddingBottom: c.SPACER * .1},
+                                            isSM ? s.px1 : (portrait && s.px2)
+                                        ]}
+                                        title={'Cover Page'}
+                                        active={index === 'cover'}
+                                        onPress={() => setIndexVal('cover')}
+                                    />
+                                </View>
+                                <View style={[
+                                    s.flexRow, s.alignItemsCenter,
+                                    isSM || isMD ? s.mb2 : s.mb3,
+                                ]}>
+                                    <Button
+                                        style={[
+                                            portrait ? s.mr1 : s.mr2,
+                                            isSM && {paddingTop: c.SPACER * .1, paddingBottom: c.SPACER * .1},
+                                            isSM ? s.px1 : (portrait && s.px2)
+                                        ]}
+                                        title={'Curriculum Page For Year'}
+                                        active={index === 'curriculum'}
+                                        onPress={() => setIndexVal('curriculum')}
+                                    />
+                                    <TextInput maxLength={4}
+                                        keyboardType="number-pad"
+                                        style={[
+                                            styles.curriculumYearInput, styles.fs10,
+                                            {width: portrait ? 40 : 50},
+                                            {height: isSM ? 18 : 23},
+                                        ]}
+                                        ref={yearRef} value={year}
+                                        onChange={({ nativeEvent: { text} }) => setYearVal(text)}
+                                        onPressIn={() => setIndexVal('curriculum')}
+                                    />
+                                </View>
+                            </View>
+                        </View>
+                        ||
+                        <View style={[
+                            s.flexRow, s.flexWrap, s.alignItemsCenter
+                        ]}>
+                            <Text style={[
+                                styles.fontGilroySemiBold, s.textWhite, styles.fs12,
+                                portrait ? s.mr1 : s.mr2,
+                                isSM || isMD ? s.mb2 : s.mb3,
+                            ]}>
+                                Select Book:
+                            </Text>
+                            <View style={[s.flexRow, s.flexWrap, s.alignItemsCenter]}>
+                                <Button
+                                    style={[
+                                        s.mr1,
+                                        isSM && {paddingTop: c.SPACER * .1, paddingBottom: c.SPACER * .1},
+                                        isSM ? s.px1 : (portrait && s.px2),
+                                        isSM || isMD ? s.mb2 : s.mb3
+                                    ]}
+                                    title={'All Books'}
+                                    active={type === 'all'}
+                                    onPress={() => setTypeVal('all')}
+                                />
+                                <Button
+                                    style={[
+                                        s.mr1,
+                                        isSM && {paddingTop: c.SPACER * .1, paddingBottom: c.SPACER * .1},
+                                        isSM ? s.px1 : (portrait && s.px2),
+                                        isSM || isMD ? s.mb2 : s.mb3
+                                    ]}
+                                    title={'One Book'}
+                                    active={type === 'one'}
+                                    onPress={() => setTypeVal('one')}
+                                />
+                                <Button
+                                    style={[
+                                        isSM && {paddingTop: c.SPACER * .1, paddingBottom: c.SPACER * .1},
+                                        isSM ? s.px1 : (portrait && s.px2),
+                                        isSM || isMD ? s.mb2 : s.mb
+                                    ]}
+                                    title={'Multiple Books'}
+                                    active={type === 'multiple'}
+                                    onPress={() => setTypeVal('multiple')}
+                                />
+                            </View>
+                        </View>
                     }
-                }}>
-                    <Text style={[
-                        styles.fontGilroyExtraBold, s.textWhite, {marginBottom: -c.SPACERS[1]},
+                    <Hr style={[s.mt1, isSM && s.mb2]} />
+                </>
+            }
+            <View style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter, s.mb2]}>
+                <Text
+                    style={[
+                        styles.fontGilroyExtraBold, s.textWhite,
                         (
                             isSM ? styles.fs14
                             : isMD ? styles.fs17
                             : styles.fs20
                         )
+                    ]}
+                >
+                    { favouritePage && 'Favourite' } Books
+                </Text>
+                {
+                    favouritePage &&
+                    <Text style={[
+                        styles.fontGilroyExtraBold, styles.textActive,
+                        (
+                            isSM ? styles.fs10
+                            : isMD ? styles.fs12
+                            : styles.fs14
+                        )
                     ]}>
-                        Search Results
+                        ({ books.length })
                     </Text>
-                </View>
-                ||
+                }
+            </View>
+            {
+                books.map((book, i) => {
+                    return (
+                        <Grade key={i} navigation={navigation} favouritePage={favouritePage} book={book}
+                            page={page} index={index} year={year} type={type}
+                            selectedOne={selectedOne} selectedMulti={selectedMulti}
+                            onWarning={yearWarning}
+                            onSelect={() => selectBook(book.id)}
+                            onDelete={() => deleteFavouriteBook(book.id)}
+                        />
+                    )
+                })
+            }
+            <Hr style={[isSM && s.my2]} />
+            {
                 favouritePage &&
                 <View style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter]}>
                     <Text style={[
@@ -373,10 +382,29 @@ export default ({ navigation, route }) => {
                         ({ number })
                     </Text>
                 </View>
+                ||
+                (category != 1 || page === 'search') && searched &&
+                <View onLayout={({nativeEvent: {layout: {y}}}) => {
+                    if (firstSearch) {
+                        firstSearch = false
+                        scrollRef.current.scrollTo({x: 0, y: y, animated: true})
+                    }
+                }}>
+                    <Text style={[
+                        styles.fontGilroyExtraBold, s.textWhite, {marginBottom: -c.SPACERS[1]},
+                        (
+                            isSM ? styles.fs14
+                            : isMD ? styles.fs17
+                            : styles.fs20
+                        )
+                    ]}>
+                        Search Results
+                    </Text>
+                </View>
             }
             {
                 (favouritePage || ((category != 1 || page === 'search') && searched)) &&
-                <View>
+                <>
                     {
                         results.length &&
                         results.map((result, index) => {
@@ -403,7 +431,7 @@ export default ({ navigation, route }) => {
                         (!favouritePage || searchingKeyword) &&
                         <SearchEmpty />
                     }
-                </View>
+                </>
             }
         </Layouts>
     )

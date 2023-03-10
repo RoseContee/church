@@ -41,7 +41,7 @@ const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
 
 export default ({
-    children, navigation, route, titleIcon, title,
+    children, navigation, route, titleIcon, title, curriculum,
     loading, scrollRef, onScroll, setScrollHeight,
     hideSearchBox, playingMedia,
     onBack, openCurriculum, onOpenBrowser,
@@ -51,22 +51,18 @@ export default ({
         homePage = route === 'Home'
 
     const [version, setVersionVal] = useState('')
-    const [curriculum, setCurriculumVal] = useState('list')
     const [sidebarPosition, setSidebarPositionVal] = useState(-SidebarWidth)
 
     useEffect(() => {
-        updateVersion()
+        const unsubscribe = store.subscribe(() => {
+            const app_version = store.getState().setting.version || APP_VERSION
+            setVersionVal(app_version)
+            changeVersion && changeVersion(app_version)
+        })
+        return () => {
+            unsubscribe()
+        }
     }, [])
-
-    store.subscribe(() => {
-        updateVersion()
-    })
-
-    const updateVersion = () => {
-        const app_version = store.getState().setting.version || APP_VERSION
-        setVersionVal(app_version)
-        changeVersion && changeVersion(app_version)
-    }
 
     const toggleSidebarMenu = async () => {
         let step = -27 * 5, position = sidebarPosition
@@ -84,12 +80,6 @@ export default ({
         openPage(page)
         setSidebarPositionVal(-SidebarWidth)
     }
-
-    const openCurriculumPage = page => {
-        openCurriculum(page)
-        setCurriculumVal(page)
-    }
-
     const openPage = page => {
         if (page == 'Curriculum') navigation.navigate('Book', {category: 1})
         else navigation.navigate(page)
@@ -178,308 +168,305 @@ export default ({
                                         onPress={toggleSidebarMenu}
                                     />
                                 </View>
-                            }
-                            {
-                                !homePage &&
-                                <View style={[
-                                    styles.headerBackground,
-                                    {
-                                        top: -1,
-                                        width: vw100,
-                                        height: isSM ? (portrait ? c.SPACER * 1 + 41 + 20 + 35 : c.SPACER * .25 + 33 + 30)
-                                                : isMD ? (portrait ? c.SPACER * 1.5 + 50 + 27 + 40 : c.SPACER * .5 + 33 + 35)
-                                                : (portrait ? c.SPACER * 1.5 + 70 + 35 + 60 : c.SPACER * .5 + 55 + 50)
-                                    }
-                                ]}>
-                                    <Image source={portrait ? backgroundPortraitHeader : backgroundLandscapeHeader}
-                                        style={[styles.headerBackground, {width: vw100, height: '100%', bottom: 0}]}
-                                    />
-                                </View>
-                            }
-                            {
-                                !homePage &&
-                                <View style={[
-                                    {
-                                        height: isSM ? (portrait ? 41 : 33)
-                                                : isMD ? (portrait ? 50 : 33)
-                                                : (portrait ? 70 : 55)
-                                    }
-                                ]}>
+                                ||
+                                <>
                                     <View style={[
-                                        styles.logo,
-                                        {top: c.SPACER * (isSM || isMD ? (portrait ? -.5 : 0) : -.25)}
+                                        styles.headerBackground,
+                                        {
+                                            top: -1,
+                                            width: vw100,
+                                            height: isSM ? (portrait ? c.SPACER * 1 + 41 + 20 + 35 : c.SPACER * .25 + 33 + 30)
+                                                    : isMD ? (portrait ? c.SPACER * 1.5 + 50 + 27 + 40 : c.SPACER * .5 + 33 + 35)
+                                                    : (portrait ? c.SPACER * 1.5 + 70 + 35 + 60 : c.SPACER * .5 + 55 + 50)
+                                        }
                                     ]}>
-                                        <ScalableImage source={logo}
-                                            width={
-                                                isSM || isMD ? (portrait ? 80 : 55) : 95
-                                            }
+                                        <Image source={portrait ? backgroundPortraitHeader : backgroundLandscapeHeader}
+                                            style={[styles.headerBackground, {width: vw100, height: '100%', bottom: 0}]}
                                         />
                                     </View>
-                                    <View style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter, s.mt1]}>
-                                        <TouchableOpacity onPress={() => onBack ? onBack() : navigation.goBack()}
-                                            style={[
-                                                isSM || isMD ? s.ml0 : s.ml2,
-                                                s.pr3
-                                            ]}
-                                        >
-                                            <ScalableImage source={backIcon}
-                                                height={
-                                                    isSM ? 18
-                                                    : isMD ? 22
-                                                    : 30
+                                    <View style={[
+                                        {
+                                            height: isSM ? (portrait ? 41 : 33)
+                                                    : isMD ? (portrait ? 50 : 33)
+                                                    : (portrait ? 70 : 55)
+                                        }
+                                    ]}>
+                                        <View style={[
+                                            styles.logo,
+                                            {top: c.SPACER * (isSM || isMD ? (portrait ? -.5 : 0) : -.25)}
+                                        ]}>
+                                            <ScalableImage source={logo}
+                                                width={
+                                                    isSM || isMD ? (portrait ? 80 : 55) : 95
                                                 }
                                             />
-                                        </TouchableOpacity>
-                                        <View style={[s.flexRow, s.alignItemsCenter]}>
-                                            {
-                                                title === 'CURRICULUM' && !portrait &&
-                                                <TouchableOpacity onPress={() => openCurriculumPage('list')}>
-                                                    <Image source={curriculum === 'list' ? bookActiveIcon : bookIcon}
-                                                        style={[
-                                                            {
-                                                                width: isSM ? 20
-                                                                        : isMD ? 27
-                                                                        : 35,
-                                                                height: isSM ? 20
-                                                                        : isMD ? 27
-                                                                        : 35
-                                                            },
-                                                            isSM || isMD ? s.mr2 : s.mr3
-                                                        ]}
+                                        </View>
+                                        <View style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter, s.mt1]}>
+                                            <TouchableOpacity onPress={() => onBack ? onBack() : navigation.goBack()}
+                                                style={[
+                                                    isSM || isMD ? s.ml0 : s.ml2,
+                                                    s.pr3
+                                                ]}
+                                            >
+                                                <ScalableImage source={backIcon}
+                                                    height={
+                                                        isSM ? 18
+                                                        : isMD ? 22
+                                                        : 30
+                                                    }
+                                                />
+                                            </TouchableOpacity>
+                                            <View style={[s.flexRow, s.alignItemsCenter]}>
+                                                {
+                                                    title === 'CURRICULUM' && !portrait &&
+                                                    <TouchableOpacity onPress={() => openCurriculum('list')}>
+                                                        <Image source={curriculum === 'list' ? bookActiveIcon : bookIcon}
+                                                            style={[
+                                                                {
+                                                                    width: isSM ? 20
+                                                                            : isMD ? 27
+                                                                            : 35,
+                                                                    height: isSM ? 20
+                                                                            : isMD ? 27
+                                                                            : 35
+                                                                },
+                                                                isSM || isMD ? s.mr2 : s.mr3
+                                                            ]}
+                                                        />
+                                                    </TouchableOpacity>
+                                                }
+                                                {
+                                                    title === 'CURRICULUM' && !portrait &&
+                                                    <TouchableOpacity onPress={() => openCurriculum('search')}>
+                                                        <Image source={curriculum !== 'list' ? searchActiveIcon : searchIcon}
+                                                            style={[
+                                                                {
+                                                                    width: isSM ? 20
+                                                                            : isMD ? 27
+                                                                            : 35,
+                                                                    height: isSM ? 20
+                                                                            : isMD ? 27
+                                                                            : 35
+                                                                },
+                                                                isSM || isMD ? s.mr2 : s.mr3
+                                                            ]}
+                                                        />
+                                                    </TouchableOpacity>
+                                                }
+                                                {
+                                                    route === 'ViewBook' && !portrait &&
+                                                    <ScalableImage source={browserIcon}
+                                                        height={
+                                                            isSM ? 20
+                                                            : isMD ? 27
+                                                            : 35
+                                                        }
+                                                        style={isSM || isMD ? s.mr2 : s.mr3}
+                                                        onPress={onOpenBrowser}
                                                     />
-                                                </TouchableOpacity>
-                                            }
-                                            {
-                                                title === 'CURRICULUM' && !portrait &&
-                                                <TouchableOpacity onPress={() => openCurriculumPage('search')}>
-                                                    <Image source={curriculum !== 'list' ? searchActiveIcon : searchIcon}
-                                                        style={[
-                                                            {
-                                                                width: isSM ? 20
-                                                                        : isMD ? 27
-                                                                        : 35,
-                                                                height: isSM ? 20
-                                                                        : isMD ? 27
-                                                                        : 35
-                                                            },
-                                                            isSM || isMD ? s.mr2 : s.mr3
-                                                        ]}
-                                                    />
-                                                </TouchableOpacity>
-                                            }
-                                            {
-                                                route === 'ViewBook' && !portrait &&
-                                                <ScalableImage source={browserIcon}
+                                                }
+                                                <ScalableImage source={heartIcon}
                                                     height={
                                                         isSM ? 20
                                                         : isMD ? 27
                                                         : 35
                                                     }
                                                     style={isSM || isMD ? s.mr2 : s.mr3}
+                                                    onPress={() => openPage('Favourites')}
+                                                />
+                                                <ScalableImage source={menuIcon}
+                                                    height={
+                                                        isSM ? 18
+                                                        : isMD ? 22
+                                                        : 30
+                                                    }
+                                                    onPress={toggleSidebarMenu}
+                                                />
+                                            </View>
+                                        </View>
+                                    </View>
+                                    {
+                                        portrait &&
+                                        <View style={[
+                                            s.flexRow, s.alignItemsCenter,
+                                            route !== 'ViewBook' ? s.justifyContentBetween : s.justifyContentEnd,
+                                        ]}>
+                                            {
+                                                route !== 'ViewBook' &&
+                                                <View style={[s.flexRow, s.alignItemsCenter]}>
+                                                    <ScalableImage source={titleIcon}
+                                                        height={
+                                                            isSM ? 15
+                                                            : isMD ? 16
+                                                            : 27
+                                                        }
+                                                    />
+                                                    <Text style={[
+                                                        styles.headerTitle, s.ml1,
+                                                        {width: titleWidth},
+                                                        (
+                                                            isSM ? styles.fs18
+                                                            : isMD ? styles.fs21
+                                                            : styles.fs33
+                                                        )
+                                                    ]}>
+                                                        { title }
+                                                    </Text>
+                                                </View>
+                                            }
+                                            {
+                                                title === 'CURRICULUM' &&
+                                                <View style={[s.flexRow, s.alignItemsCenter]}>
+                                                    <TouchableOpacity onPress={() => openCurriculum('list')}>
+                                                        <Image source={curriculum === 'list' ? bookActiveIcon : bookIcon}
+                                                            style={[
+                                                                {
+                                                                    width: isSM ? 20
+                                                                            : isMD ? 27
+                                                                            : 35,
+                                                                    height: isSM ? 20
+                                                                            : isMD ? 27
+                                                                            : 35
+                                                                },
+                                                                isSM || isMD ? s.mr1 : s.mr2
+                                                            ]}
+                                                        />
+                                                    </TouchableOpacity>
+                                                    <TouchableOpacity onPress={() => openCurriculum('search')}>
+                                                        <Image source={curriculum !== 'list' ? searchActiveIcon : searchIcon}
+                                                            style={[
+                                                                {
+                                                                    width: isSM ? 20
+                                                                            : isMD ? 27
+                                                                            : 35,
+                                                                    height: isSM ? 20
+                                                                            : isMD ? 27
+                                                                            : 35
+                                                                }
+                                                            ]}
+                                                        />
+                                                    </TouchableOpacity>
+                                                </View>
+                                            }
+                                            {
+                                                route === 'ViewBook' &&
+                                                <ScalableImage source={browserIcon}
+                                                    height={
+                                                        isSM ? 20
+                                                        : isMD ? 27
+                                                        : 35
+                                                    }
                                                     onPress={onOpenBrowser}
                                                 />
                                             }
-                                            <ScalableImage source={heartIcon}
-                                                height={
-                                                    isSM ? 20
-                                                    : isMD ? 27
-                                                    : 35
-                                                }
-                                                style={isSM || isMD ? s.mr2 : s.mr3}
-                                                onPress={() => openPage('Favourites')}
-                                            />
-                                            <ScalableImage source={menuIcon}
-                                                height={
-                                                    isSM ? 18
-                                                    : isMD ? 22
-                                                    : 30
-                                                }
-                                                onPress={toggleSidebarMenu}
-                                            />
-                                        </View>
-                                    </View>
-                                </View>
-                            }
-                            {
-                                !homePage && portrait &&
-                                <View style={[
-                                    s.flexRow, s.alignItemsCenter,
-                                    route !== 'ViewBook' ? s.justifyContentBetween : s.justifyContentEnd,
-                                ]}>
-                                    {
-                                        route !== 'ViewBook' &&
-                                        <View style={[s.flexRow, s.alignItemsCenter]}>
-                                            <ScalableImage source={titleIcon}
-                                                height={
-                                                    isSM ? 15
-                                                    : isMD ? 16
-                                                    : 27
-                                                }
-                                            />
-                                            <Text style={[
-                                                styles.headerTitle, s.ml1,
-                                                {width: titleWidth},
-                                                (
-                                                    isSM ? styles.fs18
-                                                    : isMD ? styles.fs21
-                                                    : styles.fs33
-                                                )
-                                            ]}>
-                                                { title }
-                                            </Text>
                                         </View>
                                     }
                                     {
-                                        title === 'CURRICULUM' &&
-                                        <View style={[s.flexRow, s.alignItemsCenter]}>
-                                            <TouchableOpacity onPress={() => openCurriculumPage('list')}>
-                                                <Image source={curriculum === 'list' ? bookActiveIcon : bookIcon}
-                                                    style={[
-                                                        {
-                                                            width: isSM ? 20
-                                                                    : isMD ? 27
-                                                                    : 35,
-                                                            height: isSM ? 20
-                                                                    : isMD ? 27
-                                                                    : 35
-                                                        },
-                                                        isSM || isMD ? s.mr1 : s.mr2
-                                                    ]}
-                                                />
-                                            </TouchableOpacity>
-                                            <TouchableOpacity onPress={() => openCurriculumPage('search')}>
-                                                <Image source={curriculum !== 'list' ? searchActiveIcon : searchIcon}
-                                                    style={[
-                                                        {
-                                                            width: isSM ? 20
-                                                                    : isMD ? 27
-                                                                    : 35,
-                                                            height: isSM ? 20
-                                                                    : isMD ? 27
-                                                                    : 35
-                                                        }
-                                                    ]}
-                                                />
-                                            </TouchableOpacity>
-                                        </View>
-                                    }
-                                    {
-                                        route === 'ViewBook' &&
-                                        <ScalableImage source={browserIcon}
-                                            height={
-                                                isSM ? 20
-                                                : isMD ? 27
-                                                : 35
-                                            }
-                                            onPress={onOpenBrowser}
-                                        />
-                                    }
-                                </View>
-                            }
-                            {
-                                !homePage && !playingMedia && route != 'ViewBook' &&
-                                <View style={[
-                                    s.flexRow,
-                                    portrait && s.alignItemsCenter,
-                                    {
-                                        height: isSM ? (portrait ? 40 : 35)
-                                                : isMD ? (portrait ? 49 : 42)
-                                                : (portrait ? 70 : 60)
-                                    }
-                                ]}>
-                                    {
-                                        !portrait &&
-                                        <View style={[{width: halfWidth}, s.mr1]}>
-                                            <View style={[
-                                                s.flexRow, s.alignItemsCenter,
-                                                {
-                                                    marginTop: isSM ? -c.SPACERS[1]
-                                                                : isMD ? -c.SPACERS[2]
-                                                                : -c.SPACERS[3]
-                                                }
-                                            ]}>
-                                                <ScalableImage source={titleIcon}
-                                                    height={
-                                                        isSM ? 15
-                                                        : isMD ? 16
-                                                        : 27
-                                                    }
-                                                />
-                                                <Text style={[
-                                                    styles.headerTitle, s.ml1,
-                                                    (
-                                                        isSM ? styles.fs18
-                                                        : isMD ? styles.fs21
-                                                        : styles.fs33
-                                                    ),
-                                                    {
-                                                        width: halfWidth
-                                                                - (
-                                                                    isSM ? 15
-                                                                    : isMD ? 16
-                                                                    : 27
-                                                                )
-                                                                - c.SPACERS[1]
-                                                    }
-                                                ]}>
-                                                    { title }
-                                                </Text>
-                                            </View>
-                                        </View>
-                                    }
-                                    {
-                                        !['Downloads', 'Favourites', 'ViewBook', 'About', 'Terms', 'Privacy'].includes(route) && !hideSearchBox &&
+                                        !playingMedia && route != 'ViewBook' &&
                                         <View style={[
-                                            (
-                                                portrait ? s.w100
-                                                : [
-                                                    s.ml1,
-                                                    {
-                                                        width: halfWidth,
-                                                        marginTop: isSM ? 5
-                                                                    : isMD ? 5
-                                                                    : 10
-                                                    }
-                                                ]
-                                            )
+                                            s.flexRow,
+                                            portrait && s.alignItemsCenter,
+                                            {
+                                                height: isSM ? (portrait ? 40 : 35)
+                                                        : isMD ? (portrait ? 49 : 42)
+                                                        : (portrait ? 70 : 60)
+                                            }
                                         ]}>
-                                            <TextInput
-                                                style={[
-                                                    styles.fontGilroyMedium, styles.textBlack, s.bgWhite, styles.br30, s.pr3,
+                                            {
+                                                !portrait &&
+                                                <View style={[{width: halfWidth}, s.mr1]}>
+                                                    <View style={[
+                                                        s.flexRow, s.alignItemsCenter,
+                                                        {
+                                                            marginTop: isSM ? -c.SPACERS[1]
+                                                                        : isMD ? -c.SPACERS[2]
+                                                                        : -c.SPACERS[3]
+                                                        }
+                                                    ]}>
+                                                        <ScalableImage source={titleIcon}
+                                                            height={
+                                                                isSM ? 15
+                                                                : isMD ? 16
+                                                                : 27
+                                                            }
+                                                        />
+                                                        <Text style={[
+                                                            styles.headerTitle, s.ml1,
+                                                            (
+                                                                isSM ? styles.fs18
+                                                                : isMD ? styles.fs21
+                                                                : styles.fs33
+                                                            ),
+                                                            {
+                                                                width: halfWidth
+                                                                        - (
+                                                                            isSM ? 15
+                                                                            : isMD ? 16
+                                                                            : 27
+                                                                        )
+                                                                        - c.SPACERS[1]
+                                                            }
+                                                        ]}>
+                                                            { title }
+                                                        </Text>
+                                                    </View>
+                                                </View>
+                                            }
+                                            {
+                                                !['Downloads', 'Favourites', 'ViewBook', 'About', 'Terms', 'Privacy'].includes(route) && !hideSearchBox &&
+                                                <View style={[
                                                     (
-                                                        isSM ? {paddingTop: c.SPACER * .05, paddingBottom: c.SPACER * .05}
-                                                        : isMD ? {paddingTop: c.SPACER * .3, paddingBottom: c.SPACER * .3}
-                                                        : {}
-                                                    ),
-                                                    isSM ? styles.fs10 : styles.fs14,
-                                                    {
-                                                        paddingLeft: c.SPACER * (
-                                                                        isSM ? 2
-                                                                        : isMD ? 2.5
-                                                                        : 3
-                                                                    )
-                                                    }
-                                                ]}
-                                                returnKeyType="search" returnKeyLabel="search"
-                                                placeholder="What Topic Are You Looking for?"
-                                                onChangeText={text => onChangeText && onChangeText(text)}
-                                                onSubmitEditing={({nativeEvent: {text}}) => onSubmit && onSubmit(text)}
-                                            />
-                                            <ScalableImage source={magnicIcon}
-                                                width={
-                                                    isSM ? 10
-                                                    : isMD ? 15
-                                                    : 20
-                                                }
-                                                style={[
-                                                    styles.absolute,
-                                                    {marginTop: c.SPACER * (isSM || isMD ? .7 : 1)},
-                                                    {marginLeft: c.SPACER * (isSM || isMD ? .8 : 1)}
-                                                ]}
-                                            />
+                                                        portrait ? s.w100
+                                                        : [
+                                                            s.ml1,
+                                                            {
+                                                                width: halfWidth,
+                                                                marginTop: isSM ? 5
+                                                                            : isMD ? 5
+                                                                            : 10
+                                                            }
+                                                        ]
+                                                    )
+                                                ]}>
+                                                    <TextInput
+                                                        style={[
+                                                            styles.fontGilroyMedium, styles.textBlack, s.bgWhite, styles.br30, s.pr3,
+                                                            (
+                                                                isSM ? {paddingTop: c.SPACER * .05, paddingBottom: c.SPACER * .05}
+                                                                : isMD ? {paddingTop: c.SPACER * .3, paddingBottom: c.SPACER * .3}
+                                                                : {}
+                                                            ),
+                                                            isSM ? styles.fs10 : styles.fs14,
+                                                            {
+                                                                paddingLeft: c.SPACER * (
+                                                                                isSM ? 2
+                                                                                : isMD ? 2.5
+                                                                                : 3
+                                                                            )
+                                                            }
+                                                        ]}
+                                                        returnKeyType="search" returnKeyLabel="search"
+                                                        placeholder="What Topic Are You Looking for?"
+                                                        onChangeText={text => onChangeText && onChangeText(text)}
+                                                        onSubmitEditing={({nativeEvent: {text}}) => onSubmit && onSubmit(text)}
+                                                    />
+                                                    <ScalableImage source={magnicIcon}
+                                                        width={
+                                                            isSM ? 10
+                                                            : isMD ? 15
+                                                            : 20
+                                                        }
+                                                        style={[
+                                                            styles.absolute,
+                                                            {marginTop: c.SPACER * (isSM || isMD ? .7 : 1)},
+                                                            {marginLeft: c.SPACER * (isSM || isMD ? .8 : 1)}
+                                                        ]}
+                                                    />
+                                                </View>
+                                            }
                                         </View>
                                     }
-                                </View>
+                                </>
                             }
                         </View>
                         { /* Header End */ }
@@ -503,7 +490,7 @@ export default ({
                         { /* Bottom Menu Start */ }
                         {
                             !homePage && (!playingMedia || portrait) &&
-                            <BottombarMenu version={version} onPress={openPage} />
+                            <BottombarMenu onPress={openPage} />
                         }
                         { /* Bottom Menu End */ }
                     </View>

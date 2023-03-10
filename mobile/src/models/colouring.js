@@ -27,7 +27,7 @@ export class Colouring extends Database {
                     }
                     resolve(data)
                 },
-                (err) => {console.log(err); resolve([])}
+                () => resolve([])
             )
         })
     }

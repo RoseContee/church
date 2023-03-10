@@ -14,7 +14,6 @@ import Button from '../Button'
 import store from '../../store'
 import db from '../../models/video'
 import download from '../../libs/download'
-import { byteFormat } from '../../libs/utils'
 import { isSM, isMD } from '../../libs/constants'
 
 import downloadIcon from '../../assets/images/icons/download2.png'
@@ -29,7 +28,7 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
-export default ({ navigation, route, video, deleteVideo, onPlay }) => {
+export default ({ navigation, route, video, updateVideo, deleteVideo, onPlay }) => {
     const favouritePage = route && route.indexOf('Favourite') === 0,
         downloadPage = route && route.indexOf('Download') === 0,
         netInfo = useNetInfo(),
@@ -41,26 +40,23 @@ export default ({ navigation, route, video, deleteVideo, onPlay }) => {
 
     useEffect(() => {
         download.fileExists(video.downloaded).then(exist => setDownloadedVal(exist))
-
         const unsubscribe = store.subscribe(() => {
             const videos = store.getState().video,
                 v = videos.find(el => el.id == video.id)
             if (v && v.downloading) {
                 if (v.progress == 100) {
-                    setDownloadedVal(true)
+                    updateVideo(v.id, v.path)
+                    setFavouriteVal(true), setDownloadedVal(true)
                 } else {
-                    setDownloadingVal(true)
-                    setDownloadingProgressVal(v.progress)
+                    setDownloadingVal(true), setDownloadingProgressVal(v.progress)
                 }
             }
         })
-
         return () => {
-            setDownloadingVal(false)
-            setDownloadingProgressVal(0)
+            setDownloadingVal(false), setDownloadingProgressVal(0), setDownloadedVal(false), setFavouriteVal(false)
             unsubscribe()
         }
-    }, [video])
+    }, [])
 
     const confirmDownload = () => {
         if (netInfo.type != 'wifi' || !netInfo.isConnected || !netInfo.isInternetReachable) {
@@ -100,11 +96,9 @@ export default ({ navigation, route, video, deleteVideo, onPlay }) => {
         setDownloadingVal(true)
         download.youtubeLinks(video.link).then(url => {
             if (!url) return resetDownloading()
-            const videoPath = download.videoPath + `/${video.id}.mp4`
-            const downloadTask = download.downloadMedia(url, videoPath), taskId = downloadTask.taskId
-            download.freeSpace().then(free => {
-                if (free !== null) toast.show(`Available space ${byteFormat(free)}`)
-            })
+            const videoPath = download.videoPath + `/${video.id}.mp4`,
+                downloadTask = download.downloadMedia(url, videoPath),
+                taskId = downloadTask.taskId
             store.dispatch({
                 type: 'video/download',
                 payload: {id: video.id, taskId: taskId}
@@ -127,12 +121,9 @@ export default ({ navigation, route, video, deleteVideo, onPlay }) => {
                 }
                 db.update({id: video.id}, {downloaded: path, favourite: 1})
                     .then(() => {
-                        video.downloaded = path
-                        video.favourite = 1
-                        setFavouriteVal(true)
                         store.dispatch({
                             type: 'video/complete',
-                            payload: {id: video.id}
+                            payload: {id: video.id, path: path}
                         })
                     })
             })
@@ -166,6 +157,7 @@ export default ({ navigation, route, video, deleteVideo, onPlay }) => {
             db.update({id: video.id}, {downloaded: null})
                 .then(() => {
                     download.deleteDownload(video.downloaded)
+                    cancelDownload()
                     deleteVideo(video.id)
                 })
         }

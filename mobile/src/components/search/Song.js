@@ -14,7 +14,6 @@ import Button from '../Button'
 import store from '../../store'
 import db from '../../models/song'
 import download from '../../libs/download'
-import { byteFormat } from '../../libs/utils'
 import { isSM, isMD } from '../../libs/constants'
 
 import downloadIcon from '../../assets/images/icons/download2.png'
@@ -29,7 +28,7 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
-export default ({ navigation, route, song, deleteSong, onPlay }) => {
+export default ({ navigation, route, song, updateSong, deleteSong, onPlay }) => {
     const favouritePage = route && route.indexOf('Favourite') === 0,
         downloadPage = route && route.indexOf('Download') === 0,
         netInfo = useNetInfo(),
@@ -41,23 +40,20 @@ export default ({ navigation, route, song, deleteSong, onPlay }) => {
 
     useEffect(() => {
         download.fileExists(song.downloaded).then(exist => setDownloadedVal(exist))
-
         const unsubscribe = store.subscribe(() => {
             const songs = store.getState().song,
                 s = songs.find(el => el.id == song.id)
             if (s && s.downloading) {
                 if (s.progress == 100) {
-                    setDownloadedVal(true)
+                    updateSong(s.id, s.path)
+                    setFavouriteVal(true), setDownloadedVal(true)
                 } else {
-                    setDownloadingVal(true)
-                    setDownloadingProgressVal(s.progress)
+                    setDownloadingVal(true), setDownloadingProgressVal(s.progress)
                 }
             }
         })
-
         return () => {
-            setDownloadingVal(false)
-            setDownloadingProgressVal(0)
+            setDownloadingVal(false), setDownloadingProgressVal(0), setDownloadedVal(false), setFavouriteVal(false)
             unsubscribe()
         }
     }, [])
@@ -98,11 +94,9 @@ export default ({ navigation, route, song, deleteSong, onPlay }) => {
 
     const startDownload = () => {
         setDownloadingVal(true)
-        const url = song.link, songPath = download.songPath + `/${song.id}.mp3`
-        const downloadTask = download.downloadMedia(url, songPath), taskId = downloadTask.taskId
-        download.freeSpace().then(free => {
-            if (free !== null) toast.show(`Available space ${byteFormat(free)}`)
-        })
+        const url = song.link, songPath = download.songPath + `/${song.id}.mp3`,
+            downloadTask = download.downloadMedia(url, songPath),
+            taskId = downloadTask.taskId
         store.dispatch({
             type: 'song/download',
             payload: {id: song.id, taskId: taskId}
@@ -125,12 +119,9 @@ export default ({ navigation, route, song, deleteSong, onPlay }) => {
             }
             db.update({id: song.id}, {downloaded: path, favourite: 1})
                 .then(() => {
-                    song.downloaded = path
-                    song.favourite = 1
-                    setFavouriteVal(true)
                     store.dispatch({
                         type: 'song/complete',
-                        payload: {id: song.id}
+                        payload: {id: song.id, path: path}
                     })
                 })
         })
@@ -163,6 +154,7 @@ export default ({ navigation, route, song, deleteSong, onPlay }) => {
             db.update({id: song.id}, {downloaded: null})
                 .then(() => {
                     download.deleteDownload(song.downloaded)
+                    cancelDownload()
                     deleteSong(song.id)
                 })
         }

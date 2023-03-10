@@ -10,6 +10,7 @@ import {
 import { useConfirm } from 'react-native-confirm-dialog'
 import SoundPlayer from 'react-native-video'
 import ScalableImage from 'react-native-scalable-image'
+import Button from '../Button'
 import Playbar from './Playbar'
 import download from '../../libs/download'
 import { isSM, isMD } from '../../libs/constants'
@@ -33,24 +34,16 @@ export default ({ song, playList }) => {
         confirm = useConfirm(),
         playerRef = useRef()
     const [playingSong, setPlayingSongVal] = useState(song)
+    const [path, setPathVal] = useState(path)
     const [pause, setPauseVal] = useState(1)        //0 - playing, 1 - paused, 2 -stopped
     const [currentPosition, setCurrentPositionVal] = useState(0)
 
     useEffect(() => {
-        setPauseVal(0)
-        checkFile()
-    }, [playingSong])
-
-    useEffect(() => {
-        if (pause == 2) {
-            if (stopEvent === 'onEnd') onNext()
-            else if (stopEvent === 'onPrev') onPrev()
-            else if (stopEvent === 'onNext') onNext()
-        }
-    }, [pause])
-
-    const checkFile = async () => {
-        if (!playingSong.downloaded || !await download.fileExists(playingSong.downloaded)) {
+        const checkFile = async () => {
+            setPauseVal(0)
+            if (await download.fileExists(playingSong.downloaded)) {
+                return setPathVal(playingSong.downloaded)
+            }
             confirm({
                 title: 'ALERT!',
                 titleStyle: {textAlign: 'center'},
@@ -63,7 +56,16 @@ export default ({ song, playList }) => {
                 )
             })
         }
-    }
+        checkFile()
+    }, [playingSong])
+
+    useEffect(() => {
+        if (pause == 2) {
+            if (stopEvent === 'onEnd') onNext()
+            else if (stopEvent === 'onPrev') onPrev()
+            else if (stopEvent === 'onNext') onNext()
+        }
+    }, [pause])
 
     const onLoad = e => {
         duration = e.duration
@@ -125,20 +127,18 @@ export default ({ song, playList }) => {
 
     return (
         <View style={[!portrait && s.flexRow]}>
-            <SoundPlayer style={[s.dNone]}
-                source={{
-                    uri: Platform.OS === 'ios' &&
-                    `ipod-library://${playingSong.downloaded}`
-                    ||
-                    `file://${playingSong.downloaded}`
-                }}
-                ref={playerRef} controls={false}
-                paused={!!pause}
-                onLoad={onLoad}
-                onProgress={onProgress}
-                onSeek={onSeek}
-                onEnd={onEnd}
-            />
+            {
+                path &&
+                <SoundPlayer style={[s.dNone]}
+                    source={{uri: (Platform.OS === 'ios' ? 'ipod-library://' : 'file://') + path}}
+                    ref={playerRef} controls={false}
+                    paused={!!pause}
+                    onLoad={onLoad}
+                    onProgress={onProgress}
+                    onSeek={onSeek}
+                    onEnd={onEnd}
+                />
+            }
             <View style={[!portrait && [s.col, s.pl0, s.pr0, s.py2], s.flexRow, s.justifyContentCenter, s.alignItemsCenter]}>
                 <ScalableImage source={playBackground} width={backgroundWidth} />
             </View>

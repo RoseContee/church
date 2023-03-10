@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { useFocusEffect } from '@react-navigation/native'
 import {
     View,
     Text
@@ -30,11 +31,33 @@ export default ({ navigation, route }) => {
     const [results, setResultsVal] = useState([])
 
     useEffect(() => {
+        initPage()
+        return () => {
+            clearPage()
+        }
+    }, [])
+
+    useFocusEffect(
+        React.useCallback(() => {
+            initPage()
+            return () => {
+                clearPage()
+            }
+        }, [])
+    )
+
+    const initPage = () => {
         db.search(null, favouritePage && 'favourite').then(data => {
             initSearchedResults(colourings = data)
             setLoadingVal(false)
         })
-    }, [])
+    }
+
+    const clearPage = () => {
+        colourings = searchedColourings = []
+        offset = 0
+        setLoadingVal(true), setKeywordVal(''), setNumberVal(0), setResultsVal([])
+    }
 
     const initSearchedResults = results => {
         searchedColourings = results, offset = 0
