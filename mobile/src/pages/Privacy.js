@@ -18,6 +18,7 @@ export default ({ navigation, route }) => {
     const [privacy, setPrivacyVal] = useState('')
 
     useEffect(() => {
+        updateData()
         const unsubscribe = store.subscribe(() => {
             updateData()
         })

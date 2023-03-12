@@ -18,6 +18,7 @@ export default ({ navigation, route }) => {
     const [terms, setTermsVal] = useState('')
 
     useEffect(() => {
+        updateData()
         const unsubscribe = store.subscribe(() => {
             updateData()
         })
