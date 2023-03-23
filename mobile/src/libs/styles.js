@@ -126,69 +126,6 @@ export default styles = StyleSheet.create({
         borderColor: '#c8ac7a',
         borderWidth: 1,
     },
-    fs8: {
-        fontSize: 8,
-    },
-    fs10: {
-        fontSize: 10
-    },
-    fs11: {
-        fontSize: 11,
-    },
-    fs12: {
-        fontSize: 12,
-    },
-    fs13: {
-        fontSize: 13,
-    },
-    fs14: {
-        fontSize: 14,
-    },
-    fs15: {
-        fontSize: 15,
-    },
-    fs16: {
-        fontSize: 16,
-    },
-    fs17: {
-        fontSize: 17,
-    },
-    fs18: {
-        fontSize: 18,
-    },
-    fs20: {
-        fontSize: 20,
-    },
-    fs21: {
-        fontSize: 21,
-    },
-    fs22: {
-        fontSize: 22,
-    },
-    fs23: {
-        fontSize: 23,
-    },
-    fs24: {
-        fontSize: 24,
-    },
-    fs28: {
-        fontSize: 28,
-    },
-    fs30: {
-        fontSize: 30,
-    },
-    fs33: {
-        fontSize: 33,
-    },
-    fs50: {
-        fontSize: 50,
-    },
-    fs60: {
-        fontSize: 60,
-    },
-    fs70: {
-        fontSize: 70,
-    },
     br5: {
         borderRadius: 5,
     },

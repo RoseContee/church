@@ -11,17 +11,13 @@ const settingSlice = createSlice({
         terms: '',
         privacy_updated: '',
         privacy: '',
+        font_size: null
     },
     reducers: {
         saveSetting(state, action) {
-            state.version = action.payload.version
-            state.developer = action.payload.developer
-            state.about_updated = action.payload.about_updated
-            state.about = action.payload.about
-            state.terms_updated = action.payload.terms_updated
-            state.terms = action.payload.terms
-            state.privacy_updated = action.payload.privacy_updated
-            state.privacy = action.payload.privacy
+            for (const setting in action.payload) {
+                state[setting] = action.payload[setting]
+            }
         },
     }
 })

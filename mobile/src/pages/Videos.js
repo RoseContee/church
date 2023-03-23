@@ -7,10 +7,11 @@ import Layouts from '../components/Layouts'
 import SearchResultItem from '../components/search/Video'
 import SearchEmpty from '../components/search/Empty'
 import Player from '../components/media/Video'
+import store from '../store'
 import db from '../models/video'
 import download from '../libs/download'
 import { searchString, isCloseToBottom } from '../libs/utils'
-import { isSM, isMD } from '../libs/constants'
+import { isSM, isMD, FS_STEP } from '../libs/constants'
 
 import videoIcon from '../assets/images/icons/header/videos.png'
 import favouriteIcon from '../assets/images/icons/header/favourite.png'
@@ -25,7 +26,8 @@ import { useFocusEffect } from '@react-navigation/native'
 let videos = [], searchedVideos = [], offset, limit = 10, playList = []
 
 export default ({ navigation, route }) => {
-    const favouritePage = route.name == 'FavouriteVideos',
+    const fs_step = store.getState().setting.font_size * FS_STEP,
+        favouritePage = route.name == 'FavouriteVideos',
         downloadPage = route.name == 'DownloadVideos',
         titleIcon = favouritePage ? favouriteIcon : downloadPage ? downloadIcon : videoIcon,
         title = favouritePage ? 'FAVOURITES' : downloadPage ? 'DOWNLOADS' : 'VIDEOS'
@@ -134,34 +136,24 @@ export default ({ navigation, route }) => {
                     {
                         !favouritePage && !downloadPage &&
                         <Text style={[
-                            styles.fontGilroyExtraBold, s.textWhite, {marginBottom: -c.SPACERS[1]},
-                            (
-                                isSM ? styles.fs14
-                                : isMD ? styles.fs17
-                                : styles.fs20
-                            )
+                            styles.fontGilroyExtraBold, s.textWhite,
+                            {fontSize: (isSM ? 14 : isMD ? 17 : 20) + fs_step},
+                            {marginBottom: -c.SPACERS[1]}
                         ]}>
                             { !keyword ? 'Available Videos' : 'Search Results' }
                         </Text>
                         ||
-                        <View style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter]}>
+                        <View style={[s.flexRow, s.flexWrap, s.justifyContentBetween, s.alignItemsCenter]}>
                             <Text style={[
-                                styles.fontGilroyExtraBold, s.textWhite, s.mb0,
-                                (
-                                    isSM ? styles.fs14
-                                    : isMD ? styles.fs17
-                                    : styles.fs20
-                                )
+                                styles.fontGilroyExtraBold, s.textWhite,
+                                {fontSize: (isSM ? 14 : isMD ? 17 : 20) + fs_step},
+                                s.mb0
                             ]}>
                                 {favouritePage ? 'Favourite' : 'Downloaded'} Videos
                             </Text>
                             <Text style={[
                                 styles.fontGilroyExtraBold, styles.textActive,
-                                (
-                                    isSM ? styles.fs10
-                                    : isMD ? styles.fs12
-                                    : styles.fs14
-                                )
+                                {fontSize: (isSM ? 10 : isMD ? 12 : 14) + fs_step}
                             ]}>
                                 ({ number })
                             </Text>

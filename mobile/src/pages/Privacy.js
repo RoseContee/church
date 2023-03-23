@@ -4,7 +4,7 @@ import {
 } from 'react-native'
 import Layouts from '../components/Layouts'
 import store from '../store'
-import { isSM, isMD } from '../libs/constants'
+import { isSM, isMD, FS_STEP } from '../libs/constants'
 
 import titleIcon from '../assets/images/icons/header/about.png'
 
@@ -14,6 +14,7 @@ const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
 
 export default ({ navigation, route }) => {
+    const fs_step = store.getState().setting.font_size * FS_STEP
     const [updated, setUpdatedVal] = useState('')
     const [privacy, setPrivacyVal] = useState('')
 
@@ -37,31 +38,20 @@ export default ({ navigation, route }) => {
         <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={'Privacy Policy'}>
             <Text style={[
                 styles.fontGilroyExtraBold, s.textWhite,
-                (
-                    isSM ? styles.fs14
-                    : isMD ? styles.fs16
-                    : styles.fs18
-                )
+                {fontSize: (isSM ? 14 : isMD ? 16 : 18) + fs_step}
             ]}>
                 LAST UPDATE
             </Text>
             <Text style={[
                 styles.fontGilroyMedium, styles.textActive,
-                (
-                    isSM ? styles.fs14
-                    : isMD ? styles.fs16
-                    : styles.fs18
-                )
+                {fontSize: (isSM ? 14 : isMD ? 16 : 18) + fs_step}
             ]}>
                 { updated }
             </Text>
             <Text style={[
-                styles.fontGilroyExtraBold, s.textWhite, s.mt3,
-                (
-                    isSM ? styles.fs14
-                    : isMD ? styles.fs16
-                    : styles.fs18
-                )
+                styles.fontGilroyExtraBold, s.textWhite,
+                {fontSize: (isSM ? 14 : isMD ? 16 : 18) + fs_step},
+                s.mt3
             ]}>
                 Privacy Policy
             </Text>
@@ -71,12 +61,9 @@ export default ({ navigation, route }) => {
                     return (
                         <Text key={index}
                             style={[
-                                styles.fontGilroyMedium, styles.textActive, s.mb2,
-                                (
-                                    isSM ? styles.fs14
-                                    : isMD ? styles.fs16
-                                    : styles.fs18
-                                )
+                                styles.fontGilroyMedium, styles.textActive,
+                                {fontSize: (isSM ? 14 : isMD ? 16 : 18) + fs_step},
+                                s.mb2
                             ]}
                         >
                             { paragraph }
@@ -85,12 +72,9 @@ export default ({ navigation, route }) => {
                 })
                 ||
                 <Text style={[
-                    styles.fontGilroyMedium, styles.textActive, s.mb2,
-                    (
-                        isSM ? styles.fs14
-                        : isMD ? styles.fs16
-                        : styles.fs18
-                    )
+                    styles.fontGilroyMedium, styles.textActive,
+                    {fontSize: (isSM ? 14 : isMD ? 16 : 18) + fs_step},
+                    s.mb2
                 ]} />
             }
         </Layouts>

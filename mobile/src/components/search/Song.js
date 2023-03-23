@@ -14,7 +14,7 @@ import Button from '../Button'
 import store from '../../store'
 import db from '../../models/song'
 import download from '../../libs/download'
-import { isSM, isMD } from '../../libs/constants'
+import { isSM, isMD, FS_STEP } from '../../libs/constants'
 
 import downloadIcon from '../../assets/images/icons/download2.png'
 import favouriteIcon from '../../assets/images/icons/favourite.png'
@@ -29,7 +29,8 @@ const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
 export default ({ navigation, route, song, updateSong, deleteSong, onPlay }) => {
-    const favouritePage = route && route.indexOf('Favourite') === 0,
+    const fs_step = store.getState().setting.font_size * FS_STEP,
+        favouritePage = route && route.indexOf('Favourite') === 0,
         downloadPage = route && route.indexOf('Download') === 0,
         netInfo = useNetInfo(),
         confirm = useConfirm()
@@ -169,22 +170,37 @@ export default ({ navigation, route, song, updateSong, deleteSong, onPlay }) => 
             <Hr style={[isSM && s.my2]} />
             <View style={s.row}>
                 <View style={[s.col8]}>
-                    <Text style={[styles.fs14, styles.fontGilroyExtraBold, styles.textActive, s.mb0]}>
+                    <Text style={[
+                        styles.fontGilroyExtraBold, styles.textActive,
+                        {fontSize: 14 + fs_step},
+                        s.mb0
+                    ]}>
                         { song.lesson }
                     </Text>
-                    <Text style={[styles.fs11, styles.fontGilroySemiBold, s.small, s.textWhite]}>
+                    <Text style={[
+                        styles.fontGilroySemiBold, s.small, s.textWhite,
+                        {fontSize: 11 + fs_step}
+                    ]}>
                         { song.book }
                     </Text>
                     <Text style={[
                         styles.fontGilroyBold, s.textWhite,
-                        isSM ? styles.fs14 : styles.fs16
+                        {fontSize: (isSM ? 14 : 16) + fs_step}
                     ]}>
                         { song.title }
                     </Text>
-                    <Text style={[styles.fs11, styles.fontGilroySemiBold, s.textWhite, s.mt2, s.mb0]}>
+                    <Text style={[
+                        styles.fontGilroySemiBold, s.textWhite,
+                        {fontSize: 11 + fs_step},
+                        s.mt2, s.mb0
+                    ]}>
                         { song.chapter }
                     </Text>
-                    <Text style={[styles.fs11, styles.fontGilroySemiBold, s.textWhite, s.mb0]}>
+                    <Text style={[
+                        styles.fontGilroySemiBold, s.textWhite,
+                        {fontSize: 11 + fs_step},
+                        s.mb0
+                    ]}>
                         { song.section }
                     </Text>
                 </View>
@@ -201,7 +217,7 @@ export default ({ navigation, route, song, updateSong, deleteSong, onPlay }) => 
                                     <View style={styles.downloadingOverlay}>
                                         <Text style={[
                                             styles.downloadingText,
-                                            isSM ? styles.fs8 : styles.fs12
+                                            {fontSize: (isSM ? 8 : 12)}
                                         ]}>
                                             { downloadingProgress }%
                                         </Text>
@@ -209,12 +225,8 @@ export default ({ navigation, route, song, updateSong, deleteSong, onPlay }) => 
                                 }
                                 <Image source={downloadIcon}
                                     style={{
-                                        width: isSM ? 20
-                                            : isMD ? 27
-                                            : 35,
-                                        height: isSM ? 20
-                                            : isMD ? 27
-                                            : 35
+                                        width: isSM ? 20 : isMD ? 27 : 35,
+                                        height: isSM ? 20 : isMD ? 27 : 35
                                     }}
                                 />
                             </TouchableOpacity>
@@ -222,23 +234,15 @@ export default ({ navigation, route, song, updateSong, deleteSong, onPlay }) => 
                         {
                             (favouritePage || downloadPage) &&
                             <ScalableImage source={trashIcon}
-                                height={
-                                    isSM ? 20
-                                    : isMD ? 27
-                                    : 35
-                                }
+                                height={isSM ? 20 : isMD ? 27 : 35}
                                 onPress={removeSong}
                             />
                             ||
                             <TouchableOpacity onPress={toggleFavourite}>
                                 <Image source={favourite ? favouritedIcon : favouriteIcon}
                                     style={{
-                                        width: isSM ? 20
-                                            : isMD ? 27
-                                            : 35,
-                                        height: isSM ? 20
-                                            : isMD ? 27
-                                            : 35
+                                        width: isSM ? 20 : isMD ? 27 : 35,
+                                        height: isSM ? 20 : isMD ? 27 : 35
                                     }}
                                 />
                             </TouchableOpacity>
@@ -248,20 +252,12 @@ export default ({ navigation, route, song, updateSong, deleteSong, onPlay }) => 
                         {
                             (downloadPage || downloaded) &&
                             <ScalableImage source={playIcon}
-                                width={
-                                    isSM ? 35
-                                    : isMD ? 40
-                                    : 50
-                                }
+                                width={isSM ? 35 : isMD ? 40 : 50}
                                 onPress={() => onPlay(song.id)}
                             />
                             ||
                             <ScalableImage source={songIcon}
-                                width={
-                                    isSM ? 35
-                                    : isMD ? 40
-                                    : 50
-                                }
+                                width={isSM ? 35 : isMD ? 40 : 50}
                                 onPress={playOnine}
                             />
                         }

@@ -105,7 +105,6 @@ class Download {
                                 !await bookDB.updateOrCreate({
                                     id: book.id
                                 }, {
-                                    id: book.id,
                                     category_id: book.category_id,
                                     title: book.title,
                                     link: book.link,
@@ -126,7 +125,6 @@ class Download {
                             if (!await curriculumDB.updateOrCreate({
                                     id: item.id
                                 }, {
-                                    id: item.id,
                                     book_id: item.book_id,
                                     chapter: item.chapter,
                                     section: item.section,
@@ -151,7 +149,6 @@ class Download {
                             if (!await yearDB.updateOrCreate({
                                     id: year.id
                                 }, {
-                                    id: year.id,
                                     book_id: year.book_id,
                                     years: year.years,
                                     page: year.page
@@ -171,7 +168,6 @@ class Download {
                             if (!await colouringDB.updateOrCreate({
                                     id: item.id
                                 }, {
-                                    id: item.id,
                                     book_id: item.book_id,
                                     chapter: item.chapter,
                                     section: item.section,
@@ -196,7 +192,6 @@ class Download {
                             if (!await songDB.updateOrCreate({
                                     id: item.id
                                 }, {
-                                    id: item.id,
                                     book_id: item.book_id,
                                     chapter: item.chapter,
                                     section: item.section,
@@ -221,7 +216,6 @@ class Download {
                             if (!await videoDB.updateOrCreate({
                                     id: item.id
                                 }, {
-                                    id: item.id,
                                     book_id: item.book_id,
                                     chapter: item.chapter,
                                     section: item.section,
@@ -246,7 +240,6 @@ class Download {
                             if (!await sermonetteDB.updateOrCreate({
                                     id: item.id
                                 }, {
-                                    id: item.id,
                                     title: item.title,
                                     link: item.link,
                                     created_at: item.created_at,

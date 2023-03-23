@@ -7,10 +7,11 @@ import {
 } from 'react-native'
 import RadioButton from './RadioButton'
 import CheckBox from './CheckBox'
+import store from '../../store'
 import db from '../../models/book'
 import yearDB from '../../models/year'
 import download from '../../libs/download'
-import { isSM, isMD } from '../../libs/constants'
+import { isSM, isMD, FS_STEP } from '../../libs/constants'
 
 import openIcon from '../../assets/images/icons/curriculum.png'
 import favouriteIcon from '../../assets/images/icons/favourite.png'
@@ -27,6 +28,7 @@ export default ({
     page, index, year, type, selectedOne, selectedMulti,
     onWarning, onSelect, onDelete
 }) => {
+    const fs_step = store.getState().setting.font_size * FS_STEP
     const [favourite, setFavouriteVal] = useState(!!book.favourite)
 
     const selectBook = () => {
@@ -65,11 +67,7 @@ export default ({
             style={[
                 styles.bgActive, styles.br5, s.flexRow, s.py1,
                 {marginBottom: c.SPACER * .1},
-                (
-                    isSM ? s.pl1
-                    : isMD ? s.pl2
-                    : s.pl3
-                ),
+                isSM ? s.pl1 : isMD ? s.pl2 : s.pl3,
                 isSM ? s.pr1 : s.pr2
             ]}
             onPress={selectBook}
@@ -90,12 +88,9 @@ export default ({
                     </>
                 }
                 <Text style={[
-                    styles.fontGilroySemiBold, styles.textPrimary, s.mb0,
-                    (
-                        isSM ? styles.fs12
-                        : isMD ? styles.fs13
-                        : styles.fs17
-                    )
+                    styles.fontGilroySemiBold, styles.textPrimary,
+                    {fontSize: (isSM ? 12 : isMD ? 13 : 17) + fs_step},
+                    s.mb0
                 ]}>
                     { book.title }
                 </Text>
@@ -107,12 +102,8 @@ export default ({
                     <Image source={openIcon}
                         style={[
                             {
-                                width: isSM ? 20
-                                    : isMD ? 27
-                                    : 35,
-                                height: isSM ? 20
-                                    : isMD ? 27
-                                    : 35
+                                width: isSM ? 20 : isMD ? 27 : 35,
+                                height: isSM ? 20 : isMD ? 27 : 35
                             },
                             isSM || isMD ? s.mr1 : s.mr2
                         ]}
@@ -123,12 +114,8 @@ export default ({
                     <TouchableOpacity onPress={toggleFavourite}>
                         <Image source={favourite ? favouritedIcon : favouriteIcon}
                             style={[{
-                                width: isSM ? 20
-                                    : isMD ? 27
-                                    : 35,
-                                height: isSM ? 20
-                                    : isMD ? 27
-                                    : 35
+                                width: isSM ? 20 : isMD ? 27 : 35,
+                                height: isSM ? 20 : isMD ? 27 : 35
                             }]}
                         />
                     </TouchableOpacity>
@@ -136,12 +123,8 @@ export default ({
                     <TouchableOpacity onPress={toggleFavourite}>
                         <Image source={trashIcon}
                             style={[{
-                                width: isSM ? 20
-                                    : isMD ? 27
-                                    : 35,
-                                height: isSM ? 20
-                                    : isMD ? 27
-                                    : 35
+                                width: isSM ? 20 : isMD ? 27 : 35,
+                                height: isSM ? 20 : isMD ? 27 : 35
                             }]}
                         />
                     </TouchableOpacity>

@@ -9,9 +9,10 @@ import {
 import ScalableImage from 'react-native-scalable-image'
 import Pdf from 'react-native-pdf'
 import Hr from '../Hr'
+import store from '../../store'
 import db from '../../models/colouring'
 import download from '../../libs/download'
-import { isSM, isMD } from '../../libs/constants'
+import { isSM, isMD, FS_STEP } from '../../libs/constants'
 
 import openIcon from '../../assets/images/icons/curriculum2.png'
 import favouriteIcon from '../../assets/images/icons/favourite.png'
@@ -24,8 +25,9 @@ const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
 export default ({ navigation, route, colouring, onDelete }) => {
-    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
-    const favouritePage = route && route.indexOf('Favourite') === 0
+    const fs_step = store.getState().setting.font_size * FS_STEP,
+        {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
+        favouritePage = route && route.indexOf('Favourite') === 0
     const [path, setPathVal] = useState(null)
     const [favourite, setFavouriteVal] = useState(!!colouring.favourite)
 
@@ -88,10 +90,9 @@ export default ({ navigation, route, colouring, onDelete }) => {
                 ]}>
                     <Text
                         style={[
-                            styles.fontGilroyExtraBold, styles.textActive, s.mb0,
-                            isSM ? (portrait ? styles.fs14 : styles.fs20)
-                            : isMD ? (portrait ? styles.fs15 : styles.fs24)
-                            : (portrait ? styles.fs16 : styles.fs28),
+                            styles.fontGilroyExtraBold, styles.textActive,
+                            {fontSize: (isSM ? (portrait ? 14 : 20) : isMD ? (portrait ? 15 : 24) : (portrait ? 16 : 28)) + fs_step},
+                            s.mb0
                         ]}
                         onPress={openBook}
                     >
@@ -99,19 +100,20 @@ export default ({ navigation, route, colouring, onDelete }) => {
                     </Text>
                     <Text style={[
                         styles.fontGilroySemiBold, s.textWhite,
-                        portrait ? styles.fs10 : (isSM ? styles.fs14 : isMD ? styles.fs17 : styles.fs20),
+                        {fontSize: (portrait ? 10 : (isSM ? 14 : isMD ? 17 : 20)) + fs_step}
                     ]}>
                         { colouring.book }
                     </Text>
                     <Text style={[
-                        styles.fontGilroySemiBold, s.textWhite, s.mtAuto,
-                        portrait ? styles.fs12 : (isSM ? styles.fs16 : isMD ? styles.fs20 : styles.fs24),
+                        styles.fontGilroySemiBold, s.textWhite,
+                        {fontSize: (portrait ? 12 : (isSM ? 16 : isMD ? 20 : 24)) + fs_step},
+                        s.mtAuto
                     ]}>
                         { colouring.chapter }
                     </Text>
                     <Text style={[
                         styles.fontGilroySemiBold, s.textWhite,
-                        portrait ? styles.fs12 : (isSM ? styles.fs16 : isMD ? styles.fs20 : styles.fs24),
+                        {fontSize: (portrait ? 12 : (isSM ? 16 : isMD ? 20 : 24)) + fs_step}
                     ]}>
                         { colouring.section }
                     </Text>
@@ -123,43 +125,30 @@ export default ({ navigation, route, colouring, onDelete }) => {
                     <View style={[s.flexRow, s.justifyContentEnd]}>
                         <ScalableImage source={openIcon}
                             style={[isSM || isMD ? s.mr1 : s.mr2]}
-                            height={
-                                isSM ? 20
-                                : isMD ? 27
-                                : 35
-                            }
+                            height={isSM ? 20 : isMD ? 27 : 35}
                             onPress={openBook}
                         />
                         {
                             favouritePage &&
                             <ScalableImage source={trashIcon}
-                                height={
-                                    isSM ? 20
-                                    : isMD ? 27
-                                    : 35
-                                }
+                                height={isSM ? 20 : isMD ? 27 : 35}
                                 onPress={removeColouring}
                             />
                             ||
                             <TouchableOpacity onPress={toggleFavourite}>
                                 <Image source={favourite ? favouritedIcon : favouriteIcon}
                                     style={{
-                                        width: isSM ? 20
-                                            : isMD ? 27
-                                            : 35,
-                                        height: isSM ? 20
-                                            : isMD ? 27
-                                            : 35
+                                        width: isSM ? 20 : isMD ? 27 : 35,
+                                        height: isSM ? 20 : isMD ? 27 : 35
                                     }}
                                 />
                             </TouchableOpacity>
                         }
                     </View>
                     <Text style={[
-                        styles.fontGilroySemiBold, s.textWhite, styles.textRight, s.mtAuto,
-                        isSM ? (portrait ? styles.fs10 : styles.fs12)
-                        : isMD ? (portrait ? styles.fs11 : styles.fs16)
-                        : (portrait ? styles.fs12 : styles.fs20)
+                        styles.fontGilroySemiBold, s.textWhite, styles.textRight,
+                        {fontSize: (isSM ? (portrait ? 10 : 12) : isMD ? (portrait ? 11 : 16) : (portrait ? 12 : 20)) + fs_step},
+                        s.mtAuto
                     ]}>
                         Page#: { colouring.real_page }
                     </Text>

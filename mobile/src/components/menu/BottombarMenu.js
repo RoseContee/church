@@ -22,19 +22,11 @@ const MenuItem = ({ onPress, icon, text, style }) => {
     return (
         <TouchableOpacity onPress={onPress} style={[s.alignItemsCenter, style]}>
             <ScalableImage source={icon}
-                height={
-                    isSM ? 15
-                    : isMD ? 20
-                    : 25
-                }
+                height={isSM ? 15 : isMD ? 20 : 25}
             />
             <Text style={[
                 styles.fontGilroySemiBold, styles.textActive,
-                (
-                    isSM ? styles.fs10
-                    : isMD ? styles.fs13
-                    : styles.fs16
-                )
+                {fontSize: (isSM ? 10 : isMD ? 13 : 16)}
             ]}>
                 { text }
             </Text>

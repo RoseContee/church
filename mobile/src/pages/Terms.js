@@ -37,31 +37,20 @@ export default ({ navigation, route }) => {
         <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={'TERMS OF USE'}>
             <Text style={[
                 styles.fontGilroyExtraBold, s.textWhite,
-                (
-                    isSM ? styles.fs14
-                    : isMD ? styles.fs16
-                    : styles.fs18
-                )
+                {fontSize: (isSM ? 14 : isMD ? 16 : 18) + fs_step}
             ]}>
                 LAST UPDATE
             </Text>
             <Text style={[
                 styles.fontGilroyMedium, styles.textActive,
-                (
-                    isSM ? styles.fs14
-                    : isMD ? styles.fs16
-                    : styles.fs18
-                )
+                {fontSize: (isSM ? 14 : isMD ? 16 : 18) + fs_step}
             ]}>
                 { updated }
             </Text>
             <Text style={[
-                styles.fontGilroyExtraBold, s.textWhite, s.mt3,
-                (
-                    isSM ? styles.fs14
-                    : isMD ? styles.fs16
-                    : styles.fs18
-                )
+                styles.fontGilroyExtraBold, s.textWhite,
+                {fontSize: (isSM ? 14 : isMD ? 16 : 18) + fs_step},
+                s.mt3
             ]}>
                 TERMS OF USE
             </Text>
@@ -71,12 +60,9 @@ export default ({ navigation, route }) => {
                     return (
                         <Text key={index}
                             style={[
-                                styles.fontGilroyMedium, styles.textActive, s.mb2,
-                                (
-                                    isSM ? styles.fs14
-                                    : isMD ? styles.fs16
-                                    : styles.fs18
-                                )
+                                styles.fontGilroyMedium, styles.textActive,
+                                {fontSize: (isSM ? 14 : isMD ? 16 : 18) + fs_step},
+                                s.mb2
                             ]}
                         >
                             { paragraph }
@@ -85,12 +71,9 @@ export default ({ navigation, route }) => {
                 })
                 ||
                 <Text style={[
-                    styles.fontGilroyMedium, styles.textActive, s.mb2,
-                    (
-                        isSM ? styles.fs14
-                        : isMD ? styles.fs16
-                        : styles.fs18
-                    )
+                    styles.fontGilroyMedium, styles.textActive,
+                    {fontSize: (isSM ? 14 : isMD ? 16 : 18) + fs_step},
+                    s.mb2
                 ]} />
             }
         </Layouts>

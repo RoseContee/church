@@ -140,6 +140,9 @@ export default class Database {
             const res = await this.update(conds, data)
             if (!res) return resolve(false)
             if (res.rowsAffected) return resolve(res)
+            for (const key in conds) {
+                data[key] = conds[key]
+            }
             resolve(await this.insert(data))
         })
     }

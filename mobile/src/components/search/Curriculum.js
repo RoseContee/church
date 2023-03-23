@@ -8,10 +8,11 @@ import {
 } from 'react-native'
 import ScalableImage from 'react-native-scalable-image'
 import Hr from '../Hr'
+import store from '../../store'
 import db from '../../models/curriculum'
 import download from '../../libs/download'
 import { open_tag, close_tag } from '../../libs/utils'
-import { isSM, isMD } from '../../libs/constants'
+import { isSM, isMD, FS_STEP } from '../../libs/constants'
 
 import openIcon from '../../assets/images/icons/curriculum2.png'
 import favouriteIcon from '../../assets/images/icons/favourite.png'
@@ -24,8 +25,9 @@ const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
 export default ({ navigation, route, curriculum, book, deleteBook }) => {
-    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
-    const favouritePage = route && route.indexOf('Favourite') === 0
+    const fs_step = store.getState().setting.font_size * FS_STEP,
+        {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
+        favouritePage = route && route.indexOf('Favourite') === 0
     const [favourite, setFavouriteVal] = useState(!!curriculum.favourite)
 
     const openBook = async () => {
@@ -80,8 +82,10 @@ export default ({ navigation, route, curriculum, book, deleteBook }) => {
             <View style={[s.flexRow, s.justifyContentBetween, s.mb1]}>
                 <Text
                     style={[
-                        s.h5, styles.fontGilroyExtraBold, styles.textActive, s.mb0,
-                        {width: titleWidth}
+                        styles.fontGilroyExtraBold, styles.textActive,
+                        {fontSize: 17 + fs_step},
+                        {width: titleWidth},
+                        s.mb0
                     ]}
                     onPress={openBook}
                 >
@@ -90,33 +94,21 @@ export default ({ navigation, route, curriculum, book, deleteBook }) => {
                 <View style={[s.flexRow]}>
                     <ScalableImage source={openIcon}
                         style={[isSM || isMD ? s.mr1 : s.mr2]}
-                        height={
-                            isSM ? 20
-                            : isMD ? 27
-                            : 35
-                        }
+                        height={isSM ? 20 : isMD ? 27 : 35}
                         onPress={openBook}
                     />
                     {
                         favouritePage &&
                         <ScalableImage source={trashIcon}
-                            height={
-                                isSM ? 20
-                                : isMD ? 27
-                                : 35
-                            }
+                            height={isSM ? 20 : isMD ? 27 : 35}
                             onPress={removeBook}
                         />
                         ||
                         <TouchableOpacity onPress={toggleFavourite}>
                             <Image source={favourite ? favouritedIcon : favouriteIcon}
                                 style={{
-                                    width: isSM ? 20
-                                        : isMD ? 27
-                                        : 35,
-                                    height: isSM ? 20
-                                        : isMD ? 27
-                                        : 35
+                                    width: isSM ? 20 : isMD ? 27 : 35,
+                                    height: isSM ? 20 : isMD ? 27 : 35
                                 }}
                             />
                         </TouchableOpacity>
@@ -126,14 +118,23 @@ export default ({ navigation, route, curriculum, book, deleteBook }) => {
             {
                 book.category_id == 1 &&
                 <View>
-                    <Text style={[s.h6, styles.fontGilroySemiBold, s.textWhite]}>
+                    <Text style={[
+                        styles.fontGilroySemiBold, s.textWhite,
+                        {fontSize: 14 + fs_step}
+                    ]}>
                         Chapter: { curriculum.chapter }
                     </Text>
                     <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentBetween, s.mb3]}>
-                        <Text style={[s.h6, styles.fontGilroySemiBold, s.textWhite]}>
+                        <Text style={[
+                            styles.fontGilroySemiBold, s.textWhite,
+                            {fontSize: 14 + fs_step}
+                        ]}>
                             Section: { curriculum.section }
                         </Text>
-                        <Text style={[s.h6, styles.fontGilroySemiBold, s.textWhite]}>
+                        <Text style={[
+                            styles.fontGilroySemiBold, s.textWhite,
+                            {fontSize: 14 + fs_step}
+                        ]}>
                             Page#: { curriculum.real_page }
                         </Text>
                     </View>
@@ -142,21 +143,36 @@ export default ({ navigation, route, curriculum, book, deleteBook }) => {
                 <View>
                     {
                         favouritePage &&
-                        <Text style={[s.h6, styles.fontGilroySemiBold, s.textWhite, s.mb3]}>
+                        <Text style={[
+                            styles.fontGilroySemiBold, s.textWhite,
+                            {fontSize: 14 + fs_step},
+                            s.mb3
+                        ]}>
                             { curriculum.chapter }
                         </Text>
                     }
-                    <Text style={[s.h6, styles.fontGilroySemiBold, s.textWhite, s.mb3]}>
+                    <Text style={[
+                        styles.fontGilroySemiBold, s.textWhite,
+                        {fontSize: 14 + fs_step},
+                        s.mb3
+                    ]}>
                         { curriculum.section }
                     </Text>
                 </View>
             }
-            <Text style={[styles.fontGilroyMedium, styles.textActive]}>
+            <Text style={[
+                styles.fontGilroyMedium, styles.textActive,
+                {fontSize: 14 + fs_step},
+            ]}>
                 { formatParagraph(curriculum.paragraph) }
             </Text>
             {
                 book.category_id != 1 &&
-                <Text style={[s.h6, styles.fontGilroySemiBold, s.textWhite, s.mt3]}>
+                <Text style={[
+                    styles.fontGilroySemiBold, s.textWhite,
+                    {fontSize: 14 + fs_step},
+                    s.mt3
+                ]}>
                     Page#: { curriculum.real_page }
                 </Text>
             }

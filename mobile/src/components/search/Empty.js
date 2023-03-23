@@ -33,22 +33,14 @@ export default () => {
             </View>
             <Text style={[
                 styles.textActive, styles.oppss,
-                (
-                    isSM ? styles.fs50
-                    : isMD ? styles.fs60
-                    : styles.fs70
-                )
+                {fontSize: (isSM ? 50 : isMD ? 60 : 70)}
             ]}>
                 Oppsss!
             </Text>
             <Text style={[
                 styles.fontGilroyExtraBold, s.textCenter, styles.textActive,
-                {marginTop: c.SPACER * (isSM || isMD ? -.7 : 0)},
-                (
-                    isSM ? styles.fs12
-                    : isMD ? styles.fs15
-                    : styles.fs18
-                )
+                {fontSize: (isSM ? 12 : isMD ? 15 : 18)},
+                {marginTop: c.SPACER * (isSM || isMD ? -.7 : 0)}
             ]}>
                 TRY ANOTHER KEYWORD
             </Text>

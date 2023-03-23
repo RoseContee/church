@@ -10,9 +10,10 @@ import VideoPlayer from 'react-native-video'
 import ScalableImage from 'react-native-scalable-image'
 import Button from '../Button'
 import Playbar from './Playbar'
+import store from '../../store'
 import download from '../../libs/download'
 import { timeFormat } from '../../libs/utils'
-import { isSM, isMD } from '../../libs/constants'
+import { isSM, isMD, FS_STEP } from '../../libs/constants'
 
 import prevIcon from '../../assets/images/icons/video/prev.png'
 import playIcon from '../../assets/images/icons/video/play.png'
@@ -29,7 +30,8 @@ import styles from '../../libs/styles'
 let stopEvent, preventSeeking = false, duration = 0
 
 export default ({ video, playList, isSermonette = false }) => {
-    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
+    const fs_step = store.getState().setting.font_size * FS_STEP,
+        {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
         confirm = useConfirm(),
         playerRef = useRef()
     const [playingVideo, setPlayingVideoVal] = useState(video)
@@ -142,9 +144,7 @@ export default ({ video, playList, isSermonette = false }) => {
                         styles.bgBlack,
                         {
                             width: '100%',
-                            height: isSM ? 150
-                                : isMD ? 200
-                                : 300
+                            height: isSM ? 150 : isMD ? 200 : 300
                         }
                     ]}
                     source={{uri: (Platform.OS === 'ios' ? 'ipod-library://' : 'file://') + playingVideo.downloaded}}
@@ -167,40 +167,24 @@ export default ({ video, playList, isSermonette = false }) => {
                     {
                         playList.length > 1 &&
                         <ScalableImage source={prevIcon}
-                            height={
-                                isSM ? 10
-                                : isMD ? 15
-                                : 20
-                            }
+                            height={isSM ? 10 : isMD ? 15 : 20}
                             style={isSM || isMD ? s.mr2 : s.mr3}
                             onPress={prevVideo}
                         />
                     }
                     <View style={[
                         s.flexRow, s.justifyContentCenter, s.alignItemsCenter,
-                        {
-                            width: isSM ? 8
-                                : isMD ? 12
-                                : 16
-                        }
+                        {width: isSM ? 8 : isMD ? 12 : 16}
                     ]}>
                         <ScalableImage source={pause ? playIcon : pauseIcon}
-                            height={
-                                isSM ? 10
-                                : isMD ? 15
-                                : 20
-                            }
+                            height={isSM ? 10 : isMD ? 15 : 20}
                             onPress={togglePlay}
                         />
                     </View>
                     {
                         playList.length > 1 &&
                         <ScalableImage source={nextIcon}
-                            height={
-                                isSM ? 10
-                                : isMD ? 15
-                                : 20
-                            }
+                            height={isSM ? 10 : isMD ? 15 : 20}
                             style={isSM || isMD ? s.ml2 : s.ml3}
                             onPress={nextVideo}
                         />
@@ -208,20 +192,13 @@ export default ({ video, playList, isSermonette = false }) => {
                 </View>
                 <View style={[s.flexRow, s.alignItemsCenter]}>
                     <ScalableImage source={muted ? volumnMuteIcon : volumnMaxIcon}
-                        height={
-                            isSM ? 10
-                            : isMD ? 15
-                            : 20
-                        }
+                        height={isSM ? 10 : isMD ? 15 : 20}
                         onPress={() => setMutedVal(!muted)}
                     />
                     <Text style={[
                         s.textWhite,
-                        (
-                            isSM ? [s.ml2, styles.fs10]
-                            : isMD ? [s.ml2, styles.fs11]
-                            : [s.ml3, styles.fs12]
-                        ),
+                        {fontSize: (isSM ? 10 : isMD ? 11 : 12) + fs_step},
+                        isSM ? s.ml2 : isMD ? s.ml2 : s.ml3
                     ]}>
                         <Text>{ timeFormat(currentTime) }</Text> / <Text>{ timeFormat(duration) }</Text>
                     </Text>
@@ -231,24 +208,16 @@ export default ({ video, playList, isSermonette = false }) => {
                 isSermonette &&
                 <Text style={[
                     styles.fontGilroySemiBold, s.textWhite,
-                    portrait || !isSM ? s.mt3 : s.mt2,
-                    (
-                        isSM ? styles.fs16
-                        : isMD ? styles.fs20
-                        : styles.fs24
-                    )
+                    {fontSize: (isSM ? 16 : isMD ? 20 : 24) + fs_step},
+                    portrait || !isSM ? s.mt3 : s.mt2
                 ]}>
                     { playingVideo.title }
                 </Text>
                 ||
                 <Text style={[
                     styles.fontGilroySemiBold, s.textWhite,
-                    isSM || isMD ? s.mt2 : s.mt3,
-                    (
-                        isSM ? styles.fs20
-                        : isMD ? styles.fs24
-                        : styles.fs28
-                    )
+                    {fontSize: (isSM ? 20 : isMD ? 24 : 28) + fs_step},
+                    isSM || isMD ? s.mt2 : s.mt3
                 ]}>
                     { playingVideo.title }
                 </Text>
@@ -257,12 +226,8 @@ export default ({ video, playList, isSermonette = false }) => {
                 isSermonette &&
                 <Text style={[
                     s.textWhite, styles.fontGilroySemiBold,
-                    portrait || !isSM ? s.mt4 : s.mt2,
-                    (
-                        isSM ? styles.fs12
-                        : isMD ? styles.fs13
-                        : styles.fs14
-                    )
+                    {fontSize: (isSM ? 12 : isMD ? 13 : 14) + fs_step},
+                    portrait || !isSM ? s.mt4 : s.mt2
                 ]}>
                     { playingVideo.created_at }
                 </Text>
@@ -270,22 +235,15 @@ export default ({ video, playList, isSermonette = false }) => {
                 <View style={[s.flexRow, s.justifyContentBetween]}>
                     <View style={[s.col6, s.pl0, s.pr1]}>
                         <Text style={[
-                            styles.fontGilroyExtraBold, styles.textActive, s.mb0,
-                            (
-                                isSM ? styles.fs12
-                                : isMD ? styles.fs13
-                                : styles.fs14
-                            )
+                            styles.fontGilroyExtraBold, styles.textActive,
+                            {fontSize: (isSM ? 12 : isMD ? 13 : 14) + fs_step},
+                            s.mb0
                         ]}>
                             { playingVideo.lesson }
                         </Text>
                         <Text style={[
                             styles.fontGilroySemiBold, s.textWhite,
-                            (
-                                isSM ? styles.fs12
-                                : isMD ? styles.fs13
-                                : styles.fs14
-                            )
+                            {fontSize: (isSM ? 12 : isMD ? 13 : 14) + fs_step}
                         ]}>
                             { playingVideo.book }
                         </Text>
@@ -293,21 +251,13 @@ export default ({ video, playList, isSermonette = false }) => {
                     <View style={[s.col4, s.pl0, s.pr0]}>
                         <Text style={[
                             styles.fontGilroySemiBold, s.textWhite,
-                            (
-                                isSM ? styles.fs12
-                                : isMD ? styles.fs13
-                                : styles.fs14
-                            )
+                            {fontSize: (isSM ? 12 : isMD ? 13 : 14) + fs_step}
                         ]}>
                             { playingVideo.chapter }
                         </Text>
                         <Text style={[
                             styles.fontGilroySemiBold, s.textWhite,
-                            (
-                                isSM ? styles.fs12
-                                : isMD ? styles.fs13
-                                : styles.fs14
-                            )
+                            {fontSize: (isSM ? 12 : isMD ? 13 : 14) + fs_step}
                         ]}>
                             { playingVideo.section }
                         </Text>

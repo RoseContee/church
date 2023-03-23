@@ -14,6 +14,7 @@ import Downloads from './src/pages/Downloads'
 import About from './src/pages/About'
 import Terms from './src/pages/Terms'
 import Privacy from './src/pages/Privacy'
+import Settings from './src/pages/Settings'
 
 const Stack = createNativeStackNavigator()
 
@@ -41,6 +42,7 @@ export default () => {
                 <Stack.Screen name="About" component={About} options={{ headerShown: false }} />
                 <Stack.Screen name="Terms" component={Terms} options={{ headerShown: false }} />
                 <Stack.Screen name="Privacy" component={Privacy} options={{ headerShown: false }} />
+                <Stack.Screen name="Settings" component={Settings} options={{ headerShown: false }} />
             </Stack.Navigator>
         </NavigationContainer>
     )

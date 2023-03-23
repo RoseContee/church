@@ -47,13 +47,18 @@ export default ({ navigation, route }) => {
     }, [])
 
     const initAPP = async () => {
-        settingDB.getSetting(['version', 'developer', 'about', 'about_updated', 'terms', 'terms_updated', 'privacy', 'privacy_updated'])
-            .then(setting => {
-                store.dispatch({
-                    type: 'setting/saveSetting',
-                    payload: setting
-                })
+        settingDB.getSetting([
+            'version', 'developer',
+            'about', 'about_updated',
+            'terms', 'terms_updated',
+            'privacy', 'privacy_updated',
+            'font_size'
+        ]).then(setting => {
+            store.dispatch({
+                type: 'setting/saveSetting',
+                payload: setting
             })
+        })
         download.setting().then(setting => {
             if (!setting) return
             settingDB.saveSetting(setting)
@@ -110,11 +115,8 @@ export default ({ navigation, route }) => {
                                     isSM ? (portrait ? 1 : .25)
                                     : isMD ? (portrait ? 1.5 : .5)
                                     : (portrait ? 2.5 : 1.5)
-                                ) + (
-                                    isSM ? 20
-                                    : isMD ? 27
-                                    : 35
-                                ),
+                                )
+                                + ( isSM ? 20 : isMD ? 27 : 35 ),
                     marginBottom: isSM ? c.SPACERS[1]
                                 : isMD ? c.SPACERS[2]
                                 : c.SPACERS[3]

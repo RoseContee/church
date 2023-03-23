@@ -17,7 +17,7 @@ import SidebarMenu from './menu/SidebarMenu'
 import Loading from './Loading'
 import BottombarMenu from './menu/BottombarMenu'
 import store from '../store'
-import { SidebarWidth, APP_VERSION, isSM, isMD } from '../libs/constants'
+import { SidebarWidth, APP_VERSION, isSM, isMD, FS_STEP } from '../libs/constants'
 import { sleep } from '../libs/utils'
 
 import backgroundPortrait from '../assets/images/background-portrait.png'
@@ -47,7 +47,8 @@ export default ({
     onBack, openCurriculum, onOpenBrowser,
     onChangeText, onSubmit, changeVersion,
 }) => {
-    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
+    const fs_step = store.getState().setting.font_size * FS_STEP,
+        {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
         homePage = route === 'Home'
 
     const [version, setVersionVal] = useState('')
@@ -152,19 +153,11 @@ export default ({
                                 <View style={[s.flexRow, s.justifyContentEnd, s.alignItemsCenter]}>
                                     <ScalableImage source={heartIcon}
                                         style={isSM || isMD ? s.mr2 : s.mr3}
-                                        height={
-                                            isSM ? 20
-                                            : isMD ? 27
-                                            : 35
-                                        }
+                                        height={isSM ? 20 : isMD ? 27 : 35}
                                         onPress={() => openPage('Favourites')}
                                     />
                                     <ScalableImage source={menuIcon}
-                                        height={
-                                            isSM ? 18
-                                            : isMD ? 22
-                                            : 30
-                                        }
+                                        height={isSM ? 18 : isMD ? 22 : 30}
                                         onPress={toggleSidebarMenu}
                                     />
                                 </View>
@@ -196,9 +189,7 @@ export default ({
                                             {top: c.SPACER * (isSM || isMD ? (portrait ? -.5 : 0) : -.25)}
                                         ]}>
                                             <ScalableImage source={logo}
-                                                width={
-                                                    isSM || isMD ? (portrait ? 80 : 55) : 95
-                                                }
+                                                width={isSM || isMD ? (portrait ? 80 : 55) : 95}
                                             />
                                         </View>
                                         <View style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter, s.mt1]}>
@@ -209,11 +200,7 @@ export default ({
                                                 ]}
                                             >
                                                 <ScalableImage source={backIcon}
-                                                    height={
-                                                        isSM ? 18
-                                                        : isMD ? 22
-                                                        : 30
-                                                    }
+                                                    height={isSM ? 18 : isMD ? 22 : 30}
                                                 />
                                             </TouchableOpacity>
                                             <View style={[s.flexRow, s.alignItemsCenter]}>
@@ -223,12 +210,8 @@ export default ({
                                                         <Image source={curriculum === 'list' ? bookActiveIcon : bookIcon}
                                                             style={[
                                                                 {
-                                                                    width: isSM ? 20
-                                                                            : isMD ? 27
-                                                                            : 35,
-                                                                    height: isSM ? 20
-                                                                            : isMD ? 27
-                                                                            : 35
+                                                                    width: isSM ? 20 : isMD ? 27 : 35,
+                                                                    height: isSM ? 20 : isMD ? 27 : 35
                                                                 },
                                                                 isSM || isMD ? s.mr2 : s.mr3
                                                             ]}
@@ -241,12 +224,8 @@ export default ({
                                                         <Image source={curriculum !== 'list' ? searchActiveIcon : searchIcon}
                                                             style={[
                                                                 {
-                                                                    width: isSM ? 20
-                                                                            : isMD ? 27
-                                                                            : 35,
-                                                                    height: isSM ? 20
-                                                                            : isMD ? 27
-                                                                            : 35
+                                                                    width: isSM ? 20 : isMD ? 27 : 35,
+                                                                    height: isSM ? 20 : isMD ? 27 : 35
                                                                 },
                                                                 isSM || isMD ? s.mr2 : s.mr3
                                                             ]}
@@ -256,30 +235,18 @@ export default ({
                                                 {
                                                     route === 'ViewBook' && !portrait &&
                                                     <ScalableImage source={browserIcon}
-                                                        height={
-                                                            isSM ? 20
-                                                            : isMD ? 27
-                                                            : 35
-                                                        }
+                                                        height={isSM ? 20 : isMD ? 27 : 35}
                                                         style={isSM || isMD ? s.mr2 : s.mr3}
                                                         onPress={onOpenBrowser}
                                                     />
                                                 }
                                                 <ScalableImage source={heartIcon}
-                                                    height={
-                                                        isSM ? 20
-                                                        : isMD ? 27
-                                                        : 35
-                                                    }
+                                                    height={isSM ? 20 : isMD ? 27 : 35}
                                                     style={isSM || isMD ? s.mr2 : s.mr3}
                                                     onPress={() => openPage('Favourites')}
                                                 />
                                                 <ScalableImage source={menuIcon}
-                                                    height={
-                                                        isSM ? 18
-                                                        : isMD ? 22
-                                                        : 30
-                                                    }
+                                                    height={isSM ? 18 : isMD ? 22 : 30}
                                                     onPress={toggleSidebarMenu}
                                                 />
                                             </View>
@@ -295,20 +262,12 @@ export default ({
                                                 route !== 'ViewBook' &&
                                                 <View style={[s.flexRow, s.alignItemsCenter]}>
                                                     <ScalableImage source={titleIcon}
-                                                        height={
-                                                            isSM ? 15
-                                                            : isMD ? 16
-                                                            : 27
-                                                        }
+                                                        height={isSM ? 15 : isMD ? 16 : 27}
                                                     />
                                                     <Text style={[
                                                         styles.headerTitle, s.ml1,
                                                         {width: titleWidth},
-                                                        (
-                                                            isSM ? styles.fs18
-                                                            : isMD ? styles.fs21
-                                                            : styles.fs33
-                                                        )
+                                                        {fontSize: isSM ? 18 : isMD ? 21 : 33}
                                                     ]}>
                                                         { title }
                                                     </Text>
@@ -321,12 +280,8 @@ export default ({
                                                         <Image source={curriculum === 'list' ? bookActiveIcon : bookIcon}
                                                             style={[
                                                                 {
-                                                                    width: isSM ? 20
-                                                                            : isMD ? 27
-                                                                            : 35,
-                                                                    height: isSM ? 20
-                                                                            : isMD ? 27
-                                                                            : 35
+                                                                    width: isSM ? 20 : isMD ? 27 : 35,
+                                                                    height: isSM ? 20 : isMD ? 27 : 35
                                                                 },
                                                                 isSM || isMD ? s.mr1 : s.mr2
                                                             ]}
@@ -336,12 +291,8 @@ export default ({
                                                         <Image source={curriculum !== 'list' ? searchActiveIcon : searchIcon}
                                                             style={[
                                                                 {
-                                                                    width: isSM ? 20
-                                                                            : isMD ? 27
-                                                                            : 35,
-                                                                    height: isSM ? 20
-                                                                            : isMD ? 27
-                                                                            : 35
+                                                                    width: isSM ? 20 : isMD ? 27 : 35,
+                                                                    height: isSM ? 20 : isMD ? 27 : 35
                                                                 }
                                                             ]}
                                                         />
@@ -351,11 +302,7 @@ export default ({
                                             {
                                                 route === 'ViewBook' &&
                                                 <ScalableImage source={browserIcon}
-                                                    height={
-                                                        isSM ? 20
-                                                        : isMD ? 27
-                                                        : 35
-                                                    }
+                                                    height={isSM ? 20 : isMD ? 27 : 35}
                                                     onPress={onOpenBrowser}
                                                 />
                                             }
@@ -377,35 +324,15 @@ export default ({
                                                 <View style={[{width: halfWidth}, s.mr1]}>
                                                     <View style={[
                                                         s.flexRow, s.alignItemsCenter,
-                                                        {
-                                                            marginTop: isSM ? -c.SPACERS[1]
-                                                                        : isMD ? -c.SPACERS[2]
-                                                                        : -c.SPACERS[3]
-                                                        }
+                                                        {marginTop: isSM ? -c.SPACERS[1] : isMD ? -c.SPACERS[2] : -c.SPACERS[3]}
                                                     ]}>
                                                         <ScalableImage source={titleIcon}
-                                                            height={
-                                                                isSM ? 15
-                                                                : isMD ? 16
-                                                                : 27
-                                                            }
+                                                            height={isSM ? 15 : isMD ? 16 : 27}
                                                         />
                                                         <Text style={[
                                                             styles.headerTitle, s.ml1,
-                                                            (
-                                                                isSM ? styles.fs18
-                                                                : isMD ? styles.fs21
-                                                                : styles.fs33
-                                                            ),
-                                                            {
-                                                                width: halfWidth
-                                                                        - (
-                                                                            isSM ? 15
-                                                                            : isMD ? 16
-                                                                            : 27
-                                                                        )
-                                                                        - c.SPACERS[1]
-                                                            }
+                                                            {fontSize: isSM ? 18 : isMD ? 21 : 33},
+                                                            {width: halfWidth - (isSM ? 15 : isMD ? 16 : 27) - c.SPACERS[1]}
                                                         ]}>
                                                             { title }
                                                         </Text>
@@ -413,7 +340,7 @@ export default ({
                                                 </View>
                                             }
                                             {
-                                                !['Downloads', 'Favourites', 'ViewBook', 'About', 'Terms', 'Privacy'].includes(route) && !hideSearchBox &&
+                                                !['Downloads', 'Favourites', 'ViewBook', 'About', 'Terms', 'Privacy', 'Settings'].includes(route) && !hideSearchBox &&
                                                 <View style={[
                                                     (
                                                         portrait ? s.w100
@@ -421,29 +348,22 @@ export default ({
                                                             s.ml1,
                                                             {
                                                                 width: halfWidth,
-                                                                marginTop: isSM ? 5
-                                                                            : isMD ? 5
-                                                                            : 10
+                                                                marginTop: isSM ? 5 : isMD ? 5 : 10
                                                             }
                                                         ]
                                                     )
                                                 ]}>
                                                     <TextInput
                                                         style={[
-                                                            styles.fontGilroyMedium, styles.textBlack, s.bgWhite, styles.br30, s.pr3,
+                                                            styles.fontGilroyMedium, styles.textBlack, s.bgWhite, styles.br30,
+                                                            {fontSize: (isSM ? 10 : 14) + fs_step},
                                                             (
                                                                 isSM ? {paddingTop: c.SPACER * .05, paddingBottom: c.SPACER * .05}
                                                                 : isMD ? {paddingTop: c.SPACER * .3, paddingBottom: c.SPACER * .3}
                                                                 : {}
                                                             ),
-                                                            isSM ? styles.fs10 : styles.fs14,
-                                                            {
-                                                                paddingLeft: c.SPACER * (
-                                                                                isSM ? 2
-                                                                                : isMD ? 2.5
-                                                                                : 3
-                                                                            )
-                                                            }
+                                                            {paddingLeft: c.SPACER * (isSM ? 2 : isMD ? 2.5 : 3)},
+                                                            s.pr3
                                                         ]}
                                                         returnKeyType="search" returnKeyLabel="search"
                                                         placeholder="What Topic Are You Looking for?"
@@ -451,11 +371,7 @@ export default ({
                                                         onSubmitEditing={({nativeEvent: {text}}) => onSubmit && onSubmit(text)}
                                                     />
                                                     <ScalableImage source={magnicIcon}
-                                                        width={
-                                                            isSM ? 10
-                                                            : isMD ? 15
-                                                            : 20
-                                                        }
+                                                        width={isSM ? 10 : isMD ? 15 : 20}
                                                         style={[
                                                             styles.absolute,
                                                             {marginTop: c.SPACER * (isSM || isMD ? .7 : 1)},

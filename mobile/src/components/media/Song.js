@@ -12,8 +12,9 @@ import SoundPlayer from 'react-native-video'
 import ScalableImage from 'react-native-scalable-image'
 import Button from '../Button'
 import Playbar from './Playbar'
+import store from '../../store'
 import download from '../../libs/download'
-import { isSM, isMD } from '../../libs/constants'
+import { isSM, isMD, FS_STEP } from '../../libs/constants'
 
 import playBackground from '../../assets/images/icons/audio/background.png'
 import prevIcon from '../../assets/images/icons/audio/prev.png'
@@ -29,7 +30,8 @@ import styles from '../../libs/styles'
 let stopEvent, preventSeeking = false, duration = 0
 
 export default ({ song, playList }) => {
-    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
+    const fs_step = store.getState().setting.font_size * FS_STEP,
+        {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
         backgroundWidth = (portrait ? vw100 : (vw100 - (isSM ? c.SPACERS[3] : isMD ? c.SPACERS[4] : c.SPACERS[5]) * 2) / 2),
         confirm = useConfirm(),
         playerRef = useRef()
@@ -146,22 +148,19 @@ export default ({ song, playList }) => {
                 <View style={[s.py2, s.w100]}>
                     <View style={[
                         s.flexRow, s.justifyContentBetween,
-                        (
-                            isSM ? s.mt0
-                            : isMD ? s.mt2
-                            : s.mt3
-                        )
+                        isSM ? s.mt0 : isMD ? s.mt2 : s.mt3
                     ]}>
                         <View style={[s.col6, s.pl0, s.pr1]}>
                             <Text style={[
-                                styles.fontGilroyExtraBold, portrait ? styles.textActive : s.textWhite, s.pr2, s.mb0,
-                                isSM ? styles.fs12 : styles.fs14
+                                styles.fontGilroyExtraBold, portrait ? styles.textActive : s.textWhite,
+                                {fontSize: (isSM ? 12 : 14) + fs_step},
+                                s.pr2, s.mb0
                             ]}>
                                 { playingSong.lesson }
                             </Text>
                             <Text style={[
                                 styles.fontGilroySemiBold, s.textWhite,
-                                isSM ? styles.fs12 : styles.fs14
+                                {fontSize: (isSM ? 12 : 14) + fs_step}
                             ]}>
                                 { playingSong.book }
                             </Text>
@@ -169,13 +168,13 @@ export default ({ song, playList }) => {
                         <View style={[s.col4, s.pl0, s.pr0]}>
                             <Text style={[
                                 styles.fontGilroySemiBold, s.textWhite,
-                                isSM ? styles.fs12 : styles.fs14
+                                {fontSize: (isSM ? 12 : 14) + fs_step}
                             ]}>
                                 { playingSong.chapter }
                             </Text>
                             <Text style={[
                                 styles.fontGilroySemiBold, s.textWhite,
-                                isSM ? styles.fs12 : styles.fs14
+                                {fontSize: (isSM ? 12 : 14) + fs_step}
                             ]}>
                                 { playingSong.section }
                             </Text>
@@ -183,14 +182,8 @@ export default ({ song, playList }) => {
                     </View>
                     <Text style={[
                         styles.fontGilroySemiBold, s.textWhite, s.textCenter,
-                        isSM ? [s.mt2, s.mb1]
-                        : isMD ? [s.mt3, s.mb3]
-                        : [s.mt4, s.mb3],
-                        (
-                            isSM ? styles.fs20
-                            : isMD ? styles.fs24
-                            : styles.fs28
-                        )
+                        {fontSize: (isSM ? 20 : isMD ? 24 : 28) + fs_step},
+                        isSM ? [s.mt2, s.mb1] : isMD ? [s.mt3, s.mb3] : [s.mt4, s.mb3]
                     ]}>
                         { playingSong.title }
                     </Text>
@@ -209,19 +202,13 @@ export default ({ song, playList }) => {
                             s.flexRow, s.justifyContentCenter,
                             {
                                 width: isSM ? 40 : 70,
-                                height: isSM ? 40
-                                    : isMD ? 50
-                                    : 60
+                                height: isSM ? 40 : isMD ? 50 : 60
                             }
                         ]}>
                             <TouchableOpacity
                                 style={[{
-                                    width: isSM ? 40
-                                        : isMD ? 50
-                                        : 60,
-                                    height: isSM ? 40
-                                        : isMD ? 50
-                                        : 60
+                                    width: isSM ? 40 : isMD ? 50 : 60,
+                                    height: isSM ? 40 : isMD ? 50 : 60
                                 }]}
                                 onPress={togglePlay}
                             >

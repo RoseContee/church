@@ -43,12 +43,9 @@ export default ({ route, icon, text, number, onPress }) => {
         >
             <ScalableImage source={icon} height={iconSize} />
             <Text style={[
-                styles.fontGilroyExtraBold, styles.textActive, s.textCenter, s.mt2, s.mb0,
-                (
-                    isSM ? styles.fs10
-                    : isMD ? styles.fs13
-                    : styles.fs15
-                ),
+                styles.fontGilroyExtraBold, styles.textActive, s.textCenter,
+                {fontSize: (isSM ? 10 : isMD ? 13 : 15)},
+                s.mt2, s.mb0
             ]}>
                 { text }
             </Text>
@@ -56,7 +53,7 @@ export default ({ route, icon, text, number, onPress }) => {
                 (favouritePage || downloadPage) &&
                 <Text style={[
                     styles.fontGilroyMedium, styles.textActive,
-                    isSM || isMD ? styles.fs10 : styles.fs12
+                    {fontSize: (isSM || isMD ? 10 : 12)}
                 ]}>
                     ({ number })
                 </Text>

@@ -12,10 +12,11 @@ import Hr from '../components/Hr'
 import Grade from '../components/curriculum/Grade'
 import SearchResultItem from '../components/search/Curriculum'
 import SearchEmpty from '../components/search/Empty'
+import store from '../store'
 import bookDB from '../models/book'
 import db from '../models/curriculum'
 import { searchParagraph, searchString, isCloseToBottom } from '../libs/utils'
-import { isSM, isMD } from '../libs/constants'
+import { isSM, isMD, FS_STEP } from '../libs/constants'
 
 import curriculumIcon from '../assets/images/icons/header/curriculum.png'
 import servantsPrePIcon from '../assets/images/icons/header/servants-prep.png'
@@ -34,7 +35,8 @@ let searchingKeyword, searching, selectedBooks, offset = 0, limit, noMore, first
     curriculums = [], searchedCurriulums = []
 
 export default ({ navigation, route }) => {
-    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
+    const fs_step = store.getState().setting.font_size * FS_STEP,
+        {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
         favouritePage = route.name == 'FavouriteBooks',
         category = route.params && route.params.category,
         titleIcon = favouritePage ? favouriteIcon
@@ -217,7 +219,8 @@ export default ({ navigation, route }) => {
                             s.flexRow, s.flexWrap, s.alignItemsCenter
                         ]}>
                             <Text style={[
-                                styles.fontGilroySemiBold, s.textWhite, styles.fs12,
+                                styles.fontGilroySemiBold, s.textWhite,
+                                {fontSize: 12 + fs_step},
                                 portrait ? s.mr1 : s.mr2,
                                 isSM || isMD ? s.mb2 : s.mb3
                             ]}>
@@ -240,14 +243,14 @@ export default ({ navigation, route }) => {
                                     />
                                 </View>
                                 <View style={[
-                                    s.flexRow, s.alignItemsCenter,
-                                    isSM || isMD ? s.mb2 : s.mb3,
+                                    s.flexRow, s.flexWrap, s.alignItemsCenter
                                 ]}>
                                     <Button
                                         style={[
                                             portrait ? s.mr1 : s.mr2,
                                             isSM && {paddingTop: c.SPACER * .1, paddingBottom: c.SPACER * .1},
-                                            isSM ? s.px1 : (portrait && s.px2)
+                                            isSM ? s.px1 : (portrait && s.px2),
+                                            isSM || isMD ? s.mb2 : s.mb3,
                                         ]}
                                         title={'Curriculum Page For Year'}
                                         active={index === 'curriculum'}
@@ -256,9 +259,11 @@ export default ({ navigation, route }) => {
                                     <TextInput maxLength={4}
                                         keyboardType="number-pad"
                                         style={[
-                                            styles.curriculumYearInput, styles.fs10,
+                                            styles.curriculumYearInput,
+                                            {fontSize: 10 + fs_step},
                                             {width: portrait ? 40 : 50},
                                             {height: isSM ? 18 : 23},
+                                            isSM || isMD ? s.mb2 : s.mb3,
                                         ]}
                                         ref={yearRef} value={year}
                                         onChange={({ nativeEvent: { text} }) => setYearVal(text)}
@@ -272,7 +277,8 @@ export default ({ navigation, route }) => {
                             s.flexRow, s.flexWrap, s.alignItemsCenter
                         ]}>
                             <Text style={[
-                                styles.fontGilroySemiBold, s.textWhite, styles.fs12,
+                                styles.fontGilroySemiBold, s.textWhite,
+                                {fontSize: 12 + fs_step},
                                 portrait ? s.mr1 : s.mr2,
                                 isSM || isMD ? s.mb2 : s.mb3,
                             ]}>
@@ -317,15 +323,11 @@ export default ({ navigation, route }) => {
                     <Hr style={[s.mt1, isSM && s.mb2]} />
                 </>
             }
-            <View style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter, s.mb2]}>
+            <View style={[s.flexRow, s.flexWrap, s.justifyContentBetween, s.alignItemsCenter, s.mb2]}>
                 <Text
                     style={[
                         styles.fontGilroyExtraBold, s.textWhite,
-                        (
-                            isSM ? styles.fs14
-                            : isMD ? styles.fs17
-                            : styles.fs20
-                        )
+                        {fontSize: (isSM ? 14 : isMD ? 17 : 20) + fs_step}
                     ]}
                 >
                     { favouritePage && 'Favourite' } Books
@@ -334,11 +336,7 @@ export default ({ navigation, route }) => {
                     favouritePage &&
                     <Text style={[
                         styles.fontGilroyExtraBold, styles.textActive,
-                        (
-                            isSM ? styles.fs10
-                            : isMD ? styles.fs12
-                            : styles.fs14
-                        )
+                        {fontSize: (isSM ? 10 : isMD ? 12 : 14) + fs_step}
                     ]}>
                         ({ books.length })
                     </Text>
@@ -360,24 +358,17 @@ export default ({ navigation, route }) => {
             <Hr style={[isSM && s.my2]} />
             {
                 favouritePage &&
-                <View style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter]}>
+                <View style={[s.flexRow, s.flexWrap, s.justifyContentBetween, s.alignItemsCenter]}>
                     <Text style={[
-                        styles.fontGilroyExtraBold, s.textWhite, s.mb0,
-                        (
-                            isSM ? styles.fs14
-                            : isMD ? styles.fs17
-                            : styles.fs20
-                        )
+                        styles.fontGilroyExtraBold, s.textWhite,
+                        {fontSize: (isSM ? 14 : isMD ? 17 : 20) + fs_step},
+                        s.mb0
                     ]}>
                         Favourite Search
                     </Text>
                     <Text style={[
                         styles.fontGilroyExtraBold, styles.textActive,
-                        (
-                            isSM ? styles.fs10
-                            : isMD ? styles.fs12
-                            : styles.fs14
-                        )
+                        {fontSize: (isSM ? 10 : isMD ? 12 : 14) + fs_step}
                     ]}>
                         ({ number })
                     </Text>
@@ -391,12 +382,9 @@ export default ({ navigation, route }) => {
                     }
                 }}>
                     <Text style={[
-                        styles.fontGilroyExtraBold, s.textWhite, {marginBottom: -c.SPACERS[1]},
-                        (
-                            isSM ? styles.fs14
-                            : isMD ? styles.fs17
-                            : styles.fs20
-                        )
+                        styles.fontGilroyExtraBold, s.textWhite,
+                        {fontSize: (isSM ? 14 : isMD ? 17 : 20) + fs_step},
+                        {marginBottom: -c.SPACERS[1]}
                     ]}>
                         Search Results
                     </Text>

@@ -14,7 +14,7 @@ import Button from '../Button'
 import store from '../../store'
 import db from '../../models/sermonette'
 import download from '../../libs/download'
-import { isSM, isMD } from '../../libs/constants'
+import { isSM, isMD, FS_STEP } from '../../libs/constants'
 
 import downloadIcon from '../../assets/images/icons/download2.png'
 import favouriteIcon from '../../assets/images/icons/favourite.png'
@@ -29,7 +29,8 @@ const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
 export default ({ navigation, route, sermonette, updateSermonette, deleteSermonette, onPlay }) => {
-    const favouritePage = route && route.indexOf('Favourite') === 0,
+    const fs_step = store.getState().setting.font_size * FS_STEP,
+        favouritePage = route && route.indexOf('Favourite') === 0,
         downloadPage = route && route.indexOf('Download') === 0,
         netInfo = useNetInfo(),
         confirm = useConfirm()
@@ -177,19 +178,14 @@ export default ({ navigation, route, sermonette, updateSermonette, deleteSermone
                 <View style={[s.col8]}>
                     <Text style={[
                         styles.fontGilroyExtraBold, styles.textActive,
-                        (
-                            isSM ? styles.fs14
-                            : styles.fs16
-                        )
+                        {fontSize: (isSM ? 14 : 16) + fs_step}
                     ]}>
                         { sermonette.title }
                     </Text>
                     <Text style={[
-                        styles.fontGilroySemiBold, s.textWhite, s.mtAuto, s.mb0,
-                        (
-                            isSM ? styles.fs12
-                            : styles.fs14
-                        )
+                        styles.fontGilroySemiBold, s.textWhite,
+                        {fontSize: (isSM ? 12 : 14) + fs_step},
+                        s.mtAuto, s.mb0
                     ]}>
                         { sermonette.created_at }
                     </Text>
@@ -210,7 +206,7 @@ export default ({ navigation, route, sermonette, updateSermonette, deleteSermone
                                     <View style={styles.downloadingOverlay}>
                                         <Text style={[
                                             styles.downloadingText,
-                                            isSM ? styles.fs8 : styles.fs12
+                                            {fontSize: (isSM ? 8 : 12)}
                                         ]}>
                                             { downloadingProgress }%
                                         </Text>
@@ -218,12 +214,8 @@ export default ({ navigation, route, sermonette, updateSermonette, deleteSermone
                                 }
                                 <Image source={downloadIcon}
                                     style={{
-                                        width: isSM ? 20
-                                            : isMD ? 27
-                                            : 35,
-                                        height: isSM ? 20
-                                            : isMD ? 27
-                                            : 35
+                                        width: isSM ? 20 : isMD ? 27 : 35,
+                                        height: isSM ? 20 : isMD ? 27 : 35
                                     }}
                                 />
                             </TouchableOpacity>
@@ -231,23 +223,15 @@ export default ({ navigation, route, sermonette, updateSermonette, deleteSermone
                         {
                             (favouritePage || downloadPage) &&
                             <ScalableImage source={trashIcon}
-                                height={
-                                    isSM ? 20
-                                    : isMD ? 27
-                                    : 35
-                                }
+                                height={isSM ? 20 : isMD ? 27 : 35}
                                 onPress={removeSermonette}
                             />
                             ||
                             <TouchableOpacity onPress={toggleFavourite}>
                                 <Image source={favourite ? favouritedIcon : favouriteIcon}
                                     style={{
-                                        width: isSM ? 20
-                                            : isMD ? 27
-                                            : 35,
-                                        height: isSM ? 20
-                                            : isMD ? 27
-                                            : 35
+                                        width: isSM ? 20 : isMD ? 27 : 35,
+                                        height: isSM ? 20 : isMD ? 27 : 35
                                     }}
                                 />
                             </TouchableOpacity>
@@ -257,20 +241,12 @@ export default ({ navigation, route, sermonette, updateSermonette, deleteSermone
                         {
                             (downloadPage || downloaded) &&
                             <ScalableImage source={playIcon}
-                                width={
-                                    isSM ? 35
-                                    : isMD ? 40
-                                    : 50
-                                }
+                                width={isSM ? 35 : isMD ? 40 : 50}
                                 onPress={() => onPlay(sermonette.id)}
                             />
                             ||
                             <ScalableImage source={videoIcon}
-                                width={
-                                    isSM ? 35
-                                    : isMD ? 40
-                                    : 50
-                                }
+                                width={isSM ? 35 : isMD ? 40 : 50}
                                 onPress={playOnine}
                             />
                         }

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { useFocusEffect } from '@react-navigation/native'
 import {
     View,
     Text
@@ -7,10 +8,11 @@ import Layouts from '../components/Layouts'
 import SearchResultItem from '../components/search/Sermonette'
 import SearchEmpty from '../components/search/Empty'
 import Player from '../components/media/Video'
+import store from '../store'
 import db from '../models/sermonette'
 import download from '../libs/download'
 import { searchString, isCloseToBottom } from '../libs/utils'
-import { isSM, isMD } from '../libs/constants'
+import { isSM, isMD, FS_STEP } from '../libs/constants'
 
 import sermonettesIcon from '../assets/images/icons/header/sermonettes.png'
 import favouriteIcon from '../assets/images/icons/header/favourite.png'
@@ -20,12 +22,12 @@ import BootstrapStyleSheet from 'react-native-bootstrap-styles'
 const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
-import { useFocusEffect } from '@react-navigation/native'
 
 let sermonettes = [], searchedSermonettes = [], offset, limit = 10, playList = []
 
 export default ({ navigation, route }) => {
-    const favouritePage = route.name == 'FavouriteSermonettes',
+    const fs_step = store.getState().setting.font_size * FS_STEP,
+        favouritePage = route.name == 'FavouriteSermonettes',
         downloadPage = route.name == 'DownloadSermonettes',
         titleIcon = favouritePage ? favouriteIcon : downloadPage ? downloadIcon : sermonettesIcon,
         title = favouritePage ? 'FAVOURITES' : downloadPage ? 'DOWNLOADS' : 'SERMONETTES'
@@ -133,34 +135,24 @@ export default ({ navigation, route }) => {
                     {
                         !favouritePage && !downloadPage &&
                         <Text style={[
-                            styles.fontGilroyExtraBold, s.textWhite, {marginBottom: -c.SPACERS[1]},
-                            (
-                                isSM ? styles.fs14
-                                : isMD ? styles.fs17
-                                : styles.fs20
-                            )
+                            styles.fontGilroyExtraBold, s.textWhite,
+                            {fontSize: (isSM ? 14 : isMD ? 17 : 20) + fs_step},
+                            {marginBottom: -c.SPACERS[1]}
                         ]}>
                             { !keyword ? 'Available Sermonettes' : 'Search Results' }
                         </Text>
                         ||
-                        <View style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter]}>
+                        <View style={[s.flexRow, s.flexWrap, s.justifyContentBetween, s.alignItemsCenter]}>
                             <Text style={[
-                                styles.fontGilroyExtraBold, s.textWhite, s.mb0,
-                                (
-                                    isSM ? styles.fs14
-                                    : isMD ? styles.fs17
-                                    : styles.fs20
-                                )
+                                styles.fontGilroyExtraBold, s.textWhite,
+                                {fontSize: (isSM ? 14 : isMD ? 17 : 20) + fs_step},
+                                s.mb0
                             ]}>
                                 { favouritePage ? 'Favourite' : 'Downloaded' } Sermonettes
                             </Text>
                             <Text style={[
                                 styles.fontGilroyExtraBold, styles.textActive,
-                                (
-                                    isSM ? styles.fs10
-                                    : isMD ? styles.fs12
-                                    : styles.fs14
-                                )
+                                {fontSize: (isSM ? 10 : isMD ? 12 : 14) + fs_step}
                             ]}>
                                 ({ number })
                             </Text>
