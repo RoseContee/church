@@ -6,7 +6,7 @@
     <meta name="description" content=""/>
     <meta name="keywords" content="Spiritual Subjects, Coptic Orthodox,"/>
 
-    <meta property="og:url" content="http://copticssc.org/spiritual-subjects.html"/>
+    <meta property="og:url" content="https://copticssc.org/spiritual-subjects.html"/>
     <meta property="og:title" content="Spiritual Subjects"/>
     <meta property="og:description" content="It gives me a great blessing to present to our Coptic Orthodox Churches in the Land of Immigration a collection of Spiritual Subjects . With the help of the Lord, I have written these subjects over a..."/>
     <meta property="og:image" content="{{ asset('public/assets/frontend/images/father-rueiss-awad.png') }}"/>

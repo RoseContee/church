@@ -63,9 +63,9 @@ export default ({ navigation, route, sermonette, updateSermonette, deleteSermone
         if (netInfo.type != 'wifi' || !netInfo.isConnected || !netInfo.isInternetReachable) {
             confirm({
                 title: 'ALERT!',
-                titleStyle: {textAlign: 'center'},
+                titleStyle: {textAlign: 'center', fontSize: 20 + fs_step},
                 body: 'You are about to download a large file - Please connect to WiFi on your device.',
-                bodyStyle: {textAlign: 'center'},
+                bodyStyle: {textAlign: 'center', fontSize: 13 + fs_step},
                 actions: dismiss => (
                     <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentCenter]}>
                         <Button key={0} title="Proceed" active={true} onPress={() => {confirmLargeFile(); dismiss()}} />
@@ -81,9 +81,9 @@ export default ({ navigation, route, sermonette, updateSermonette, deleteSermone
     const confirmLargeFile = () => {
         confirm({
             title: 'ALERT!',
-            titleStyle: {textAlign: 'center'},
+            titleStyle: {textAlign: 'center', fontSize: 20 + fs_step},
             body: 'You are about to download a large file that will take a large space on your device',
-            bodyStyle: {textAlign: 'center'},
+            bodyStyle: {textAlign: 'center', fontSize: 13 + fs_step},
             actions: dismiss => (
                 <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentCenter]}>
                     <Button key={0} title="Proceed" active={true} onPress={() => {startDownload(); dismiss()}} />

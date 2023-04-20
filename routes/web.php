@@ -24,6 +24,7 @@ Route::get('contact-us.html'        , 'HomeController@contactUS')->name('contact
 Route::post('contact-us.html'       , 'HomeController@postContactUS');
 Route::get('about-us.html'          , 'HomeController@aboutUS')->name('about-us.html');
 Route::post('subscribe'             , 'HomeController@subscribe')->name('subscribe');
+Route::get('privacy'                , 'HomeController@privacy')->name('privacy');
 
 
 Route::group([

@@ -6,7 +6,7 @@
     <meta name="description" content="Welcome to the official page of the Coptic Sunday School Curriculum"/>
     <meta name="keywords" content="Father Rueiss Awad"/>
 
-    <meta property="og:url" content="http://copticssc.org/"/>
+    <meta property="og:url" content="https://copticssc.org/"/>
     <meta property="og:title" content="Coptic Orthodox Sunday School Curriculum"/>
     <meta property="og:description" content="Welcome to the official page of the Coptic Sunday School Curriculum"/>
     <meta property="og:image" content="{{ asset('public/assets/frontend/images/photo-frame1.png') }}"/>

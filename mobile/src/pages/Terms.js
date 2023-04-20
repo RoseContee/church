@@ -4,7 +4,7 @@ import {
 } from 'react-native'
 import Layouts from '../components/Layouts'
 import store from '../store'
-import { isSM, isMD } from '../libs/constants'
+import { isSM, isMD, FS_STEP } from '../libs/constants'
 
 import titleIcon from '../assets/images/icons/header/about.png'
 
@@ -14,6 +14,7 @@ const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
 
 export default ({ navigation, route }) => {
+    const fs_step = store.getState().setting.font_size * FS_STEP
     const [updated, setUpdatedVal] = useState('')
     const [terms, setTermsVal] = useState('')
 

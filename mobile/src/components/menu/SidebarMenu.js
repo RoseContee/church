@@ -9,7 +9,7 @@ import {
 import DropShadow from 'react-native-drop-shadow'
 import ScalableImage from 'react-native-scalable-image'
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome'
-import { faChevronRight } from '@fortawesome/free-solid-svg-icons/faChevronRight'
+// import { faChevronRight } from '@fortawesome/free-solid-svg-icons/faChevronRight'
 import { faTimes } from '@fortawesome/free-solid-svg-icons/faTimes'
 import { SidebarWidth, isSM, isMD } from '../../libs/constants'
 
@@ -49,7 +49,7 @@ const MenuItem = ({ onPress, icon, text, portrait }) => {
                     { text }
                 </Text>
             </View>
-            <FontAwesomeIcon icon={faChevronRight} style={styles.textActive} />
+            {/* <FontAwesomeIcon icon={faChevronRight} style={styles.textActive} /> */}
         </TouchableOpacity>
     )
 }
@@ -61,7 +61,7 @@ export default ({ style, version, onCloseMenu, onPressSidebarMenu }) => {
 
     return (
         <DropShadow style={[styles.sidebar, style]}>
-            <View style={[styles.sidebarOverlay, {width: vw100 + SidebarWidth}]} onTouchStart={onCloseMenu} />
+            <View style={[styles.sidebarOverlay]} onTouchStart={onCloseMenu} />
             <View style={[styles.sidebarContainer, {width: SidebarWidth}]}>
                 <ScrollView style={[s.w100, s.h100]}
                     onLayout={({nativeEvent: {layout: {height}}}) => setHeightVal(height)}

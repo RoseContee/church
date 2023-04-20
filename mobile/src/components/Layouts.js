@@ -73,7 +73,7 @@ export default ({
             if (position > 0) position = 0
             else if (position < -SidebarWidth) position = -SidebarWidth
             setSidebarPositionVal(position)
-            await sleep(10)
+            await sleep(5)
         } while (-SidebarWidth < position && position < 0)
     }
 
@@ -120,14 +120,14 @@ export default ({
                     { /* Sidebar Menu Start */ }
                     {
                         sidebarPosition !== -SidebarWidth &&
-                        <SidebarMenu style={{left: sidebarPosition}}
+                        <SidebarMenu style={{right: sidebarPosition, width: sidebarPosition ? SidebarWidth : '100%'}}
                             version={version}
                             onCloseMenu={toggleSidebarMenu}
                             onPressSidebarMenu={onPressSidebarMenu}
                         />
                     }
                     { /* Sidebar Menu End */ }
-                    <View style={[{marginLeft: sidebarPosition + SidebarWidth}, s.h100]}>
+                    <View style={[s.h100]}>
                         {
                             loading &&
                             <Loading />
@@ -152,7 +152,7 @@ export default ({
                                 homePage &&
                                 <View style={[s.flexRow, s.justifyContentEnd, s.alignItemsCenter]}>
                                     <ScalableImage source={heartIcon}
-                                        style={isSM || isMD ? s.mr2 : s.mr3}
+                                        style={isSM || isMD ? s.mr3 : s.mr4}
                                         height={isSM ? 20 : isMD ? 27 : 35}
                                         onPress={() => openPage('Favourites')}
                                     />
@@ -193,16 +193,25 @@ export default ({
                                             />
                                         </View>
                                         <View style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter, s.mt1]}>
-                                            <TouchableOpacity onPress={() => onBack ? onBack() : navigation.goBack()}
-                                                style={[
-                                                    isSM || isMD ? s.ml0 : s.ml2,
-                                                    s.pr3
-                                                ]}
-                                            >
-                                                <ScalableImage source={backIcon}
-                                                    height={isSM ? 18 : isMD ? 22 : 30}
-                                                />
-                                            </TouchableOpacity>
+                                            <View style={[s.flexRow, s.alignItemsCenter]}>
+                                                <TouchableOpacity onPress={() => onBack ? onBack() : navigation.goBack()}
+                                                    style={[
+                                                        isSM || isMD ? [s.ml0, s.mr2] : [s.ml2, s.mr3],
+                                                        s.pr3
+                                                    ]}
+                                                >
+                                                    <ScalableImage source={backIcon}
+                                                        height={isSM ? 18 : isMD ? 22 : 30}
+                                                    />
+                                                </TouchableOpacity>
+                                                {
+                                                    route === 'ViewBook' &&
+                                                    <ScalableImage source={browserIcon}
+                                                        height={isSM ? 20 : isMD ? 27 : 35}
+                                                        onPress={onOpenBrowser}
+                                                    />
+                                                }
+                                            </View>
                                             <View style={[s.flexRow, s.alignItemsCenter]}>
                                                 {
                                                     title === 'CURRICULUM' && !portrait &&
@@ -213,7 +222,7 @@ export default ({
                                                                     width: isSM ? 20 : isMD ? 27 : 35,
                                                                     height: isSM ? 20 : isMD ? 27 : 35
                                                                 },
-                                                                isSM || isMD ? s.mr2 : s.mr3
+                                                                isSM || isMD ? s.mr3 : s.mr4
                                                             ]}
                                                         />
                                                     </TouchableOpacity>
@@ -227,24 +236,19 @@ export default ({
                                                                     width: isSM ? 20 : isMD ? 27 : 35,
                                                                     height: isSM ? 20 : isMD ? 27 : 35
                                                                 },
-                                                                isSM || isMD ? s.mr2 : s.mr3
+                                                                isSM || isMD ? s.mr3 : s.mr4
                                                             ]}
                                                         />
                                                     </TouchableOpacity>
                                                 }
                                                 {
-                                                    route === 'ViewBook' && !portrait &&
-                                                    <ScalableImage source={browserIcon}
+                                                    route === 'ViewBook' &&
+                                                    <ScalableImage source={heartIcon}
                                                         height={isSM ? 20 : isMD ? 27 : 35}
-                                                        style={isSM || isMD ? s.mr2 : s.mr3}
-                                                        onPress={onOpenBrowser}
+                                                        style={isSM || isMD ? s.mr3 : s.mr4}
+                                                        onPress={() => openPage('Favourites')}
                                                     />
                                                 }
-                                                <ScalableImage source={heartIcon}
-                                                    height={isSM ? 20 : isMD ? 27 : 35}
-                                                    style={isSM || isMD ? s.mr2 : s.mr3}
-                                                    onPress={() => openPage('Favourites')}
-                                                />
                                                 <ScalableImage source={menuIcon}
                                                     height={isSM ? 18 : isMD ? 22 : 30}
                                                     onPress={toggleSidebarMenu}
@@ -298,13 +302,6 @@ export default ({
                                                         />
                                                     </TouchableOpacity>
                                                 </View>
-                                            }
-                                            {
-                                                route === 'ViewBook' &&
-                                                <ScalableImage source={browserIcon}
-                                                    height={isSM ? 20 : isMD ? 27 : 35}
-                                                    onPress={onOpenBrowser}
-                                                />
                                             }
                                         </View>
                                     }
@@ -391,13 +388,12 @@ export default ({
                             onLayout={({nativeEvent: {layout: {height}}}) => setScrollHeight && setScrollHeight(height)}
                             style={[
                                 {width: vw100}, s.h100,
-                                (
+                                route !== 'ViewBook' && (
                                     isSM ? (portrait ? s.px2 : s.px3)
                                     : isMD ? (portrait ? s.px3 : s.px4)
                                     : (portrait ? s.px4 : s.px5)
                                 ),
-                                !homePage && s.mb1,
-                                route == 'ViewBook' && s.mt1
+                                !homePage && route !== 'ViewBook' && s.mb1
                             ]}
                         >
                             { children }
@@ -405,7 +401,7 @@ export default ({
 
                         { /* Bottom Menu Start */ }
                         {
-                            !homePage && (!playingMedia || portrait) &&
+                            !homePage && (!playingMedia || portrait) && route !== 'ViewBook' &&
                             <BottombarMenu onPress={openPage} />
                         }
                         { /* Bottom Menu End */ }

@@ -47,9 +47,9 @@ export default ({ video, playList, isSermonette = false }) => {
             if (!playingVideo.downloaded || !await download.fileExists(playingVideo.downloaded)) {
                 confirm({
                     title: 'ALERT!',
-                    titleStyle: {textAlign: 'center'},
+                    titleStyle: {textAlign: 'center', fontSize: 20 + fs_step},
                     body: 'This video cannot be played. File does not exist.',
-                    bodyStyle: {textAlign: 'center'},
+                    bodyStyle: {textAlign: 'center', fontSize: 13 + fs_step},
                     actions: dismiss => (
                         <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentCenter]}>
                             <Button key={0} title="OK" active={true} onPress={dismiss} />

@@ -27,6 +27,7 @@ export default styles = StyleSheet.create({
     },
     sidebar: {
         position: 'absolute',
+        width: '100%',
         height: '100%',
         zIndex: 3,
         shadowColor: '#c8ac7a',
@@ -45,6 +46,8 @@ export default styles = StyleSheet.create({
         height: '100%',
     },
     sidebarContainer: {
+        position: 'absolute',
+        right: 0,
         backgroundColor: '#3a3a3c',
         height: '100%',
     },
@@ -215,5 +218,10 @@ export default styles = StyleSheet.create({
         left: 0,
         right: 0,
         bottom: 0,
+    },
+
+    testBorder: {
+        borderColor: '#0000FF',
+        borderWidth: 3,
     }
 })

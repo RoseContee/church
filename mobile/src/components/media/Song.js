@@ -48,9 +48,9 @@ export default ({ song, playList }) => {
             }
             confirm({
                 title: 'ALERT!',
-                titleStyle: {textAlign: 'center'},
+                titleStyle: {textAlign: 'center', fontSize: 20 + fs_step},
                 body: 'This song cannot be played. File does not exist.',
-                bodyStyle: {textAlign: 'center'},
+                bodyStyle: {textAlign: 'center', fontSize: 13 + fs_step},
                 actions: dismiss => (
                     <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentCenter]}>
                         <Button key={0} title="OK" active={true} onPress={dismiss} />

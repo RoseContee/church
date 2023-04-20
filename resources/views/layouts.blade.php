@@ -194,6 +194,7 @@
                     <li><a href="{{ route('search.html') }}">Search</a></li>
                     <li><a href="{{ route('contact-us.html') }}">Contact Us</a></li>
                     <li><a href="{{ route('about-us.html') }}">About Us</a></li>
+                    <li><a href="{{ route('privacy') }}">Privacy Policy</a></li>
                 </ul>
             </div>
             <div class="col-lg-5 col-md-8 py-2">

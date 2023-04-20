@@ -6,7 +6,7 @@
     <meta name="description" content="The official page of the Coptic Orthodox Sunday School Curriculum by Father Rueiss Awad of St. George and St. Rueiss Coptic Orthodox"/>
     <meta name="keywords" content="Sunday School, Coptic Orthodox, Father Rueiss Awad, Toronto Church"/>
 
-    <meta property="og:url" content="http://copticssc.org/curriculum.html"/>
+    <meta property="og:url" content="https://copticssc.org/curriculum.html"/>
     <meta property="og:title" content="Coptic Orthodox Sunday School Curriculum"/>
     <meta property="og:description" content="The official page of the Coptic Orthodox Sunday School Curriculum by Father Rueiss Awad of St. George and St. Rueiss Coptic Orthodox"/>
     <meta property="og:image" content="{{ asset('public/assets/frontend/images/curriculum-img.png') }}"/>

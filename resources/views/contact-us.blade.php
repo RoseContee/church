@@ -6,7 +6,7 @@
     <meta name="description" content=""/>
     <meta name="keywords" content=""/>
 
-    <meta property="og:url" content="http://copticssc.org/contact-us.html"/>
+    <meta property="og:url" content="https://copticssc.org/contact-us.html"/>
     <meta property="og:title" content="Contact Us"/>
     <meta property="og:description" content="Mailing Address: 141 Bond Ave, Toronto, ON., Canada M3B 1M1 Phone: +1-416-447-0108 Website: www.stgr.org"/>
     <meta property="og:image" content="{{ asset('public/assets/frontend/images/map.png') }}">

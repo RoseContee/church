@@ -6,7 +6,7 @@
     <meta name="description" content="Custom search now available."/>
     <meta name="keywords" content=""/>
 
-    <meta property="og:url" content="http://copticssc.org/search.html"/>
+    <meta property="og:url" content="https://copticssc.org/search.html"/>
     <meta property="og:title" content="Search Coptic Sunday School Subjects"/>
     <meta property="og:description" content="Custom search now available."/>
 @endsection

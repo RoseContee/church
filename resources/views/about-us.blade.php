@@ -6,7 +6,7 @@
     <meta name="description" content=""/>
     <meta name="keywords" content=""/>
 
-    <meta property="og:url" content="http://copticssc.org/about-us.html"/>
+    <meta property="og:url" content="https://copticssc.org/about-us.html"/>
     <meta property="og:title" content="About Us"/>
     <meta property="og:description" content="His Holiness the late Thrice Pope Shenouda asked Dr. Mahfouz Awad, currently known as Fr. Rueiss Awad, to start a new church in the heart of Toronto. He asked him to build the largest possible..."/>
     <meta property="og:image" content="{{ asset('public/assets/frontend/images/father.png') }}" />

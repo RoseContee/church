@@ -63,4 +63,4 @@ export const StatusBarHeight = Platform.select({
                             : 60,
     APP_VERSION = 'CPSSC V1.0',
     APP_DEVELOPER = 'ECCENTRIC BUSINESS INTELLIGENCE',
-    FS_STEP = 3
+    FS_STEP = 5

@@ -15,7 +15,7 @@ import store from '../store'
 import settingDB from '../models/setting'
 import bookDB from '../models/book'
 import download from '../libs/download'
-import { isSM, isMD } from '../libs/constants' 
+import { isSM, isMD, FS_STEP } from '../libs/constants' 
 
 import logo from '../assets/images/logo/logo.png'
 import curriculumIcon from '../assets/images/icons/main-menu/curriculum.png'
@@ -35,6 +35,7 @@ const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
 
 export default ({ navigation, route }) => {
+    const fs_step = store.getState().setting.font_size * FS_STEP
     const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
         confirm = useConfirm()
 
@@ -84,9 +85,9 @@ export default ({ navigation, route }) => {
             if (state.type != 'wifi' || !state.isConnected || !state.isInternetReachable) {
                 confirm({
                     title: 'ALERT!',
-                    titleStyle: {textAlign: 'center'},
+                    titleStyle: {textAlign: 'center', fontSize: 20 + fs_step},
                     body: 'Connect to WiFi on your device to get updated data.',
-                    bodyStyle: {textAlign: 'center'},
+                    bodyStyle: {textAlign: 'center', fontSize: 13 + fs_step},
                     actions: dismiss => (
                         <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentCenter]}>
                             <Button key={0} title="Download" active={true} onPress={() => {getChanges(changes); dismiss()}} />

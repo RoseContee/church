@@ -207,4 +207,10 @@ class HomeController extends Controller
             'message' => 'Thank you for subscribing to the Coptic SSC newsletter.'
         ]);
     }
+
+    public function privacy() {
+        return view('privacy')->with([
+            'menu' => 'privacy',
+        ]);
+    }
 }
