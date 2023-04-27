@@ -1,6 +1,6 @@
 import { Platform } from 'react-native'
 import SQLite from 'react-native-sqlite-storage-api30'
-import RNFetchBlob from 'rn-fetch-blob'
+import RNFetchBlob from 'react-native-blob-util'
 
 export default class Database {
     constructor() {

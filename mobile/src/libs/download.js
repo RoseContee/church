@@ -1,6 +1,6 @@
 import { Platform } from 'react-native'
 import axios from 'axios'
-import RNFetchBlob from 'rn-fetch-blob'
+import RNFetchBlob from 'react-native-blob-util'
 import ytdl from 'react-native-ytdl'
 import settingDB from '../models/setting'
 import bookDB from '../models/book'
