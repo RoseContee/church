@@ -18,8 +18,6 @@ import homeIcon from '../../assets/images/icons/sidebar/home.png'
 import aboutIcon from '../../assets/images/icons/sidebar/about.png'
 import downloadIcon from '../../assets/images/icons/sidebar/download.png'
 import favouriteIcon from '../../assets/images/icons/sidebar/favourite.png'
-import termsIcon from '../../assets/images/icons/sidebar/about.png'
-import privacyIcon from '../../assets/images/icons/sidebar/about.png'
 import settingsIcon from '../../assets/images/icons/sidebar/settings.png'
 
 import BootstrapStyleSheet from 'react-native-bootstrap-styles'
@@ -104,10 +102,16 @@ export default ({ style, version, onCloseMenu, onPressSidebarMenu }) => {
                             <MenuItem icon={favouriteIcon} text={'Favourites'} portrait={portrait}
                                 onPress={() => onPressSidebarMenu('Favourites')}
                             />
-                            <MenuItem icon={termsIcon} text={'Terms Of Use'} portrait={portrait}
+                            <MenuItem icon={aboutIcon} text={'Contact Us'} portrait={portrait}
+                                onPress={() => onPressSidebarMenu('Contact')}
+                            />
+                            <MenuItem icon={aboutIcon} text={'Support'} portrait={portrait}
+                                onPress={() => onPressSidebarMenu('Support')}
+                            />
+                            <MenuItem icon={aboutIcon} text={'Terms Of Use'} portrait={portrait}
                                 onPress={() => onPressSidebarMenu('Terms')}
                             />
-                            <MenuItem icon={privacyIcon} text={'Privacy Policy'} portrait={portrait}
+                            <MenuItem icon={aboutIcon} text={'Privacy Policy'} portrait={portrait}
                                 onPress={() => onPressSidebarMenu('Privacy')}
                             />
                             <MenuItem icon={settingsIcon} text={'Settings'} portrait={portrait}

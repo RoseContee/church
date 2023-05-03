@@ -10,13 +10,16 @@ class IndexController extends Controller
 {
     public function setting(Request $request) {
         $setting = Setting::getSetting([
-            'app_version', 'app_developer', 'about', 'about_updated', 'terms', 'terms_updated', 'privacy', 'privacy_updated'
+            'app_version', 'app_developer', 'about', 'about_updated', 'contact_us',
+            'support', 'terms', 'terms_updated', 'privacy', 'privacy_updated'
         ]);
         return response()->json([
             'version' => $setting['app_version'] ?? 'CPSSC V1.0',
             'developer' => $setting['app_developer'] ?? 'ECCENTRIC BUSINESS INTELLIGENCE',
             'about' => $setting['about'],
             'about_updated' => $setting['about_updated'] ? date('F j, Y', strtotime($setting['about_updated'])) : '',
+            'contact_us' => $setting['contact_us'],
+            'support' => $setting['support'],
             'terms' => $setting['terms'],
             'terms_updated' => $setting['terms_updated'] ? date('F j, Y', strtotime($setting['terms_updated'])) : '',
             'privacy' => $setting['privacy'],

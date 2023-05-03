@@ -100,6 +100,8 @@ class HomeController extends Controller
         if ($super_admin) {
             $rule['app_version'] = ['required'];
             $rule['app_developer'] = ['required'];
+            $rule['contact_us'] = ['required'];
+            $rule['support'] = ['required'];
         }
         $validator = Validator::make($request->all(), $rule);
         if ($validator->fails()) {
@@ -108,7 +110,7 @@ class HomeController extends Controller
 
         $fields = ['about', 'about_updated', 'terms', 'terms_updated', 'privacy', 'privacy_updated'];
         if ($super_admin) {
-            $fields = array_merge($fields, ['app_version', 'app_developer']);
+            $fields = array_merge($fields, ['app_version', 'app_developer', 'contact_us', 'support']);
         }
         $setting = $request->only($fields);
         Setting::saveSetting($setting);

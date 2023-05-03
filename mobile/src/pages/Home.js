@@ -51,6 +51,7 @@ export default ({ navigation, route }) => {
         settingDB.getSetting([
             'version', 'developer',
             'about', 'about_updated',
+            'contact_us', 'support',
             'terms', 'terms_updated',
             'privacy', 'privacy_updated',
             'font_size'

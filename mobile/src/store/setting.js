@@ -7,6 +7,8 @@ const settingSlice = createSlice({
         developer: 'ECCENTRIC BUSINESS INTELLIGENCE',
         about_updated: '',
         about: '',
+        contact_us: '',
+        support: '',
         terms_updated: '',
         terms: '',
         privacy_updated: '',

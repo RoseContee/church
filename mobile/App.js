@@ -12,6 +12,8 @@ import Sermonettes from './src/pages/Sermonettes'
 import Favourites from './src/pages/Favourites'
 import Downloads from './src/pages/Downloads'
 import About from './src/pages/About'
+import Contact from './src/pages/Contact'
+import Support from './src/pages/Support'
 import Terms from './src/pages/Terms'
 import Privacy from './src/pages/Privacy'
 import Settings from './src/pages/Settings'
@@ -40,6 +42,8 @@ export default () => {
                 <Stack.Screen name="DownloadVideos" component={Videos} options={{ headerShown: false }} />
                 <Stack.Screen name="DownloadSermonettes" component={Sermonettes} options={{ headerShown: false }} />
                 <Stack.Screen name="About" component={About} options={{ headerShown: false }} />
+                <Stack.Screen name="Contact" component={Contact} options={{ headerShown: false }} />
+                <Stack.Screen name="Support" component={Support} options={{ headerShown: false }} />
                 <Stack.Screen name="Terms" component={Terms} options={{ headerShown: false }} />
                 <Stack.Screen name="Privacy" component={Privacy} options={{ headerShown: false }} />
                 <Stack.Screen name="Settings" component={Settings} options={{ headerShown: false }} />

@@ -89,6 +89,32 @@
                                     </div>
                                 </div>
 
+                                @if (auth()->user()->role)
+                                    <div class="row">
+                                        <label for="contact_us" class="col-sm-2 control-label">Contact Us: <span class="required">*</span></label>
+
+                                        <div class="col-sm-9 @error('contact_us') has-error @enderror">
+                                            <textarea id="contact_us" name="contact_us" class="form-control" placeholder="CONTACT US" required
+                                                  rows="5">{{ old('contact_us', $setting['contact_us']) }}</textarea>
+                                            @error('contact_us')
+                                                <span class="w-100 ml-2 small error">{{ $message }}</span>
+                                            @enderror
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <label for="support" class="col-sm-2 control-label">Support: <span class="required">*</span></label>
+
+                                        <div class="col-sm-9 @error('support') has-error @enderror">
+                                            <textarea id="support" name="support" class="form-control" placeholder="SUPPORT" required
+                                                  rows="5">{{ old('support', $setting['support']) }}</textarea>
+                                            @error('support')
+                                                <span class="w-100 ml-2 small error">{{ $message }}</span>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                @endif
+
                                 <div class="row">
                                     <label for="terms" class="col-sm-2 control-label">Terms Of Use: <span class="required">*</span></label>
 

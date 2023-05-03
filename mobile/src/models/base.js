@@ -11,12 +11,12 @@ export default class Database {
             let db
             if (Platform.OS === 'ios') {
                 db = SQLite.openDatabase(
-                    { name : 'church.db', createFromLocation : 1 },
+                    { name : 'copticssc.db', createFromLocation : 1 },
                     () => resolve(db),
                     err => resolve(null))
             } else {
                 db = SQLite.openDatabase(
-                    {name : 'church.db', createFromLocation : 1},
+                    {name : 'copticssc.db', createFromLocation : 1},
                     () => resolve(db),
                     err => resolve(null))
             }

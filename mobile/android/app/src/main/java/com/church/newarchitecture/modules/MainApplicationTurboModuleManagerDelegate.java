@@ -1,4 +1,4 @@
-package com.church.newarchitecture.modules;
+package com.copticssc.newarchitecture.modules;
 
 import com.facebook.jni.HybridData;
 import com.facebook.react.ReactPackage;

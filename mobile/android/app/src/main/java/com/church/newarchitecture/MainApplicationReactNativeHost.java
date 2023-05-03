@@ -1,4 +1,4 @@
-package com.church.newarchitecture;
+package com.copticssc.newarchitecture;
 
 import android.app.Application;
 import androidx.annotation.NonNull;
@@ -19,9 +19,9 @@ import com.facebook.react.fabric.CoreComponentsRegistry;
 import com.facebook.react.fabric.FabricJSIModuleProvider;
 import com.facebook.react.fabric.ReactNativeConfig;
 import com.facebook.react.uimanager.ViewManagerRegistry;
-import com.church.BuildConfig;
-import com.church.newarchitecture.components.MainComponentsRegistry;
-import com.church.newarchitecture.modules.MainApplicationTurboModuleManagerDelegate;
+import com.copticssc.BuildConfig;
+import com.copticssc.newarchitecture.components.MainComponentsRegistry;
+import com.copticssc.newarchitecture.modules.MainApplicationTurboModuleManagerDelegate;
 import java.util.ArrayList;
 import java.util.List;
 
