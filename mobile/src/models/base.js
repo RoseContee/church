@@ -8,18 +8,10 @@ export default class Database {
     }
     connectDB() {
         return new Promise(async resolve => {
-            let db
-            if (Platform.OS === 'ios') {
-                db = SQLite.openDatabase(
+            let db = SQLite.openDatabase(
                     { name : 'copticssc.db', createFromLocation : 1 },
                     () => resolve(db),
                     err => resolve(null))
-            } else {
-                db = SQLite.openDatabase(
-                    {name : 'copticssc.db', createFromLocation : 1},
-                    () => resolve(db),
-                    err => resolve(null))
-            }
         })
     }
     async executeSql(query, args) {

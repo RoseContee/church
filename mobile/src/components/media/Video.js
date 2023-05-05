@@ -147,7 +147,7 @@ export default ({ video, playList, isSermonette = false }) => {
                             height: isSM ? 150 : isMD ? 200 : 300
                         }
                     ]}
-                    source={{uri: (Platform.OS === 'ios' ? 'ipod-library://' : 'file://') + playingVideo.downloaded}}
+                    source={{uri: `file://${playingVideo.downloaded}`}}
                     ref={playerRef} controls={false}
                     paused={!!pause} muted={muted}
                     onLoad={onLoad}

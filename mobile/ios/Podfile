@@ -40,4 +40,8 @@ target 'CopticSSC' do
     )
     __apply_Xcode_12_5_M1_post_install_workaround(installer)
   end
+
+  #pod 'react-native-blob-util', :path => '../node_modules/react-native-blob-util'
+  #pod 'react-native-video', :path => '../node_modules/react-native-video/react-native-video.podspec'
+
 end

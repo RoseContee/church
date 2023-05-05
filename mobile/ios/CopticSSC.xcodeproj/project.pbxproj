@@ -8,21 +8,41 @@
 
 /* Begin PBXBuildFile section */
 		00E356F31AD99517003FC87E /* CopticSSCTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* CopticSSCTests.m */; };
+		0A113235F2B142EF896A5A25 /* gilroy-extrabold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 08B4FE7E76FE4A6B9452A7E3 /* gilroy-extrabold.ttf */; };
 		0C80B921A6F3F58F76C31292 /* libPods-CopticSSC.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-CopticSSC.a */; };
 		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
-		7699B88040F8A987B510C191 /* libPods-CopticSSC-CopticSSCTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-CopticSSC-CopticSSCTests.a */; };
-		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		5FC808ECC94C4D79BAF27C3F /* bellarina.otf in Resources */ = {isa = PBXBuildFile; fileRef = 348706F592D442FAB2A37D00 /* bellarina.otf */; };
-		D4DCC0ED49C34E2AA7F68B45 /* gilroy-extrabold.otf in Resources */ = {isa = PBXBuildFile; fileRef = EB281AEEC629478280D34447 /* gilroy-extrabold.otf */; };
-		EEB203F441A4423FACB416B9 /* gilroy-black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FC52F8E2F136446F9BF7DC08 /* gilroy-black.ttf */; };
-		96BC39A045144A61ABDBC20E /* gilroy-bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A292FEE91FFE49D3906F7DD4 /* gilroy-bold.ttf */; };
-		0A113235F2B142EF896A5A25 /* gilroy-extrabold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 08B4FE7E76FE4A6B9452A7E3 /* gilroy-extrabold.ttf */; };
-		950D7352E24B40DBA40BF26C /* gilroy-heavy.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4F0A7E11E23044B8B6A25577 /* gilroy-heavy.ttf */; };
-		9177B05A20704A82AE9B6F2D /* gilroy-medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DC5550CF62484F6CA7383F39 /* gilroy-medium.ttf */; };
+		24318E8C2A0592A800BD6C79 /* www in Resources */ = {isa = PBXBuildFile; fileRef = 24318E8B2A0592A800BD6C79 /* www */; };
+		24318EA02A05B47100BD6C79 /* 11.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 24318E8D2A05B46D00BD6C79 /* 11.pdf */; };
+		24318EA12A05B47100BD6C79 /* 4.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 24318E8E2A05B46D00BD6C79 /* 4.pdf */; };
+		24318EA22A05B47100BD6C79 /* 13.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 24318E8F2A05B46E00BD6C79 /* 13.pdf */; };
+		24318EA32A05B47100BD6C79 /* 7.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 24318E902A05B46E00BD6C79 /* 7.pdf */; };
+		24318EA42A05B47100BD6C79 /* 3.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 24318E912A05B46E00BD6C79 /* 3.pdf */; };
+		24318EA52A05B47100BD6C79 /* 12.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 24318E922A05B46E00BD6C79 /* 12.pdf */; };
+		24318EA62A05B47100BD6C79 /* 19.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 24318E932A05B46E00BD6C79 /* 19.pdf */; };
+		24318EA72A05B47100BD6C79 /* 1.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 24318E942A05B46E00BD6C79 /* 1.pdf */; };
+		24318EA82A05B47100BD6C79 /* 18.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 24318E952A05B46F00BD6C79 /* 18.pdf */; };
+		24318EA92A05B47100BD6C79 /* 17.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 24318E962A05B46F00BD6C79 /* 17.pdf */; };
+		24318EAA2A05B47100BD6C79 /* 5.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 24318E972A05B46F00BD6C79 /* 5.pdf */; };
+		24318EAB2A05B47100BD6C79 /* 9.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 24318E982A05B46F00BD6C79 /* 9.pdf */; };
+		24318EAC2A05B47100BD6C79 /* 16.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 24318E992A05B46F00BD6C79 /* 16.pdf */; };
+		24318EAD2A05B47100BD6C79 /* 8.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 24318E9A2A05B46F00BD6C79 /* 8.pdf */; };
+		24318EAE2A05B47100BD6C79 /* 6.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 24318E9B2A05B47000BD6C79 /* 6.pdf */; };
+		24318EAF2A05B47100BD6C79 /* 2.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 24318E9C2A05B47000BD6C79 /* 2.pdf */; };
+		24318EB02A05B47100BD6C79 /* 15.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 24318E9D2A05B47000BD6C79 /* 15.pdf */; };
+		24318EB12A05B47100BD6C79 /* 14.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 24318E9E2A05B47000BD6C79 /* 14.pdf */; };
+		24318EB22A05B47100BD6C79 /* 10.pdf in Resources */ = {isa = PBXBuildFile; fileRef = 24318E9F2A05B47000BD6C79 /* 10.pdf */; };
 		48DBD5FE462E428DBC71327C /* gilroy-regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B66DD0670E27464BB5215F44 /* gilroy-regular.ttf */; };
 		595879C755B442A2BE9E00AA /* gilroy-semibold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = EAF0C0AC788045B991FDB0D7 /* gilroy-semibold.ttf */; };
+		5FC808ECC94C4D79BAF27C3F /* bellarina.otf in Resources */ = {isa = PBXBuildFile; fileRef = 348706F592D442FAB2A37D00 /* bellarina.otf */; };
+		7699B88040F8A987B510C191 /* libPods-CopticSSC-CopticSSCTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-CopticSSC-CopticSSCTests.a */; };
+		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		9177B05A20704A82AE9B6F2D /* gilroy-medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DC5550CF62484F6CA7383F39 /* gilroy-medium.ttf */; };
+		950D7352E24B40DBA40BF26C /* gilroy-heavy.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4F0A7E11E23044B8B6A25577 /* gilroy-heavy.ttf */; };
+		96BC39A045144A61ABDBC20E /* gilroy-bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A292FEE91FFE49D3906F7DD4 /* gilroy-bold.ttf */; };
+		D4DCC0ED49C34E2AA7F68B45 /* gilroy-extrabold.otf in Resources */ = {isa = PBXBuildFile; fileRef = EB281AEEC629478280D34447 /* gilroy-extrabold.otf */; };
+		EEB203F441A4423FACB416B9 /* gilroy-black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FC52F8E2F136446F9BF7DC08 /* gilroy-black.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -39,6 +59,7 @@
 		00E356EE1AD99517003FC87E /* CopticSSCTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CopticSSCTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		00E356F21AD99517003FC87E /* CopticSSCTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CopticSSCTests.m; sourceTree = "<group>"; };
+		08B4FE7E76FE4A6B9452A7E3 /* gilroy-extrabold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "gilroy-extrabold.ttf"; path = "../src/assets/fonts/gilroy-extrabold.ttf"; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* CopticSSC.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CopticSSC.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = CopticSSC/AppDelegate.h; sourceTree = "<group>"; };
 		13B07FB01A68108700A75B9A /* AppDelegate.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AppDelegate.mm; path = CopticSSC/AppDelegate.mm; sourceTree = "<group>"; };
@@ -46,22 +67,41 @@
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = CopticSSC/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = CopticSSC/main.m; sourceTree = "<group>"; };
 		19F6CBCC0A4E27FBF8BF4A61 /* libPods-CopticSSC-CopticSSCTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-CopticSSC-CopticSSCTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		24318E8B2A0592A800BD6C79 /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; name = www; path = CopticSSC/www; sourceTree = "<group>"; };
+		24318E8D2A05B46D00BD6C79 /* 11.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; name = 11.pdf; path = ../src/assets/pdfs/11.pdf; sourceTree = "<group>"; };
+		24318E8E2A05B46D00BD6C79 /* 4.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; name = 4.pdf; path = ../src/assets/pdfs/4.pdf; sourceTree = "<group>"; };
+		24318E8F2A05B46E00BD6C79 /* 13.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; name = 13.pdf; path = ../src/assets/pdfs/13.pdf; sourceTree = "<group>"; };
+		24318E902A05B46E00BD6C79 /* 7.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; name = 7.pdf; path = ../src/assets/pdfs/7.pdf; sourceTree = "<group>"; };
+		24318E912A05B46E00BD6C79 /* 3.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; name = 3.pdf; path = ../src/assets/pdfs/3.pdf; sourceTree = "<group>"; };
+		24318E922A05B46E00BD6C79 /* 12.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; name = 12.pdf; path = ../src/assets/pdfs/12.pdf; sourceTree = "<group>"; };
+		24318E932A05B46E00BD6C79 /* 19.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; name = 19.pdf; path = ../src/assets/pdfs/19.pdf; sourceTree = "<group>"; };
+		24318E942A05B46E00BD6C79 /* 1.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; name = 1.pdf; path = ../src/assets/pdfs/1.pdf; sourceTree = "<group>"; };
+		24318E952A05B46F00BD6C79 /* 18.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; name = 18.pdf; path = ../src/assets/pdfs/18.pdf; sourceTree = "<group>"; };
+		24318E962A05B46F00BD6C79 /* 17.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; name = 17.pdf; path = ../src/assets/pdfs/17.pdf; sourceTree = "<group>"; };
+		24318E972A05B46F00BD6C79 /* 5.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; name = 5.pdf; path = ../src/assets/pdfs/5.pdf; sourceTree = "<group>"; };
+		24318E982A05B46F00BD6C79 /* 9.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; name = 9.pdf; path = ../src/assets/pdfs/9.pdf; sourceTree = "<group>"; };
+		24318E992A05B46F00BD6C79 /* 16.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; name = 16.pdf; path = ../src/assets/pdfs/16.pdf; sourceTree = "<group>"; };
+		24318E9A2A05B46F00BD6C79 /* 8.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; name = 8.pdf; path = ../src/assets/pdfs/8.pdf; sourceTree = "<group>"; };
+		24318E9B2A05B47000BD6C79 /* 6.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; name = 6.pdf; path = ../src/assets/pdfs/6.pdf; sourceTree = "<group>"; };
+		24318E9C2A05B47000BD6C79 /* 2.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; name = 2.pdf; path = ../src/assets/pdfs/2.pdf; sourceTree = "<group>"; };
+		24318E9D2A05B47000BD6C79 /* 15.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; name = 15.pdf; path = ../src/assets/pdfs/15.pdf; sourceTree = "<group>"; };
+		24318E9E2A05B47000BD6C79 /* 14.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; name = 14.pdf; path = ../src/assets/pdfs/14.pdf; sourceTree = "<group>"; };
+		24318E9F2A05B47000BD6C79 /* 10.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; name = 10.pdf; path = ../src/assets/pdfs/10.pdf; sourceTree = "<group>"; };
+		348706F592D442FAB2A37D00 /* bellarina.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = bellarina.otf; path = ../src/assets/fonts/bellarina.otf; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-CopticSSC.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CopticSSC.debug.xcconfig"; path = "Target Support Files/Pods-CopticSSC/Pods-CopticSSC.debug.xcconfig"; sourceTree = "<group>"; };
+		4F0A7E11E23044B8B6A25577 /* gilroy-heavy.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "gilroy-heavy.ttf"; path = "../src/assets/fonts/gilroy-heavy.ttf"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-CopticSSC.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CopticSSC.release.xcconfig"; path = "Target Support Files/Pods-CopticSSC/Pods-CopticSSC.release.xcconfig"; sourceTree = "<group>"; };
 		5B7EB9410499542E8C5724F5 /* Pods-CopticSSC-CopticSSCTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CopticSSC-CopticSSCTests.debug.xcconfig"; path = "Target Support Files/Pods-CopticSSC-CopticSSCTests/Pods-CopticSSC-CopticSSCTests.debug.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-CopticSSC.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-CopticSSC.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = CopticSSC/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-CopticSSC-CopticSSCTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CopticSSC-CopticSSCTests.release.xcconfig"; path = "Target Support Files/Pods-CopticSSC-CopticSSCTests/Pods-CopticSSC-CopticSSCTests.release.xcconfig"; sourceTree = "<group>"; };
+		A292FEE91FFE49D3906F7DD4 /* gilroy-bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "gilroy-bold.ttf"; path = "../src/assets/fonts/gilroy-bold.ttf"; sourceTree = "<group>"; };
+		B66DD0670E27464BB5215F44 /* gilroy-regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "gilroy-regular.ttf"; path = "../src/assets/fonts/gilroy-regular.ttf"; sourceTree = "<group>"; };
+		DC5550CF62484F6CA7383F39 /* gilroy-medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "gilroy-medium.ttf"; path = "../src/assets/fonts/gilroy-medium.ttf"; sourceTree = "<group>"; };
+		EAF0C0AC788045B991FDB0D7 /* gilroy-semibold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "gilroy-semibold.ttf"; path = "../src/assets/fonts/gilroy-semibold.ttf"; sourceTree = "<group>"; };
+		EB281AEEC629478280D34447 /* gilroy-extrabold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "gilroy-extrabold.otf"; path = "../src/assets/fonts/gilroy-extrabold.otf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		348706F592D442FAB2A37D00 /* bellarina.otf */ = {isa = PBXFileReference; name = "bellarina.otf"; path = "../src/assets/fonts/bellarina.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		EB281AEEC629478280D34447 /* gilroy-extrabold.otf */ = {isa = PBXFileReference; name = "gilroy-extrabold.otf"; path = "../src/assets/fonts/gilroy-extrabold.otf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		FC52F8E2F136446F9BF7DC08 /* gilroy-black.ttf */ = {isa = PBXFileReference; name = "gilroy-black.ttf"; path = "../src/assets/fonts/gilroy-black.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		A292FEE91FFE49D3906F7DD4 /* gilroy-bold.ttf */ = {isa = PBXFileReference; name = "gilroy-bold.ttf"; path = "../src/assets/fonts/gilroy-bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		08B4FE7E76FE4A6B9452A7E3 /* gilroy-extrabold.ttf */ = {isa = PBXFileReference; name = "gilroy-extrabold.ttf"; path = "../src/assets/fonts/gilroy-extrabold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		4F0A7E11E23044B8B6A25577 /* gilroy-heavy.ttf */ = {isa = PBXFileReference; name = "gilroy-heavy.ttf"; path = "../src/assets/fonts/gilroy-heavy.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		DC5550CF62484F6CA7383F39 /* gilroy-medium.ttf */ = {isa = PBXFileReference; name = "gilroy-medium.ttf"; path = "../src/assets/fonts/gilroy-medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		B66DD0670E27464BB5215F44 /* gilroy-regular.ttf */ = {isa = PBXFileReference; name = "gilroy-regular.ttf"; path = "../src/assets/fonts/gilroy-regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		EAF0C0AC788045B991FDB0D7 /* gilroy-semibold.ttf */ = {isa = PBXFileReference; name = "gilroy-semibold.ttf"; path = "../src/assets/fonts/gilroy-semibold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		FC52F8E2F136446F9BF7DC08 /* gilroy-black.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "gilroy-black.ttf"; path = "../src/assets/fonts/gilroy-black.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -156,20 +196,29 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
+		8D1FA5E376314D3DADD80E07 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				3B4392A12AC88292D35C810B /* Pods-CopticSSC.debug.xcconfig */,
-				5709B34CF0A7D63546082F79 /* Pods-CopticSSC.release.xcconfig */,
-				5B7EB9410499542E8C5724F5 /* Pods-CopticSSC-CopticSSCTests.debug.xcconfig */,
-				89C6BE57DB24E9ADA2F236DE /* Pods-CopticSSC-CopticSSCTests.release.xcconfig */,
-			);
-			path = Pods;
-			sourceTree = "<group>";
-		};
-		8D1FA5E376314D3DADD80E07 /* Resources */ = {
-			isa = "PBXGroup";
-			children = (
+				24318E942A05B46E00BD6C79 /* 1.pdf */,
+				24318E9C2A05B47000BD6C79 /* 2.pdf */,
+				24318E912A05B46E00BD6C79 /* 3.pdf */,
+				24318E8E2A05B46D00BD6C79 /* 4.pdf */,
+				24318E972A05B46F00BD6C79 /* 5.pdf */,
+				24318E9B2A05B47000BD6C79 /* 6.pdf */,
+				24318E902A05B46E00BD6C79 /* 7.pdf */,
+				24318E9A2A05B46F00BD6C79 /* 8.pdf */,
+				24318E982A05B46F00BD6C79 /* 9.pdf */,
+				24318E9F2A05B47000BD6C79 /* 10.pdf */,
+				24318E8D2A05B46D00BD6C79 /* 11.pdf */,
+				24318E922A05B46E00BD6C79 /* 12.pdf */,
+				24318E8F2A05B46E00BD6C79 /* 13.pdf */,
+				24318E9E2A05B47000BD6C79 /* 14.pdf */,
+				24318E9D2A05B47000BD6C79 /* 15.pdf */,
+				24318E992A05B46F00BD6C79 /* 16.pdf */,
+				24318E962A05B46F00BD6C79 /* 17.pdf */,
+				24318E952A05B46F00BD6C79 /* 18.pdf */,
+				24318E932A05B46E00BD6C79 /* 19.pdf */,
+				24318E8B2A0592A800BD6C79 /* www */,
 				348706F592D442FAB2A37D00 /* bellarina.otf */,
 				EB281AEEC629478280D34447 /* gilroy-extrabold.otf */,
 				FC52F8E2F136446F9BF7DC08 /* gilroy-black.ttf */,
@@ -182,7 +231,17 @@
 			);
 			name = Resources;
 			sourceTree = "<group>";
-			path = "";
+		};
+		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				3B4392A12AC88292D35C810B /* Pods-CopticSSC.debug.xcconfig */,
+				5709B34CF0A7D63546082F79 /* Pods-CopticSSC.release.xcconfig */,
+				5B7EB9410499542E8C5724F5 /* Pods-CopticSSC-CopticSSCTests.debug.xcconfig */,
+				89C6BE57DB24E9ADA2F236DE /* Pods-CopticSSC-CopticSSCTests.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
@@ -278,17 +337,37 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				24318EAC2A05B47100BD6C79 /* 16.pdf in Resources */,
+				24318EA02A05B47100BD6C79 /* 11.pdf in Resources */,
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
+				24318EB22A05B47100BD6C79 /* 10.pdf in Resources */,
+				24318EA62A05B47100BD6C79 /* 19.pdf in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				5FC808ECC94C4D79BAF27C3F /* bellarina.otf in Resources */,
+				24318EA32A05B47100BD6C79 /* 7.pdf in Resources */,
+				24318EAB2A05B47100BD6C79 /* 9.pdf in Resources */,
+				24318EAA2A05B47100BD6C79 /* 5.pdf in Resources */,
+				24318EA72A05B47100BD6C79 /* 1.pdf in Resources */,
 				D4DCC0ED49C34E2AA7F68B45 /* gilroy-extrabold.otf in Resources */,
+				24318EA22A05B47100BD6C79 /* 13.pdf in Resources */,
+				24318EA42A05B47100BD6C79 /* 3.pdf in Resources */,
+				24318EA12A05B47100BD6C79 /* 4.pdf in Resources */,
+				24318EA52A05B47100BD6C79 /* 12.pdf in Resources */,
+				24318EA92A05B47100BD6C79 /* 17.pdf in Resources */,
 				EEB203F441A4423FACB416B9 /* gilroy-black.ttf in Resources */,
+				24318EAD2A05B47100BD6C79 /* 8.pdf in Resources */,
 				96BC39A045144A61ABDBC20E /* gilroy-bold.ttf in Resources */,
 				0A113235F2B142EF896A5A25 /* gilroy-extrabold.ttf in Resources */,
+				24318EA82A05B47100BD6C79 /* 18.pdf in Resources */,
+				24318EAE2A05B47100BD6C79 /* 6.pdf in Resources */,
 				950D7352E24B40DBA40BF26C /* gilroy-heavy.ttf in Resources */,
+				24318E8C2A0592A800BD6C79 /* www in Resources */,
 				9177B05A20704A82AE9B6F2D /* gilroy-medium.ttf in Resources */,
+				24318EB12A05B47100BD6C79 /* 14.pdf in Resources */,
 				48DBD5FE462E428DBC71327C /* gilroy-regular.ttf in Resources */,
 				595879C755B442A2BE9E00AA /* gilroy-semibold.ttf in Resources */,
+				24318EAF2A05B47100BD6C79 /* 2.pdf in Resources */,
+				24318EB02A05B47100BD6C79 /* 15.pdf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -607,7 +686,7 @@
 				COPY_PHASE_STRIP = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = i386;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -641,6 +720,7 @@
 					"-DFOLLY_MOBILE=1",
 					"-DFOLLY_USE_LIBCPP=1",
 				);
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 			};
 			name = Debug;
@@ -678,7 +758,7 @@
 				COPY_PHASE_STRIP = YES;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = i386;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -704,6 +784,7 @@
 					"-DFOLLY_MOBILE=1",
 					"-DFOLLY_USE_LIBCPP=1",
 				);
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				VALIDATE_PRODUCT = YES;
 			};

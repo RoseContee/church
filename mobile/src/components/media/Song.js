@@ -36,7 +36,7 @@ export default ({ song, playList }) => {
         confirm = useConfirm(),
         playerRef = useRef()
     const [playingSong, setPlayingSongVal] = useState(song)
-    const [path, setPathVal] = useState(path)
+    const [path, setPathVal] = useState(song.downloaded)
     const [pause, setPauseVal] = useState(1)        //0 - playing, 1 - paused, 2 -stopped
     const [currentPosition, setCurrentPositionVal] = useState(0)
 
@@ -132,7 +132,7 @@ export default ({ song, playList }) => {
             {
                 path &&
                 <SoundPlayer style={[s.dNone]}
-                    source={{uri: (Platform.OS === 'ios' ? 'ipod-library://' : 'file://') + path}}
+                    source={{uri: `file://${path}`}}
                     ref={playerRef} controls={false}
                     paused={!!pause}
                     onLoad={onLoad}
