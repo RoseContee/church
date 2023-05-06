@@ -38,7 +38,7 @@ export default ({ navigation, route }) => {
     const fs_step = store.getState().setting.font_size * FS_STEP
     const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
         confirm = useConfirm()
-console.log(vw100)
+
     const [version, setVersionVal] = useState('')
 
     useEffect(() => {
