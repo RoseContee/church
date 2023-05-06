@@ -354,11 +354,11 @@ export default ({
                                                         style={[
                                                             styles.fontGilroyMedium, styles.textBlack, s.bgWhite, styles.br30,
                                                             {fontSize: (isSM ? 10 : 14) + fs_step},
-                                                            // (
-                                                            //     isSM ? {paddingTop: c.SPACER * .05, paddingBottom: c.SPACER * .05}
-                                                            //     : isMD ? {paddingTop: c.SPACER * .3, paddingBottom: c.SPACER * .3}
-                                                            //     : {}
-                                                            // ),
+                                                            (
+                                                                isSM ? {height: 30}
+                                                                : isMD ? {height: 35}
+                                                                : {height: 50}
+                                                            ),
                                                             {paddingLeft: c.SPACER * (isSM ? 2 : isMD ? 2.5 : 3)},
                                                             s.pr3
                                                         ]}
