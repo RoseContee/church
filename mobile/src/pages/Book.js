@@ -261,7 +261,7 @@ export default ({ navigation, route }) => {
                                         style={[
                                             styles.curriculumYearInput,
                                             {fontSize: 10 + fs_step},
-                                            {width: portrait ? 40 : 50},
+                                            {width: 60},
                                             {height: isSM ? 18 : 23},
                                             isSM || isMD ? s.mb2 : s.mb3,
                                         ]}

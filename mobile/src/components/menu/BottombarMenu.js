@@ -6,7 +6,9 @@ import {
     Text
 } from 'react-native'
 import ScalableImage from 'react-native-scalable-image'
-import { BottombarPortraitHeight, BottombarLandscapeHeight, isSM, isMD } from '../../libs/constants'
+import {
+    BottombarPortraitHeight, BottombarLandscapeHeight, isSM, isMD
+} from '../../libs/constants'
 
 import homeIcon from '../../assets/images/icons/bottom/home.png'
 import curriculumIcon from '../../assets/images/icons/bottom/curriculum.png'
@@ -36,7 +38,7 @@ const MenuItem = ({ onPress, icon, text, style }) => {
 
 export default ({ style, onPress }) => {
     const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
-        bottombarHeight = portrait ? BottombarPortraitHeight : BottombarLandscapeHeight
+        bottombarHeight = (portrait ? BottombarPortraitHeight : BottombarLandscapeHeight)
 
     return (
         <View style={[

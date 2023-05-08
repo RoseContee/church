@@ -205,7 +205,7 @@ export default ({ navigation, route, song, updateSong, deleteSong, onPlay }) => 
                     </Text>
                 </View>
                 <View style={[s.col2]}>
-                    <View style={[s.flexRow, s.justifyContentEnd]}>
+                    <View style={[s.flexRow, s.justifyContentEnd, s.mb1]}>
                         {
                             !downloadPage && !downloaded &&
                             <TouchableOpacity

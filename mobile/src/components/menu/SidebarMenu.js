@@ -4,14 +4,15 @@ import {
     ScrollView,
     View,
     TouchableOpacity,
-    Text
+    Text,
+    Platform
 } from 'react-native'
 import DropShadow from 'react-native-drop-shadow'
 import ScalableImage from 'react-native-scalable-image'
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome'
 // import { faChevronRight } from '@fortawesome/free-solid-svg-icons/faChevronRight'
 import { faTimes } from '@fortawesome/free-solid-svg-icons/faTimes'
-import { SidebarWidth, isSM, isMD } from '../../libs/constants'
+import { StatusBarHeight, SidebarWidth, isSM, isMD } from '../../libs/constants'
 
 import logo from '../../assets/images/icons/sidebar/logo.png'
 import homeIcon from '../../assets/images/icons/sidebar/home.png'
@@ -53,14 +54,29 @@ const MenuItem = ({ onPress, icon, text, portrait }) => {
 }
 
 export default ({ style, version, onCloseMenu, onPressSidebarMenu }) => {
-    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
+    const isIOS = Platform.OS === 'ios',
+        {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
+        statusBarHeight = StatusBarHeight(vw100, vh100)
 
     const [height, setHeightVal] = useState(vh100)
 
     return (
-        <DropShadow style={[styles.sidebar, style]}>
-            <View style={[styles.sidebarOverlay]} onTouchStart={onCloseMenu} />
-            <View style={[styles.sidebarContainer, {width: SidebarWidth}]}>
+        <DropShadow style={[
+            styles.sidebar,
+            isIOS ? {height: vh100, marginTop: portrait ? -statusBarHeight : 0}
+                : s.h100,
+            style
+        ]}>
+            <View style={[
+                    styles.sidebarOverlay,
+                    isIOS && !portrait && {width: vw100, marginLeft: -(statusBarHeight * 2 + 8)}
+                ]}
+                onTouchStart={onCloseMenu}
+            />
+            <View style={[
+                styles.sidebarContainer,
+                {width: SidebarWidth, right: isIOS && !portrait ? -8 : 0}
+            ]}>
                 <ScrollView style={[s.w100, s.h100]}
                     onLayout={({nativeEvent: {layout: {height}}}) => setHeightVal(height)}
                 >

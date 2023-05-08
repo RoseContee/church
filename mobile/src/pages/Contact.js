@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import {
+    Platform,
     Text
 } from 'react-native'
 import Layouts from '../components/Layouts'
@@ -14,7 +15,8 @@ const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
 
 export default ({ navigation, route }) => {
-    const fs_step = store.getState().setting.font_size * FS_STEP
+    const isIOS = Platform.OS === 'ios',
+        fs_step = store.getState().setting.font_size * FS_STEP
     const [contact_us, setContactUsVal] = useState('')
 
     useEffect(() => {
@@ -44,6 +46,11 @@ export default ({ navigation, route }) => {
             {
                 contact_us &&
                 contact_us.split("\n").map((paragraph, index) => {
+                    if (!paragraph.trim() && isIOS) {
+                        return (
+                            <React.Fragment key={index} />
+                        )
+                    }
                     return (
                         <Text key={index}
                             style={[

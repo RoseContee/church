@@ -1,55 +1,57 @@
-import {Dimensions, Platform, StatusBar} from 'react-native'
+import { Dimensions, Platform, StatusBar } from 'react-native'
 
-const STATUSBAR_DEFAULT_HEIGHT = 20
-const STATUSBAR_X_HEIGHT = 44
-const STATUSBAR_IP12_HEIGHT = 47
-const STATUSBAR_IP12MAX_HEIGHT = 47
-const STATUSBAR_IP14PRO_HEIGHT = 49
+const { width: w, height: h } = Dimensions.get('window'),
+    vw = Math.min(w, h)
 
-const X_WIDTH = 375
-const X_HEIGHT = 812
+export const StatusBarHeight = (W_WIDTH, W_HEIGHT) => {
+        const STATUSBAR_DEFAULT_HEIGHT = 20
+        const STATUSBAR_X_HEIGHT = 44
+        const STATUSBAR_IP12_HEIGHT = 47
+        const STATUSBAR_IP12MAX_HEIGHT = 47
+        const STATUSBAR_IP14PRO_HEIGHT = 49
+        
+        const X_WIDTH = 375
+        const X_HEIGHT = 812
+        
+        const XSMAX_WIDTH = 414
+        const XSMAX_HEIGHT = 896
+        
+        const IP12_WIDTH = 390
+        const IP12_HEIGHT = 844
+        
+        const IP12MAX_WIDTH = 428
+        const IP12MAX_HEIGHT = 926
+        
+        const IP14PRO_WIDTH = 393
+        const IP14PRO_HEIGHT = 852
+        
+        const IP14PROMAX_WIDTH = 430
+        const IP14PROMAX_HEIGHT = 932
 
-const XSMAX_WIDTH = 414
-const XSMAX_HEIGHT = 896
+        let statusBarHeight = STATUSBAR_DEFAULT_HEIGHT
 
-const IP12_WIDTH = 390
-const IP12_HEIGHT = 844
+        if (Platform.OS === 'ios' && !Platform.isPad && !Platform.isTVOS) {
+            if (W_WIDTH === X_WIDTH && W_HEIGHT === X_HEIGHT) {
+                statusBarHeight = STATUSBAR_X_HEIGHT
+            } else if (W_WIDTH === XSMAX_WIDTH && W_HEIGHT === XSMAX_HEIGHT) {
+                statusBarHeight = STATUSBAR_X_HEIGHT
+            } else if (W_WIDTH === IP12_WIDTH && W_HEIGHT === IP12_HEIGHT) {
+                statusBarHeight = STATUSBAR_IP12_HEIGHT
+            } else if (W_WIDTH === IP12MAX_WIDTH && W_HEIGHT === IP12MAX_HEIGHT) {
+                statusBarHeight = STATUSBAR_IP12MAX_HEIGHT
+            } else if (W_WIDTH === IP14PROMAX_WIDTH && W_HEIGHT === IP14PROMAX_HEIGHT) {
+                statusBarHeight = STATUSBAR_IP14PRO_HEIGHT
+            } else if (W_WIDTH === IP14PRO_WIDTH && W_HEIGHT === IP14PRO_HEIGHT) {
+                statusBarHeight = STATUSBAR_IP14PRO_HEIGHT
+            }
+        }
 
-const IP12MAX_WIDTH = 428
-const IP12MAX_HEIGHT = 926
-
-const IP14PRO_WIDTH = 393
-const IP14PRO_HEIGHT = 852
-
-const IP14PROMAX_WIDTH = 430
-const IP14PROMAX_HEIGHT = 932
-
-const {width: W_WIDTH, height: W_HEIGHT} = Dimensions.get('window'),
-    vw = Math.min(W_WIDTH, W_HEIGHT)
-
-let statusBarHeight = STATUSBAR_DEFAULT_HEIGHT
-
-if (Platform.OS === 'ios' && !Platform.isPad && !Platform.isTVOS) {
-    if (W_WIDTH === X_WIDTH && W_HEIGHT === X_HEIGHT) {
-        statusBarHeight = STATUSBAR_X_HEIGHT
-    } else if (W_WIDTH === XSMAX_WIDTH && W_HEIGHT === XSMAX_HEIGHT) {
-        statusBarHeight = STATUSBAR_X_HEIGHT
-    } else if (W_WIDTH === IP12_WIDTH && W_HEIGHT === IP12_HEIGHT) {
-        statusBarHeight = STATUSBAR_IP12_HEIGHT
-    } else if (W_WIDTH === IP12MAX_WIDTH && W_HEIGHT === IP12MAX_HEIGHT) {
-        statusBarHeight = STATUSBAR_IP12MAX_HEIGHT
-    } else if (W_WIDTH === IP14PROMAX_WIDTH && W_HEIGHT === IP14PROMAX_HEIGHT) {
-        statusBarHeight = STATUSBAR_IP14PRO_HEIGHT
-    } else if (W_WIDTH === IP14PRO_WIDTH && W_HEIGHT === IP14PRO_HEIGHT) {
-        statusBarHeight = STATUSBAR_IP14PRO_HEIGHT
-    }
-}
-
-export const StatusBarHeight = Platform.select({
-        ios: statusBarHeight,
-        android: StatusBar.currentHeight,
-        default: 0,
-    }),
+        return Platform.select({
+            ios: statusBarHeight,
+            android: StatusBar.currentHeight,
+            default: 0,
+        })
+    },
     AndroidStatusBarLandscapeHeight = 28,
     isSM = vw < 249, isMD = vw < 367,
     SidebarWidth = isSM ? 180

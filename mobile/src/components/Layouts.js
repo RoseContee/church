@@ -8,7 +8,8 @@ import {
     TouchableOpacity,
     Text,
     Image,
-    TextInput
+    TextInput,
+    Platform
 } from 'react-native'
 import Toast from 'react-native-toast-notifications'
 import { ConfirmProvider } from 'react-native-confirm-dialog'
@@ -17,7 +18,9 @@ import SidebarMenu from './menu/SidebarMenu'
 import Loading from './Loading'
 import BottombarMenu from './menu/BottombarMenu'
 import store from '../store'
-import { SidebarWidth, APP_VERSION, isSM, isMD, FS_STEP } from '../libs/constants'
+import {
+    StatusBarHeight, SidebarWidth, APP_VERSION, isSM, isMD, FS_STEP
+} from '../libs/constants'
 import { sleep } from '../libs/utils'
 
 import backgroundPortrait from '../assets/images/background-portrait.png'
@@ -48,7 +51,9 @@ export default ({
     onChangeText, onSubmit, changeVersion,
 }) => {
     const fs_step = store.getState().setting.font_size * FS_STEP,
+        isIOS = Platform.OS === 'ios',
         {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
+        statusBarHeight = StatusBarHeight(vw100, vh100),
         homePage = route === 'Home'
 
     const [version, setVersionVal] = useState('')
@@ -127,7 +132,14 @@ export default ({
                         />
                     }
                     { /* Sidebar Menu End */ }
-                    <View style={[s.h100]}>
+                    <View style={[
+                        isIOS ? {
+                                    width: vw100,
+                                    height: vh100 - (portrait ? statusBarHeight : 0),
+                                    marginLeft: portrait ? 0 : -(statusBarHeight * 2 + 8)
+                                }
+                            : s.h100
+                    ]}>
                         {
                             loading &&
                             <Loading />
@@ -136,10 +148,12 @@ export default ({
                         <View style={[
                             {
                                 width: vw100,
-                                paddingTop: c.SPACER * (
+                                paddingTop: isIOS && portrait ? 0
+                                            : c.SPACER * (
                                                 isSM ? (portrait ? 1 : .25)
-                                                : (portrait ? 1.5 : .5)
-                                            )
+                                                    : (portrait ? 1.5 : .5)
+                                            ),
+                                marginTop: isIOS && portrait ? -5 : 0
                             },
                             (
                                 isSM ? (portrait ? s.px2 : s.px3)
@@ -166,11 +180,12 @@ export default ({
                                     <View style={[
                                         styles.headerBackground,
                                         {
-                                            top: -1,
+                                            top: -1 + (isIOS ? -statusBarHeight : 0),
                                             width: vw100,
-                                            height: isSM ? (portrait ? c.SPACER * 1 + 41 + 20 + 35 : c.SPACER * .25 + 33 + 30)
+                                            height: (isSM ? (portrait ? c.SPACER * 1 + 41 + 20 + 35 : c.SPACER * .25 + 33 + 30)
                                                     : isMD ? (portrait ? c.SPACER * 1.5 + 50 + 27 + 40 : c.SPACER * .5 + 33 + 35)
-                                                    : (portrait ? c.SPACER * 1.5 + 70 + 35 + 60 : c.SPACER * .5 + 55 + 50)
+                                                    : (portrait ? c.SPACER * 1.5 + 70 + 35 + 60 : c.SPACER * .5 + 55 + 50))
+                                                //+ (isIOS && portrait ? statusBarHeight - 10 : 0)
                                         }
                                     ]}>
                                         <Image source={portrait ? backgroundPortraitHeader : backgroundLandscapeHeader}
