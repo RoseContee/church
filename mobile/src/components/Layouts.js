@@ -55,7 +55,7 @@ export default ({
         {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
         statusBarHeight = StatusBarHeight(vw100, vh100),
         homePage = route === 'Home'
-console.log(statusBarHeight)
+console.log('StatusBar Height: ' + statusBarHeight)
     const [version, setVersionVal] = useState('')
     const [sidebarPosition, setSidebarPositionVal] = useState(-SidebarWidth)
 

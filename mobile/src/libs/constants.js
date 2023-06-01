@@ -48,8 +48,8 @@ export const StatusBarHeight = (W_WIDTH, W_HEIGHT) => {
         }
 
         return Platform.select({
-            //ios: statusBarHeight,
-            ios: getStatusBarHeight(true),
+            ios: statusBarHeight,
+            //ios: getStatusBarHeight(true),
             android: StatusBar.currentHeight,
             default: 0,
         })
