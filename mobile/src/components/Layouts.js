@@ -153,8 +153,7 @@ export default ({
                                         : isMD ? (portrait ? s.px3 : s.px4)
                                         : (portrait ? s.px4 : s.px5)
                                     ),
-                                    isIOS && !portrait && {paddingRight: 0},
-                                    styles.testBorder
+                                    isIOS && !portrait && {paddingRight: 0}
                                 ]}>
                                 <ScalableImage source={heartIcon}
                                     style={isSM || isMD ? s.mr3 : s.mr4}
@@ -403,7 +402,7 @@ export default ({
                             onScroll={e => onScroll && onScroll(e.nativeEvent)}
                             onLayout={e => setScrollHeight && setScrollHeight(e.nativeEvent.layout.height)}
                             style={[
-                                {width: vw100}, //s.h100,
+                                s.w100, s.h100,
                                 route !== 'ViewBook' && (
                                     isSM ? (portrait ? s.px2 : s.px3)
                                     : isMD ? (portrait ? s.px3 : s.px4)
