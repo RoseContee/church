@@ -123,6 +123,10 @@ export default ({
                 source={portrait ? backgroundPortrait : backgroundLandscape}
                 resizeMode="cover"
             >
+                {
+                    loading &&
+                    <Loading />
+                }
                 { /* Sidebar Menu Start */ }
                 {
                     sidebarPosition !== -SidebarWidth &&
@@ -136,10 +140,6 @@ export default ({
                 }
                 { /* Sidebar Menu End */ }
                 <SafeAreaView style={[styles.testBorder]}>
-                    {
-                        loading &&
-                        <Loading />
-                    }
                     { /* Header Start */ }
                     <View style={[
                         {
