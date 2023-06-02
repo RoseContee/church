@@ -65,9 +65,12 @@ export default ({ style, version, onCloseMenu, onPressSidebarMenu }) => {
             <View style={[styles.sidebarOverlay]} onTouchStart={onCloseMenu} />
             <View style={[styles.sidebarContainer, {width: SidebarWidth}]}>
                 <ScrollView style={[s.w100, s.h100]}
-                    onLayout={({nativeEvent: {layout: {height}}}) => setHeightVal(height)}
+                    onLayout={e => setHeightVal(e.nativeEvent.layout.height)}
                 >
-                    <View style={[portrait && {height: height}]}>
+                    <View style={{
+                        minHeight: height,
+                        paddingRight: isIOS && !portrait ? statusBarHeight : 0
+                    }}>
                         <View style={[
                             s.flexRow, s.justifyContentEnd,
                             (isSM || isMD ? s.pr2 : s.pr3),
