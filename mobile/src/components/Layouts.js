@@ -153,6 +153,7 @@ export default ({
                                         : isMD ? (portrait ? s.px3 : s.px4)
                                         : (portrait ? s.px4 : s.px5)
                                     ),
+                                    isIOS && !portrait && {paddingRight: 0},
                                     styles.testBorder
                                 ]}>
                                 <ScalableImage source={heartIcon}
