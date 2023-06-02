@@ -55,7 +55,7 @@ export default ({
         {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
         statusBarHeight = StatusBarHeight(vw100, vh100),
         homePage = route === 'Home'
-console.log('StatusBar Height: ' + statusBarHeight)
+
     const [version, setVersionVal] = useState('')
     const [sidebarPosition, setSidebarPositionVal] = useState(-SidebarWidth)
 
@@ -120,18 +120,24 @@ console.log('StatusBar Height: ' + statusBarHeight)
 
     return (
         <ConfirmProvider>
-            <SafeAreaView style={[s.h100, {backgroundColor: '#741d15'}]}>
-                <ImageBackground source={portrait ? backgroundPortrait : backgroundLandscape} resizeMode="cover" style={s.h100}>
-                    { /* Sidebar Menu Start */ }
-                    {
-                        sidebarPosition !== -SidebarWidth &&
-                        <SidebarMenu style={{right: sidebarPosition, width: sidebarPosition ? SidebarWidth : '100%'}}
-                            version={version}
-                            onCloseMenu={toggleSidebarMenu}
-                            onPressSidebarMenu={onPressSidebarMenu}
-                        />
-                    }
-                    { /* Sidebar Menu End */ }
+            <ImageBackground style={{backgroundColor: '#741d15'}}
+                source={portrait ? backgroundPortrait : backgroundLandscape}
+                resizeMode="cover"
+            >
+                { /* Sidebar Menu Start */ }
+                {
+                    sidebarPosition !== -SidebarWidth &&
+                    <SidebarMenu
+                        style={{
+                            right: sidebarPosition, width: sidebarPosition ? SidebarWidth : '100%'
+                        }}
+                        version={version}
+                        onCloseMenu={toggleSidebarMenu}
+                        onPressSidebarMenu={onPressSidebarMenu}
+                    />
+                }
+                { /* Sidebar Menu End */ }
+                <SafeAreaView>
                     <View style={[
                         isIOS ? {
                                     width: vw100,
@@ -352,7 +358,10 @@ console.log('StatusBar Height: ' + statusBarHeight)
                                                 </View>
                                             }
                                             {
-                                                !['Downloads', 'Favourites', 'ViewBook', 'About', 'Terms', 'Privacy', 'Settings'].includes(route) && !hideSearchBox &&
+                                                ![
+                                                    'Downloads', 'Favourites', 'ViewBook', 'About',
+                                                    'Contact', 'Support', 'Terms', 'Privacy', 'Settings'
+                                                ].includes(route) && !hideSearchBox &&
                                                 <View style={[
                                                     (
                                                         portrait ? s.w100
@@ -422,8 +431,8 @@ console.log('StatusBar Height: ' + statusBarHeight)
                         { /* Bottom Menu End */ }
                     </View>
                     <Toast ref={ref => global['toast'] = ref} />
-                </ImageBackground>
-            </SafeAreaView>
+                </SafeAreaView>
+            </ImageBackground>
         </ConfirmProvider>
     )
 }
