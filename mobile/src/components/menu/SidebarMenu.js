@@ -63,8 +63,8 @@ export default ({ style, version, onCloseMenu, onPressSidebarMenu }) => {
     return (
         <DropShadow style={[
             styles.sidebar,
-            isIOS ? {height: vh100, marginTop: portrait ? -statusBarHeight : 0}
-                : s.h100,
+            // isIOS ? {height: vh100, marginTop: portrait ? -statusBarHeight : 0}
+            //     : s.h100,
             style
         ]}>
             <View style={[
@@ -112,7 +112,7 @@ export default ({ style, version, onCloseMenu, onPressSidebarMenu }) => {
                             <MenuItem icon={aboutIcon} text={'About'} portrait={portrait}
                                 onPress={() => onPressSidebarMenu('About')}
                             />
-                            <MenuItem icon={downloadIcon} text={'Downloads'} portrait={portrait}
+                            {/* <MenuItem icon={downloadIcon} text={'Downloads'} portrait={portrait}
                                 onPress={() => onPressSidebarMenu('Downloads')}
                             />
                             <MenuItem icon={favouriteIcon} text={'Favourites'} portrait={portrait}
@@ -132,7 +132,7 @@ export default ({ style, version, onCloseMenu, onPressSidebarMenu }) => {
                             />
                             <MenuItem icon={settingsIcon} text={'Settings'} portrait={portrait}
                                 onPress={() => onPressSidebarMenu('Settings')}
-                            />
+                            /> */}
                         </View>
                         <View style={[
                             portrait ? [s.mtAuto, s.mb4] : [s.mt3, s.mb3]
