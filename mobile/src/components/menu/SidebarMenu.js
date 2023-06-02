@@ -70,7 +70,7 @@ export default ({ style, version, onCloseMenu, onPressSidebarMenu }) => {
                     <View style={[{
                         minHeight: height,
                         paddingRight: isIOS && !portrait ? statusBarHeight : 0
-                    }, styles.testBorder]}>
+                    }]}>
                         <View style={[
                             s.flexRow, s.justifyContentEnd,
                             (isSM || isMD ? s.pr2 : s.pr3),
@@ -93,8 +93,7 @@ export default ({ style, version, onCloseMenu, onPressSidebarMenu }) => {
                         <View style={[
                             (isSM ? s.mt1 : isMD ? s.mt2 : s.mt3),
                             (isSM ? s.mb2 : s.mb4),
-                            (isSM || isMD ? [s.pl4, s.pr2] : [s.pl5, s.pr3]),
-                            styles.testBorder
+                            (isSM || isMD ? [s.pl4, s.pr2] : [s.pl5, s.pr3])
                         ]}>
                             <MenuItem icon={homeIcon} text={'Home'} portrait={portrait}
                                 onPress={() => onPressSidebarMenu('Home')}
@@ -126,8 +125,7 @@ export default ({ style, version, onCloseMenu, onPressSidebarMenu }) => {
                         </View>
                         <View style={[
                             s.mtAuto,
-                            portrait ? s.pb4 : s.pb3,
-                            styles.testBorder
+                            portrait ? s.pb4 : s.pb3
                         ]}>
                             <Text style={[styles.copyright]}>
                                 { version }
