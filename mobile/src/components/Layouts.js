@@ -136,14 +136,14 @@ export default ({
                 }
                 { /* Sidebar Menu End */ }
                 <SafeAreaView>
-                    <View style={[
+                    {/* <View style={[
                         isIOS ? {
                                     width: vw100,
                                     height: vh100 - (portrait ? statusBarHeight : 0),
                                     marginLeft: portrait ? 0 : -(statusBarHeight * 2 + 8)
                                 }
                             : s.h100
-                    ]}>
+                    ]}> */}
                         {
                             loading &&
                             <Loading />
@@ -427,7 +427,7 @@ export default ({
                             <BottombarMenu onPress={openPage} />
                         }
                         { /* Bottom Menu End */ }
-                    </View>
+                    {/* </View> */}
                 </SafeAreaView>
             </ImageBackground>
         </ConfirmProvider>
