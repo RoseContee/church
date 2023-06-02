@@ -3,7 +3,6 @@ import {
     useWindowDimensions,
     View,
     ImageBackground,
-    SafeAreaView,
     ScrollView,
     TouchableOpacity,
     Text,
@@ -11,6 +10,7 @@ import {
     TextInput,
     Platform
 } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
 import Toast from 'react-native-toast-notifications'
 import { ConfirmProvider } from 'react-native-confirm-dialog'
 import ScalableImage from 'react-native-scalable-image'
