@@ -127,8 +127,7 @@ export default ({
                 { /* Sidebar Menu Start */ }
                 {
                     sidebarPosition !== -SidebarWidth &&
-                    <SidebarMenu
-                        style={{
+                    <SidebarMenu style={{
                             right: sidebarPosition, width: sidebarPosition ? SidebarWidth : '100%'
                         }}
                         version={version}
