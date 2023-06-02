@@ -119,27 +119,27 @@ export default ({
 
     return (
         <ConfirmProvider>
-            <SafeAreaView style={{backgroundColor: '#741d15'}}>
-                <ImageBackground
-                    source={portrait ? backgroundPortrait : backgroundLandscape}
-                    resizeMode="cover"
-                >
-                    {
-                        loading &&
-                        <Loading />
-                    }
-                    { /* Sidebar Menu Start */ }
-                    {
-                        sidebarPosition !== -SidebarWidth &&
-                        <SidebarMenu style={{
-                                right: sidebarPosition, width: sidebarPosition ? SidebarWidth : '100%'
-                            }}
-                            version={version}
-                            onCloseMenu={toggleSidebarMenu}
-                            onPressSidebarMenu={onPressSidebarMenu}
-                        />
-                    }
-                    { /* Sidebar Menu End */ }
+            <ImageBackground style={{backgroundColor: '#741d15'}}
+                source={portrait ? backgroundPortrait : backgroundLandscape}
+                resizeMode="cover"
+            >
+                {
+                    loading &&
+                    <Loading />
+                }
+                { /* Sidebar Menu Start */ }
+                {
+                    sidebarPosition !== -SidebarWidth &&
+                    <SidebarMenu style={{
+                            right: sidebarPosition, width: sidebarPosition ? SidebarWidth : '100%'
+                        }}
+                        version={version}
+                        onCloseMenu={toggleSidebarMenu}
+                        onPressSidebarMenu={onPressSidebarMenu}
+                    />
+                }
+                { /* Sidebar Menu End */ }
+                <SafeAreaView>
                     <View style={[s.h100]}>
                         { /* Header Start */ }
                         {
@@ -420,8 +420,8 @@ export default ({
                         }
                         { /* Bottom Menu End */ }
                     </View>
-                </ImageBackground>
-            </SafeAreaView>
+                </SafeAreaView>
+            </ImageBackground>
         </ConfirmProvider>
     )
 }
