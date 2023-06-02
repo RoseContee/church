@@ -152,7 +152,8 @@ export default ({
                                         isSM ? (portrait ? s.px2 : s.px3)
                                         : isMD ? (portrait ? s.px3 : s.px4)
                                         : (portrait ? s.px4 : s.px5)
-                                    )
+                                    ),
+                                    styles.testBorder
                                 ]}>
                                 <ScalableImage source={heartIcon}
                                     style={isSM || isMD ? s.mr3 : s.mr4}
