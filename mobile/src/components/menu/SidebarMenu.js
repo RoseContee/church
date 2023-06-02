@@ -93,8 +93,8 @@ export default ({ style, version, onCloseMenu, onPressSidebarMenu }) => {
                         <View style={[
                             (isSM ? s.mt1 : isMD ? s.mt2 : s.mt3),
                             (isSM ? s.mb2 : s.mb4),
-                            (isSM || isMD ? s.pl4 : s.pl5),
-                            (isSM || isMD ? s.pr2 : s.pr3),
+                            (isSM || isMD ? [s.pl4, s.pr2] : [s.pl5, s.pr3]),
+                            styles.testBorder
                         ]}>
                             <MenuItem icon={homeIcon} text={'Home'} portrait={portrait}
                                 onPress={() => onPressSidebarMenu('Home')}
@@ -126,7 +126,8 @@ export default ({ style, version, onCloseMenu, onPressSidebarMenu }) => {
                         </View>
                         <View style={[
                             s.mtAuto,
-                            portrait ? s.pb4 : s.pb3
+                            portrait ? s.pb4 : s.pb3,
+                            styles.testBorder
                         ]}>
                             <Text style={[styles.copyright]}>
                                 { version }
