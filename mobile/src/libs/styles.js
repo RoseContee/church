@@ -43,8 +43,8 @@ export default styles = StyleSheet.create({
         bottom: 0,
         backgroundColor: '#000',
         opacity: .3,
-        width: '100%',
-        height: '100%',
+        //width: '100%',
+        //height: '100%',
     },
     sidebarContainer: {
         position: 'absolute',

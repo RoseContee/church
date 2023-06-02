@@ -61,16 +61,8 @@ export default ({ style, version, onCloseMenu, onPressSidebarMenu }) => {
     const [height, setHeightVal] = useState(vh100)
 
     return (
-        <DropShadow style={[
-            styles.sidebar,
-            style
-        ]}>
-            <View style={[
-                    styles.sidebarOverlay,
-                    //isIOS && !portrait && {width: vw100, marginLeft: -(statusBarHeight * 2 + 8)}
-                ]}
-                onTouchStart={onCloseMenu}
-            />
+        <DropShadow style={[ styles.sidebar, style]}>
+            <View style={[styles.sidebarOverlay]} onTouchStart={onCloseMenu} />
             <View style={[
                 styles.sidebarContainer,
                 {width: SidebarWidth, right: isIOS && !portrait ? -8 : 0}
