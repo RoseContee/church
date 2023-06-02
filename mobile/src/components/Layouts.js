@@ -145,7 +145,7 @@ export default ({
                         homePage &&
                         <View style={[
                                 s.flexRow, s.justifyContentEnd, s.alignItemsCenter,
-                                {position: 'absolute', width: '100%', zIndex: 1},
+                                {position: 'absolute', width: vw100, zIndex: 1},
                                 (isSM ? s.pt2 : isMD ? s.pt3 : s.pt4),
                                 (
                                     isSM ? (portrait ? s.px2 : s.px3)
