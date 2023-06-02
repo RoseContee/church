@@ -126,7 +126,7 @@ export default ({ style, version, onCloseMenu, onPressSidebarMenu }) => {
                         </View>
                         <View style={[
                             s.mtAuto,
-                            portrait ? s.mb4 : s.mb3
+                            portrait ? s.pb4 : s.pb3
                         ]}>
                             <Text style={[styles.copyright]}>
                                 { version }
