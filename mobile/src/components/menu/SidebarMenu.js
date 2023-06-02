@@ -63,81 +63,81 @@ export default ({ style, version, onCloseMenu, onPressSidebarMenu }) => {
     return (
         <DropShadow style={[ styles.sidebar, style]}>
             <View style={[styles.sidebarOverlay]} onTouchStart={onCloseMenu} />
-            {/* <View style={[styles.sidebarContainer, {width: SidebarWidth}]}> */}
-                <ScrollView style={[styles.sidebarContainer, {width: SidebarWidth, height: vh100}, styles.testBorder]}
-                    // style={[s.w100, {height: vh100}, styles.testBorder]}
-                    onLayout={e => setHeightVal(e.nativeEvent.layout.height)}
-                >
-                    <View style={[{
-                        minHeight: height,
-                        paddingRight: isIOS && !portrait ? statusBarHeight : 0
-                    }]}>
-                        <View style={[
-                            s.flexRow, s.justifyContentEnd,
-                            (isSM || isMD ? s.pr2 : s.pr3),
-                            (isSM ? s.pt2 : isMD ? s.pt3 : s.pt4)
-                        ]}>
-                            <TouchableOpacity onPress={onCloseMenu}>
-                                <FontAwesomeIcon icon={faTimes} style={styles.textActive}
-                                    size={isSM ? 20 : isMD ? 30 : 40}
-                                />
-                            </TouchableOpacity>
-                        </View>
-                        <View style={[
-                            s.flexRow, s.justifyContentCenter,
-                            portrait && (isSM ? s.mt2 : isMD ? s.mt3 : s.mt4)
-                        ]}>
-                            <ScalableImage source={logo}
-                                width={isSM ? 130 : isMD ? 150 : 180}
+            <ScrollView style={[
+                    styles.sidebarContainer,
+                    {width: SidebarWidth, height: isIOS ? vh100 : '100%'}
+                ]}
+                onLayout={e => setHeightVal(e.nativeEvent.layout.height)}
+            >
+                <View style={[{
+                    minHeight: height,
+                    paddingRight: isIOS && !portrait ? statusBarHeight : 0
+                }]}>
+                    <View style={[
+                        s.flexRow, s.justifyContentEnd,
+                        (isSM || isMD ? s.pr2 : s.pr3),
+                        (isSM ? s.pt2 : isMD ? s.pt3 : s.pt4)
+                    ]}>
+                        <TouchableOpacity onPress={onCloseMenu}>
+                            <FontAwesomeIcon icon={faTimes} style={styles.textActive}
+                                size={isSM ? 20 : isMD ? 30 : 40}
                             />
-                        </View>
-                        <View style={[
-                            (isSM ? s.mt1 : isMD ? s.mt2 : s.mt3),
-                            (isSM ? s.mb2 : s.mb4),
-                            (isSM || isMD ? [s.pl4, s.pr2] : [s.pl5, s.pr3])
-                        ]}>
-                            <MenuItem icon={homeIcon} text={'Home'} portrait={portrait}
-                                onPress={() => onPressSidebarMenu('Home')}
-                            />
-                            <MenuItem icon={aboutIcon} text={'About'} portrait={portrait}
-                                onPress={() => onPressSidebarMenu('About')}
-                            />
-                            {/* <MenuItem icon={downloadIcon} text={'Downloads'} portrait={portrait}
-                                onPress={() => onPressSidebarMenu('Downloads')}
-                            />
-                            <MenuItem icon={favouriteIcon} text={'Favourites'} portrait={portrait}
-                                onPress={() => onPressSidebarMenu('Favourites')}
-                            />
-                            <MenuItem icon={aboutIcon} text={'Contact Us'} portrait={portrait}
-                                onPress={() => onPressSidebarMenu('Contact')}
-                            />
-                            <MenuItem icon={aboutIcon} text={'Support'} portrait={portrait}
-                                onPress={() => onPressSidebarMenu('Support')}
-                            />
-                            <MenuItem icon={aboutIcon} text={'Terms Of Use'} portrait={portrait}
-                                onPress={() => onPressSidebarMenu('Terms')}
-                            />
-                            <MenuItem icon={aboutIcon} text={'Privacy Policy'} portrait={portrait}
-                                onPress={() => onPressSidebarMenu('Privacy')}
-                            />
-                            <MenuItem icon={settingsIcon} text={'Settings'} portrait={portrait}
-                                onPress={() => onPressSidebarMenu('Settings')}
-                            /> */}
-                        </View>
-                        <View style={[
-                            s.mtAuto,
-                            portrait ? s.pb4 : s.pb3
-                        ]}>
-                            <Text style={[styles.copyright]}>
-                                { version }
-                            </Text>
-                            <Text style={[styles.copyright]}>
-                                © { new Date().getFullYear() } Coptic SSC. All Rights Reserved.
-                            </Text>
-                        </View>
+                        </TouchableOpacity>
                     </View>
-                </ScrollView>
-            {/* </View> */}
+                    <View style={[
+                        s.flexRow, s.justifyContentCenter,
+                        portrait && (isSM ? s.mt2 : isMD ? s.mt3 : s.mt4)
+                    ]}>
+                        <ScalableImage source={logo}
+                            width={isSM ? 130 : isMD ? 150 : 180}
+                        />
+                    </View>
+                    <View style={[
+                        (isSM ? s.mt1 : isMD ? s.mt2 : s.mt3),
+                        (isSM ? s.mb2 : s.mb4),
+                        (isSM || isMD ? [s.pl4, s.pr2] : [s.pl5, s.pr3])
+                    ]}>
+                        <MenuItem icon={homeIcon} text={'Home'} portrait={portrait}
+                            onPress={() => onPressSidebarMenu('Home')}
+                        />
+                        <MenuItem icon={aboutIcon} text={'About'} portrait={portrait}
+                            onPress={() => onPressSidebarMenu('About')}
+                        />
+                        <MenuItem icon={downloadIcon} text={'Downloads'} portrait={portrait}
+                            onPress={() => onPressSidebarMenu('Downloads')}
+                        />
+                        <MenuItem icon={favouriteIcon} text={'Favourites'} portrait={portrait}
+                            onPress={() => onPressSidebarMenu('Favourites')}
+                        />
+                        <MenuItem icon={aboutIcon} text={'Contact Us'} portrait={portrait}
+                            onPress={() => onPressSidebarMenu('Contact')}
+                        />
+                        <MenuItem icon={aboutIcon} text={'Support'} portrait={portrait}
+                            onPress={() => onPressSidebarMenu('Support')}
+                        />
+                        <MenuItem icon={aboutIcon} text={'Terms Of Use'} portrait={portrait}
+                            onPress={() => onPressSidebarMenu('Terms')}
+                        />
+                        <MenuItem icon={aboutIcon} text={'Privacy Policy'} portrait={portrait}
+                            onPress={() => onPressSidebarMenu('Privacy')}
+                        />
+                        <MenuItem icon={settingsIcon} text={'Settings'} portrait={portrait}
+                            onPress={() => onPressSidebarMenu('Settings')}
+                        />
+                    </View>
+                    <View style={[
+                        s.mtAuto,
+                        portrait ? s.pb4 : s.pb3
+                    ]}>
+                        <Text style={[styles.copyright]}>
+                            { version }
+                        </Text>
+                        <Text style={[styles.copyright]}>
+                            © { new Date().getFullYear() } Coptic SSC. All Rights Reserved.
+                        </Text>
+                    </View>
+                </View>
+            </ScrollView>
         </DropShadow>
     )
 }
