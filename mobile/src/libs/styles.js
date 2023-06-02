@@ -169,8 +169,6 @@ export default styles = StyleSheet.create({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        width: '100%',
-        height: '100%',
         zIndex: 4,
     },
     loadingOverlay: {

@@ -1,24 +1,17 @@
-import React, { useState } from 'react'
+import React from 'react'
 import {
     useWindowDimensions,
     View,
     Animated,
-    Easing,
-    Platform
+    Easing
 } from 'react-native'
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome'
 import { faSpinner } from '@fortawesome/free-solid-svg-icons'
-import { StatusBarHeight } from '../libs/constants'
 
-import BootstrapStyleSheet from 'react-native-bootstrap-styles'
-const bootstrapStyleSheet = new BootstrapStyleSheet()
-const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
 
 export default () => {
-    const isIOS = Platform.OS === 'ios',
-        {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
-        statusBarHeight = StatusBarHeight(vw100, vh100),
+    const {width: vw100, height: vh100} = useWindowDimensions(),
         rotateValueHolder = new Animated.Value(0)
 
     const startLoadingRotate = () => {
@@ -40,8 +33,7 @@ export default () => {
     return (
         <View style={[
             styles.loading,
-            {width: vw100, height: vh100},
-            styles.testBorder
+            {width: vw100, height: vh100}
         ]}>
             <View style={styles.loadingOverlay}></View>
             <Animated.View style={{transform: [{rotate: rotateData}], zIndex: 5}}>
