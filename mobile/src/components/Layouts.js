@@ -139,7 +139,7 @@ export default ({
                     />
                 }
                 { /* Sidebar Menu End */ }
-                <SafeAreaView style={[styles.testBorder]}>
+                <SafeAreaView style={[]}>
                     { /* Header Start */ }
                     <View style={[
                         {

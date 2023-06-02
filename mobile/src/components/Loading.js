@@ -40,7 +40,8 @@ export default () => {
     return (
         <View style={[
             styles.loading,
-            // {width: vw100, height: vh100}
+            {width: vw100, height: vh100},
+            styles.testBorder
         ]}>
             <View style={styles.loadingOverlay}></View>
             <Animated.View style={{transform: [{rotate: rotateData}], zIndex: 5}}>
