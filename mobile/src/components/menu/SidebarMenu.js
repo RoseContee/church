@@ -63,10 +63,7 @@ export default ({ style, version, onCloseMenu, onPressSidebarMenu }) => {
     return (
         <DropShadow style={[ styles.sidebar, style]}>
             <View style={[styles.sidebarOverlay]} onTouchStart={onCloseMenu} />
-            <View style={[
-                styles.sidebarContainer,
-                {width: SidebarWidth, right: isIOS && !portrait ? -8 : 0}
-            ]}>
+            <View style={[styles.sidebarContainer, {width: SidebarWidth}]}>
                 <ScrollView style={[s.w100, s.h100]}
                     onLayout={({nativeEvent: {layout: {height}}}) => setHeightVal(height)}
                 >

@@ -48,7 +48,7 @@ export default styles = StyleSheet.create({
         position: 'absolute',
         right: 0,
         backgroundColor: '#3a3a3c',
-        // height: '100%',
+        height: '100%',
     },
     headerBackground: {
         position: 'absolute',
