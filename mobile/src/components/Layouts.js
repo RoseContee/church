@@ -341,7 +341,10 @@ export default ({
                                                 <View style={[s.flexRow, s.pl1, {width: titleWidth}, styles.testBorder]}>
                                                     <Text style={[
                                                         styles.headerTitle,
-                                                        {fontSize: isSM ? 18 : isMD ? 21 : 33}
+                                                        {
+                                                            fontSize: isSM ? 18 : isMD ? 21 : 33,
+                                                            flexShrink: 1
+                                                        }
                                                     ]}>
                                                         { title }
                                                     </Text>
