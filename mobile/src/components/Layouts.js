@@ -338,7 +338,7 @@ export default ({
                                                 <ScalableImage source={titleIcon}
                                                     height={isSM ? 15 : isMD ? 16 : 27}
                                                 />
-                                                <View style={[{width: titleWidth}, s.pl1]}>
+                                                <View style={[{width: titleWidth}, s.pl1, styles.testBorder]}>
                                                     <Text style={[
                                                         styles.headerTitle,
                                                         {fontSize: isSM ? 18 : isMD ? 21 : 33}
@@ -348,7 +348,7 @@ export default ({
                                                 </View>
                                             </View>
                                         }
-                                        {
+                                        {/* {
                                             ![
                                                 'Downloads', 'Favourites', 'ViewBook', 'About',
                                                 'Contact', 'Support', 'Terms', 'Privacy', 'Settings'
@@ -385,7 +385,7 @@ export default ({
                                                     ]}
                                                 />
                                             </View>
-                                        }
+                                        } */}
                                     </View>
                                 }
                             </View>
