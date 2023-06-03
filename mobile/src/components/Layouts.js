@@ -90,30 +90,35 @@ export default ({
         else navigation.navigate(page)
     }
 
-    let titleWidth = 0, halfWidth = 0
+    let titleWidth
     if (!homePage) {
         if (portrait) {
             titleWidth = vw100
-                            - (
-                                isSM ? (portrait ? c.SPACERS[2] : c.SPACERS[3])
-                                : isMD ? (portrait ? c.SPACERS[3] : c.SPACERS[4])
-                                : (portrait ? c.SPACERS[4] : c.SPACERS[5])
-                            ) * 2
-                            - c.SPACERS[1] - (isSM ? 20 : 26)
+                        - (
+                            isSM ? (portrait ? c.SPACERS[2] : c.SPACERS[3])
+                            : isMD ? (portrait ? c.SPACERS[3] : c.SPACERS[4])
+                            : (portrait ? c.SPACERS[4] : c.SPACERS[5])
+                        ) * 2
+                        - (isSM ? 15 : isMD ? 16 : 27)
+                        - c.SPACERS[1]
             if (title === 'CURRICULUM') {
                 titleWidth -= c.SPACERS[1]
-                                + (
-                                    isSM ? (20 + c.SPACERS[1] + 20)
-                                    : isMD ? (27 + c.SPACERS[1] + 27)
-                                    : (35 + c.SPACERS[2] + 35)
-                                )
+                            + (
+                                isSM ? (20 + c.SPACERS[1] + 20)
+                                : isMD ? (27 + c.SPACERS[1] + 27)
+                                : (35 + c.SPACERS[2] + 35)
+                            )
             }
         } else {
-            halfWidth = vw100 / 2 - (
-                                isSM ? (portrait ? c.SPACERS[2] : c.SPACERS[3])
-                                : isMD ? (portrait ? c.SPACERS[3] : c.SPACERS[4])
-                                : (portrait ? c.SPACERS[4] : c.SPACERS[5])
-                            ) - c.SPACERS[1]
+            titleWidth = vw100 / 2
+                        - (
+                            isSM ? (portrait ? c.SPACERS[2] : c.SPACERS[3])
+                            : isMD ? (portrait ? c.SPACERS[3] : c.SPACERS[4])
+                            : (portrait ? c.SPACERS[4] : c.SPACERS[5])
+                        )
+                        - (isSM ? 15 : isMD ? 16 : 27)
+                        - c.SPACERS[1]
+                        - (isIOS ? statusBarHeight : 0)
         }
     }
 
@@ -328,7 +333,7 @@ export default ({
                                         {
                                             !portrait &&
                                             <View style={[
-                                                s.col6, s.flexRow, s.justifyContentStart, s.alignItemsCenter, s.pl0, s.pr1,
+                                                s.col6, s.flexRow, s.justifyContentStart, s.alignItemsCenter, s.p0,
                                                 {marginTop: -c.SPACERS[1]}
                                             ]}>
                                                 <ScalableImage source={titleIcon}
@@ -337,7 +342,7 @@ export default ({
                                                 <Text style={[
                                                     styles.headerTitle, s.ml1,
                                                     {fontSize: isSM ? 18 : isMD ? 21 : 33},
-                                                    //{width: halfWidth - (isSM ? 15 : isMD ? 16 : 27) - c.SPACERS[1]}
+                                                    {width: titleWidth}
                                                 ]}>
                                                     { title }
                                                 </Text>
@@ -351,10 +356,7 @@ export default ({
                                             <View style={[
                                                 (
                                                     portrait ? s.w100
-                                                    : [
-                                                        s.col6, s.pl1, s.pr0
-                                                        //{width: halfWidth}
-                                                    ]
+                                                    : [s.col6, s.pl1, s.pr0]
                                                 )
                                             ]}>
                                                 <TextInput
@@ -366,7 +368,6 @@ export default ({
                                                             : isMD ? {height: 35}
                                                             : {height: 50}
                                                         ),
-                                                        //{paddingLeft: c.SPACER * (isSM ? 2 : isMD ? 2.5 : 3)},
                                                         {paddingLeft: c.SPACER * (isSM || isMD ? .8 : 1) + (isSM ? 10 : isMD ? 15 : 20)},
                                                         s.pr3
                                                     ]}
