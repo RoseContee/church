@@ -100,7 +100,6 @@ export default ({
                             : (portrait ? c.SPACERS[4] : c.SPACERS[5])
                         ) * 2
                         - (isSM ? 15 : isMD ? 16 : 27)
-                        - c.SPACERS[1]
             if (title === 'CURRICULUM') {
                 titleWidth -= c.SPACERS[1]
                             + (
@@ -117,7 +116,6 @@ export default ({
                             : (portrait ? c.SPACERS[4] : c.SPACERS[5])
                         )
                         - (isSM ? 15 : isMD ? 16 : 27)
-                        - c.SPACERS[1]
                         - (isIOS ? statusBarHeight : 0)
         }
     }
@@ -284,13 +282,14 @@ export default ({
                                             <ScalableImage source={titleIcon}
                                                 height={isSM ? 15 : isMD ? 16 : 27}
                                             />
-                                            <Text style={[
-                                                styles.headerTitle, s.ml1,
-                                                {width: titleWidth},
-                                                {fontSize: isSM ? 18 : isMD ? 21 : 33}
-                                            ]}>
-                                                { title }
-                                            </Text>
+                                            <View style={[{width: titleWidth}, s.pl1]}>
+                                                <Text style={[
+                                                    styles.headerTitle,
+                                                    {fontSize: isSM ? 18 : isMD ? 21 : 33}
+                                                ]}>
+                                                    { title }
+                                                </Text>
+                                            </View>
                                         </View>
                                         {
                                             title === 'CURRICULUM' &&
@@ -339,17 +338,17 @@ export default ({
                                                 <ScalableImage source={titleIcon}
                                                     height={isSM ? 15 : isMD ? 16 : 27}
                                                 />
-                                                <Text style={[
-                                                    styles.headerTitle, s.ml1,
-                                                    {fontSize: isSM ? 18 : isMD ? 21 : 33},
-                                                    {width: titleWidth},
-                                                    styles.testBorder
-                                                ]}>
-                                                    { title }
-                                                </Text>
+                                                <View style={[{width: titleWidth}, s.pl1]}>
+                                                    <Text style={[
+                                                        styles.headerTitle,
+                                                        {fontSize: isSM ? 18 : isMD ? 21 : 33}
+                                                    ]}>
+                                                        { title }
+                                                    </Text>
+                                                </View>
                                             </View>
                                         }
-                                        {/* {
+                                        {
                                             ![
                                                 'Downloads', 'Favourites', 'ViewBook', 'About',
                                                 'Contact', 'Support', 'Terms', 'Privacy', 'Settings'
@@ -386,7 +385,7 @@ export default ({
                                                     ]}
                                                 />
                                             </View>
-                                        } */}
+                                        }
                                     </View>
                                 }
                             </View>
