@@ -139,8 +139,8 @@ export default ({
                     />
                 }
                 { /* Sidebar Menu End */ }
-                <SafeAreaView>
-                    <View style={[{width: vw100}, s.h100]}>
+                <SafeAreaView style={[styles.testBorder]}>
+                    <View style={[{width: vw100}, s.h100, styles.testBorder]}>
                         { /* Header Start */ }
                         {
                             homePage &&
