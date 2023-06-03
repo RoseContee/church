@@ -328,8 +328,7 @@ export default ({
                                         {
                                             !portrait &&
                                             <View style={[
-                                                s.flexRow, s.alignItemsCenter,
-                                                {width: halfWidth}, s.mr1,
+                                                s.col6, s.flexRow, s.justifyContentStart, s.alignItemsCenter, s.pl0, s.pr1,
                                                 {marginTop: -c.SPACERS[1]}
                                             ]}>
                                                 <ScalableImage source={titleIcon}
@@ -338,7 +337,7 @@ export default ({
                                                 <Text style={[
                                                     styles.headerTitle, s.ml1,
                                                     {fontSize: isSM ? 18 : isMD ? 21 : 33},
-                                                    {width: halfWidth - (isSM ? 15 : isMD ? 16 : 27) - c.SPACERS[1]}
+                                                    //{width: halfWidth - (isSM ? 15 : isMD ? 16 : 27) - c.SPACERS[1]}
                                                 ]}>
                                                     { title }
                                                 </Text>
@@ -352,7 +351,10 @@ export default ({
                                             <View style={[
                                                 (
                                                     portrait ? s.w100
-                                                    : [s.ml1, {width: halfWidth}]
+                                                    : [
+                                                        s.col6, s.pl1, s.pr0
+                                                        //{width: halfWidth}
+                                                    ]
                                                 )
                                             ]}>
                                                 <TextInput
@@ -364,7 +366,8 @@ export default ({
                                                             : isMD ? {height: 35}
                                                             : {height: 50}
                                                         ),
-                                                        {paddingLeft: c.SPACER * (isSM ? 2 : isMD ? 2.5 : 3)},
+                                                        //{paddingLeft: c.SPACER * (isSM ? 2 : isMD ? 2.5 : 3)},
+                                                        {paddingLeft: c.SPACER * (isSM || isMD ? .8 : 1) + (isSM ? 10 : isMD ? 15 : 20)},
                                                         s.pr3
                                                     ]}
                                                     returnKeyType="search" returnKeyLabel="search"
