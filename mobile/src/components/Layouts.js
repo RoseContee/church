@@ -178,9 +178,9 @@ export default ({
                                     {
                                         top: -1 + (isIOS ? -statusBarHeight : 0),
                                         width: vw100,
-                                        height: (isSM ? (portrait ? c.SPACER * 1 + 41 + 20 + 35 : c.SPACER * .25 + 33 + 30)
-                                                : isMD ? (portrait ? c.SPACER * 1.5 + 50 + 27 + 40 : c.SPACER * .5 + 33 + 35)
-                                                : (portrait ? c.SPACER * 1.5 + 70 + 35 + 60 : c.SPACER * .5 + 55 + 50))
+                                        height: (isSM ? (portrait ? 41 + 20 + 35 : 33 + 30)
+                                                : isMD ? (portrait ? 50 + 27 + 40 : 33 + 35)
+                                                : (portrait ? 70 + 35 + 60 : 55 + 50))
                                             //+ (isIOS && portrait ? statusBarHeight - 10 : 0)
                                     }
                                 ]}>
@@ -189,6 +189,7 @@ export default ({
                                     />
                                 </View>
                                 <View style={[
+                                    s.flexRow, s.justifyContentEnd, s.alignItemsCenter,
                                     {
                                         height: isSM ? (portrait ? 41 : 33)
                                                 : isMD ? (portrait ? 50 : 33)
@@ -197,13 +198,17 @@ export default ({
                                 ]}>
                                     <View style={[
                                         styles.logo,
-                                        {top: c.SPACER * (isSM || isMD ? (portrait ? -.5 : 0) : -.25)}
+                                        {
+                                            height: isSM ? (portrait ? 41 : 33)
+                                                    : isMD ? (portrait ? 50 : 33)
+                                                    : (portrait ? 70 : 55)
+                                        }
                                     ]}>
                                         <ScalableImage source={logo}
                                             width={isSM || isMD ? (portrait ? 80 : 55) : 95}
                                         />
                                     </View>
-                                    <View style={[s.flexRow, s.justifyContentBetween, s.alignItemsCenter, s.mt1]}>
+                                    <View style={[s.w100, s.flexRow, s.justifyContentBetween, s.alignItemsCenter]}>
                                         <View style={[s.flexRow, s.alignItemsCenter]}>
                                             <TouchableOpacity onPress={() => onBack ? onBack() : navigation.goBack()}
                                                 style={[
@@ -268,26 +273,20 @@ export default ({
                                     </View>
                                 </View>
                                 {
-                                    portrait &&
-                                    <View style={[
-                                        s.flexRow, s.alignItemsCenter,
-                                        route !== 'ViewBook' ? s.justifyContentBetween : s.justifyContentEnd,
-                                    ]}>
-                                        {
-                                            route !== 'ViewBook' &&
-                                            <View style={[s.flexRow, s.alignItemsCenter]}>
-                                                <ScalableImage source={titleIcon}
-                                                    height={isSM ? 15 : isMD ? 16 : 27}
-                                                />
-                                                <Text style={[
-                                                    styles.headerTitle, s.ml1,
-                                                    {width: titleWidth},
-                                                    {fontSize: isSM ? 18 : isMD ? 21 : 33}
-                                                ]}>
-                                                    { title }
-                                                </Text>
-                                            </View>
-                                        }
+                                    portrait && route !== 'ViewBook' &&
+                                    <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentBetween]}>
+                                        <View style={[s.flexRow, s.alignItemsCenter]}>
+                                            <ScalableImage source={titleIcon}
+                                                height={isSM ? 15 : isMD ? 16 : 27}
+                                            />
+                                            <Text style={[
+                                                styles.headerTitle, s.ml1,
+                                                {width: titleWidth},
+                                                {fontSize: isSM ? 18 : isMD ? 21 : 33}
+                                            ]}>
+                                                { title }
+                                            </Text>
+                                        </View>
                                         {
                                             title === 'CURRICULUM' &&
                                             <View style={[s.flexRow, s.alignItemsCenter]}>
@@ -319,8 +318,7 @@ export default ({
                                 {
                                     !playingMedia && route != 'ViewBook' &&
                                     <View style={[
-                                        s.flexRow,
-                                        portrait && s.alignItemsCenter,
+                                        s.flexRow, s.alignItemsCenter,
                                         {
                                             height: isSM ? (portrait ? 40 : 35)
                                                     : isMD ? (portrait ? 49 : 42)
@@ -329,22 +327,21 @@ export default ({
                                     ]}>
                                         {
                                             !portrait &&
-                                            <View style={[{width: halfWidth}, s.mr1]}>
-                                                <View style={[
-                                                    s.flexRow, s.alignItemsCenter,
-                                                    {marginTop: isSM ? -c.SPACERS[1] : isMD ? -c.SPACERS[2] : -c.SPACERS[3]}
+                                            <View style={[
+                                                s.flexRow, s.alignItemsCenter,
+                                                {width: halfWidth}, s.mr1,
+                                                {marginTop: -c.SPACERS[1]}
+                                            ]}>
+                                                <ScalableImage source={titleIcon}
+                                                    height={isSM ? 15 : isMD ? 16 : 27}
+                                                />
+                                                <Text style={[
+                                                    styles.headerTitle, s.ml1,
+                                                    {fontSize: isSM ? 18 : isMD ? 21 : 33},
+                                                    {width: halfWidth - (isSM ? 15 : isMD ? 16 : 27) - c.SPACERS[1]}
                                                 ]}>
-                                                    <ScalableImage source={titleIcon}
-                                                        height={isSM ? 15 : isMD ? 16 : 27}
-                                                    />
-                                                    <Text style={[
-                                                        styles.headerTitle, s.ml1,
-                                                        {fontSize: isSM ? 18 : isMD ? 21 : 33},
-                                                        {width: halfWidth - (isSM ? 15 : isMD ? 16 : 27) - c.SPACERS[1]}
-                                                    ]}>
-                                                        { title }
-                                                    </Text>
-                                                </View>
+                                                    { title }
+                                                </Text>
                                             </View>
                                         }
                                         {
@@ -355,13 +352,7 @@ export default ({
                                             <View style={[
                                                 (
                                                     portrait ? s.w100
-                                                    : [
-                                                        s.ml1,
-                                                        {
-                                                            width: halfWidth,
-                                                            marginTop: isSM ? 5 : isMD ? 5 : 10
-                                                        }
-                                                    ]
+                                                    : [s.ml1, {width: halfWidth}]
                                                 )
                                             ]}>
                                                 <TextInput

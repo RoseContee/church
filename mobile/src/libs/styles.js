@@ -55,9 +55,10 @@ export default styles = StyleSheet.create({
     },
     logo: {
         position: 'absolute',
-        top: 0,
         width: '100%',
+        flexDirection: 'row',
         alignItems: 'center',
+        justifyContent: 'center',
     },
     headerTitle: {
         fontFamily: 'gilroy-heavy',
