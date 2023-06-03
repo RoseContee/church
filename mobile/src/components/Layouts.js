@@ -342,7 +342,8 @@ export default ({
                                                 <Text style={[
                                                     styles.headerTitle, s.ml1,
                                                     {fontSize: isSM ? 18 : isMD ? 21 : 33},
-                                                    {width: titleWidth}
+                                                    {width: titleWidth},
+                                                    styles.testBorder
                                                 ]}>
                                                     { title }
                                                 </Text>
