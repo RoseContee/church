@@ -349,7 +349,7 @@ export default ({
                                                 </Text>
                                             </View>
                                         }
-                                        {
+                                        {/* {
                                             ![
                                                 'Downloads', 'Favourites', 'ViewBook', 'About',
                                                 'Contact', 'Support', 'Terms', 'Privacy', 'Settings'
@@ -386,7 +386,7 @@ export default ({
                                                     ]}
                                                 />
                                             </View>
-                                        }
+                                        } */}
                                     </View>
                                 }
                             </View>
