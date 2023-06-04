@@ -333,7 +333,8 @@ export default ({
                                             !portrait &&
                                             <View style={[
                                                 s.col6, s.flexRow, s.justifyContentStart, s.alignItemsCenter, s.p0,
-                                                {marginTop: -c.SPACERS[1]}
+                                                {marginTop: -c.SPACERS[1]},
+                                                styles.testBorder
                                             ]}>
                                                 <ScalableImage source={titleIcon}
                                                     height={isSM ? 15 : isMD ? 16 : 27}
@@ -355,7 +356,7 @@ export default ({
                                                 </View>
                                             </View>
                                         }
-                                        {/* {
+                                        {
                                             ![
                                                 'Downloads', 'Favourites', 'ViewBook', 'About',
                                                 'Contact', 'Support', 'Terms', 'Privacy', 'Settings'
@@ -392,7 +393,7 @@ export default ({
                                                     ]}
                                                 />
                                             </View>
-                                        } */}
+                                        }
                                     </View>
                                 }
                             </View>
