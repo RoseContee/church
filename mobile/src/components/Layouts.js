@@ -144,7 +144,7 @@ export default ({
                 { /* Sidebar Menu End */ }
                 <SafeAreaView>
                     <View style={[
-                        isIOS && portrait ? s.h100 : {height: vh100}
+                        isIOS && !portrait ? {height: vh100} : s.h100
                     ]}>
                         { /* Header Start */ }
                         {
@@ -403,7 +403,7 @@ export default ({
                             onScroll={e => onScroll && onScroll(e.nativeEvent)}
                             onLayout={e => setScrollHeight && setScrollHeight(e.nativeEvent.layout.height)}
                             style={[
-                                //s.w100, s.h100,
+                                s.w100, s.h100,
                                 (!isIOS || portrait) && route !== 'ViewBook' && (
                                     isSM ? (portrait ? s.px2 : s.px3)
                                     : isMD ? (portrait ? s.px3 : s.px4)
