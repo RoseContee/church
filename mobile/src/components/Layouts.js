@@ -282,14 +282,15 @@ export default ({
                                             <ScalableImage source={titleIcon}
                                                 height={isSM ? 15 : isMD ? 16 : 27}
                                             />
-                                            <View style={[{width: titleWidth}, s.pl1]}>
-                                                <Text style={[
-                                                    styles.headerTitle,
-                                                    {fontSize: isSM ? 18 : isMD ? 21 : 33}
-                                                ]}>
-                                                    { title }
-                                                </Text>
-                                            </View>
+                                            <Text style={[
+                                                styles.headerTitle, s.pl1,
+                                                {
+                                                    fontSize: isSM ? 18 : isMD ? 21 : 33,
+                                                    width: titleWidth
+                                                }
+                                            ]}>
+                                                { title }
+                                            </Text>
                                         </View>
                                         {
                                             title === 'CURRICULUM' &&
@@ -333,34 +334,23 @@ export default ({
                                             !portrait &&
                                             <View style={[
                                                 s.col6, s.flexRow, s.justifyContentStart, s.alignItemsCenter, s.p0,
-                                                {marginTop: -c.SPACERS[1]},
-                                                styles.testBorder
+                                                {marginTop: -c.SPACERS[1]}
                                             ]}>
                                                 <ScalableImage source={titleIcon}
                                                     height={isSM ? 15 : isMD ? 16 : 27}
                                                 />
-                                                <View style={[
-                                                    s.pl1,
-                                                    {width: titleWidth, flexDirection: 'row'}
+                                                <Text style={[
+                                                    styles.headerTitle, s.pl1,
+                                                    {
+                                                        fontSize: isSM ? 18 : isMD ? 21 : 33,
+                                                        width: titleWidth
+                                                    }
                                                 ]}>
-                                                    <Text style={[
-                                                        styles.headerTitle,
-                                                        {
-                                                            fontSize: isSM ? 18 : isMD ? 21 : 33,
-                                                            //flex: 1,
-                                                            //flexWrap: 'wrap',
-                                                            //width: titleWidth,
-                                                            //height: 'auto'
-                                                        },
-                                                        styles.testBorder
-                                                    ]}>
-                                                        { title }
-                                                    </Text>
-                                                </View>
+                                                    { title }
+                                                </Text>
                                             </View>
                                         }
                                         {
-                                            false &&
                                             ![
                                                 'Downloads', 'Favourites', 'ViewBook', 'About',
                                                 'Contact', 'Support', 'Terms', 'Privacy', 'Settings'
@@ -380,7 +370,9 @@ export default ({
                                                             : isMD ? {height: 35}
                                                             : {height: 50}
                                                         ),
-                                                        {paddingLeft: c.SPACER * (isSM || isMD ? .8 : 1) + (isSM ? 10 : isMD ? 15 : 20)},
+                                                        {
+                                                            paddingLeft: c.SPACER * (isSM || isMD ? .8 : 1) + (isSM ? 10 : isMD ? 15 : 20) + c.SPACERS[1]
+                                                        },
                                                         s.pr3
                                                     ]}
                                                     returnKeyType="search" returnKeyLabel="search"
