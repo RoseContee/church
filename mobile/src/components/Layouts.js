@@ -326,7 +326,8 @@ export default ({
                                         {
                                             height: isSM ? (portrait ? 40 : 35)
                                                     : isMD ? (portrait ? 49 : 42)
-                                                    : (portrait ? 70 : 60)
+                                                    : (portrait ? 70 : 60),
+                                            height: 100
                                         }
                                     ]}>
                                         {
