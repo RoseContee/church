@@ -341,7 +341,7 @@ export default ({
                                                 />
                                                 <View style={[
                                                     s.pl1,
-                                                    //{width: titleWidth, flexDirection: 'row'}
+                                                    {width: titleWidth, flexDirection: 'row'}
                                                 ]}>
                                                     <Text style={[
                                                         styles.headerTitle,
@@ -353,7 +353,7 @@ export default ({
                                                             //height: 'auto'
                                                         },
                                                         styles.testBorder
-                                                    ]} adjustsFontSizeToFit={true}>
+                                                    ]}>
                                                         { title }
                                                     </Text>
                                                 </View>
