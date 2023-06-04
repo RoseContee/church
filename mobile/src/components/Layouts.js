@@ -336,7 +336,7 @@ export default ({
                                         {
                                             !portrait &&
                                             <View style={[
-                                                s.col6, s.flexRow, s.justifyContentStart, s.alignItemsCenter, s.p0,
+                                                s.col, s.flexRow, s.justifyContentStart, s.alignItemsCenter, s.p0,
                                                 {marginTop: -c.SPACERS[1]}
                                             ]}>
                                                 <ScalableImage source={titleIcon}
@@ -362,7 +362,7 @@ export default ({
                                             <View style={[
                                                 (
                                                     portrait ? s.w100
-                                                    : [s.col6, s.pl1, s.pr0]
+                                                    : [s.col, s.pl1, s.pr0]
                                                 )
                                             ]}>
                                                 <TextInput
