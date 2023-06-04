@@ -179,12 +179,11 @@ export default ({
                                 <View style={[
                                     styles.headerBackground,
                                     {
-                                        top: isIOS ? -statusBarHeight : 0,
                                         width: vw100,
                                         height: (isSM ? (portrait ? 41 + 20 + 35 : 33 + 30)
                                                 : isMD ? (portrait ? 50 + 27 + 40 : 33 + 35)
                                                 : (portrait ? 70 + 35 + 60 : 55 + 50))
-                                            + (isIOS && portrait ? statusBarHeight : 0)
+                                            //+ (isIOS && portrait ? statusBarHeight : 0)
                                     }
                                 ]}>
                                     <Image source={portrait ? backgroundPortraitHeader : backgroundLandscapeHeader}
