@@ -1,18 +1,25 @@
 import React, { useState } from 'react'
 import {
+    useWindowDimensions,
+    Platform,
     Linking
 } from 'react-native'
 import Pdf from 'react-native-pdf'
 import Layouts from '../components/Layouts'
+import { StatusBarHeight } from '../libs/constants'
 
 import styles from '../libs/styles'
 
 export default ({ navigation, route }) => {
-    const {path, page, url} = route.params
+    const {path, page, url} = route.params,
+        isIOS = Platform.OS === 'ios',
+        {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
+        statusBarHeight = StatusBarHeight()
 
     const [height, setHeightVal] = useState(0)
 
     const setScrollHeight = height => {
+        if (isIOS && portrait) height += statusBarHeight
         setHeightVal(height)
     }
 

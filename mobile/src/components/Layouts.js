@@ -182,6 +182,7 @@ export default ({
                                     styles.headerBackground,
                                     {
                                         top: isIOS && portrait ? -statusBarHeight : 0,
+                                        left: isIOS && !portrait ? -statusBarHeight : 0,
                                         width: vw100,
                                         height: (isSM ? (portrait ? 41 + 20 + 35 : 33 + 30)
                                                 : isMD ? (portrait ? 50 + 27 + 40 : 33 + 35)
@@ -420,6 +421,7 @@ export default ({
                             !homePage && (!playingMedia || portrait) && route !== 'ViewBook' &&
                             <BottombarMenu onPress={openPage}
                                 style={{
+                                    marginLeft: isIOS && !portrait ? -statusBarHeight : 0,
                                     marginBottom: isIOS && portrait ? -statusBarHeight : 0
                                 }}
                             />
