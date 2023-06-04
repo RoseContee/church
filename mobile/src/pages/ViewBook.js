@@ -6,7 +6,6 @@ import {
 } from 'react-native'
 import Pdf from 'react-native-pdf'
 import Layouts from '../components/Layouts'
-import { StatusBarHeight } from '../libs/constants'
 
 import BootstrapStyleSheet from 'react-native-bootstrap-styles'
 const bootstrapStyleSheet = new BootstrapStyleSheet()
@@ -16,14 +15,12 @@ import styles from '../libs/styles'
 export default ({ navigation, route }) => {
     const {path, page, url} = route.params,
         isIOS = Platform.OS === 'ios',
-        {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
-        statusBarHeight = StatusBarHeight()
+        {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
 
     const [height, setHeightVal] = useState(0)
 
     const setScrollHeight = height => {
-        //if (isIOS && portrait) height += statusBarHeight
-        if (portrait) height -= c.SPACERS[1]
+        if (isIOS && portrait) height -= c.SPACERS[1]
         setHeightVal(height)
     }
 
