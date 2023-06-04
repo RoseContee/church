@@ -339,7 +339,10 @@ export default ({
                                                 <ScalableImage source={titleIcon}
                                                     height={isSM ? 15 : isMD ? 16 : 27}
                                                 />
-                                                <View style={[s.pl1, {width: titleWidth, flexDirection: 'row'}]}>
+                                                <View style={[
+                                                    s.pl1,
+                                                    //{width: titleWidth, flexDirection: 'row'}
+                                                ]}>
                                                     <Text style={[
                                                         styles.headerTitle,
                                                         {
