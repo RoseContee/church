@@ -404,7 +404,7 @@ export default ({
                             onLayout={e => setScrollHeight && setScrollHeight(e.nativeEvent.layout.height)}
                             style={[
                                 s.w100, s.h100,
-                                route !== 'ViewBook' && (
+                                (!isIOS || portrait) && route !== 'ViewBook' && (
                                     isSM ? (portrait ? s.px2 : s.px3)
                                     : isMD ? (portrait ? s.px3 : s.px4)
                                     : (portrait ? s.px4 : s.px5)
