@@ -418,8 +418,10 @@ export default ({
                         { /* Bottom Menu Start */ }
                         {
                             !homePage && (!playingMedia || portrait) && route !== 'ViewBook' &&
-                            <BottombarMenu
-                                onPress={openPage}
+                            <BottombarMenu onPress={openPage}
+                                style={{
+                                    marginBottom: isIOS && portrait ? -statusBarHeight : 0
+                                }}
                             />
                         }
                         { /* Bottom Menu End */ }
