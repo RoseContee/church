@@ -143,7 +143,7 @@ export default ({
                 }
                 { /* Sidebar Menu End */ }
                 <SafeAreaView>
-                    <View style={[s.h100]}>
+                    <View style={[{height: vh100}]}>
                         { /* Header Start */ }
                         {
                             homePage &&
