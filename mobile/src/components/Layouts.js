@@ -338,13 +338,15 @@ export default ({
                                                 <ScalableImage source={titleIcon}
                                                     height={isSM ? 15 : isMD ? 16 : 27}
                                                 />
-                                                <View style={[s.pl1, {width: titleWidth}]}>
+                                                <View style={[s.pl1, {width: titleWidth, flexDirection: 'row'}]}>
                                                     <Text style={[
                                                         styles.headerTitle,
                                                         {
                                                             fontSize: isSM ? 18 : isMD ? 21 : 33,
-                                                            width: titleWidth,
-                                                            height: 'auto'
+                                                            flex: 1,
+                                                            flexWrap: 'wrap',
+                                                            //width: titleWidth,
+                                                            //height: 'auto'
                                                         },
                                                         styles.testBorder
                                                     ]} adjustsFontSizeToFit={true}>
