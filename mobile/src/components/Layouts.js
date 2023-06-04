@@ -116,7 +116,7 @@ export default ({
                             : (portrait ? c.SPACERS[4] : c.SPACERS[5])
                         )
                         - (isSM ? 15 : isMD ? 16 : 27)
-                        - (isIOS ? statusBarHeight : 0)
+                        //- (isIOS ? statusBarHeight : 0)
         }
     }
 
