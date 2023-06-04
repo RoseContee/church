@@ -347,8 +347,8 @@ export default ({
                                                         styles.headerTitle,
                                                         {
                                                             fontSize: isSM ? 18 : isMD ? 21 : 33,
-                                                            flex: 1,
-                                                            flexWrap: 'wrap',
+                                                            //flex: 1,
+                                                            //flexWrap: 'wrap',
                                                             //width: titleWidth,
                                                             //height: 'auto'
                                                         },
