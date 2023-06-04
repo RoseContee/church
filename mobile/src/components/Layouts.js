@@ -349,8 +349,7 @@ export default ({
                                                     {
                                                         fontSize: isSM ? 18 : isMD ? 21 : 33,
                                                         width: titleWidth
-                                                    },
-                                                    styles.testBorder
+                                                    }
                                                 ]}>
                                                     { title }
                                                 </Text>
