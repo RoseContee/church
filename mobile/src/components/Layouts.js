@@ -143,7 +143,9 @@ export default ({
                 }
                 { /* Sidebar Menu End */ }
                 <SafeAreaView>
-                    <View style={{height: vh100}}>
+                    <View style={[
+                        isIOS && portrait ? s.h100 : {height: vh100}
+                    ]}>
                         { /* Header Start */ }
                         {
                             homePage &&
