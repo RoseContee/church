@@ -52,7 +52,7 @@ export default ({
     const fs_step = store.getState().setting.font_size * FS_STEP,
         isIOS = Platform.OS === 'ios',
         {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
-        statusBarHeight = StatusBarHeight(vw100, vh100),
+        statusBarHeight = StatusBarHeight(vw100, vh100).portrait,
         homePage = route === 'Home'
 
     const [version, setVersionVal] = useState('')
