@@ -19,7 +19,7 @@ export default ({ navigation, route }) => {
     const [height, setHeightVal] = useState(0)
 
     const setScrollHeight = height => {
-        if (isIOS && portrait) height += statusBarHeight
+        //if (isIOS && portrait) height += statusBarHeight
         setHeightVal(height)
     }
 
