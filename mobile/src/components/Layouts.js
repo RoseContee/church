@@ -418,7 +418,7 @@ export default ({
 
                         { /* Bottom Menu Start */ }
                         {
-                            !homePage && (!playingMedia || portrait) && (isIOS || route !== 'ViewBook') &&
+                            !homePage && (!playingMedia || portrait) && ((isIOS && portrait) || route !== 'ViewBook') &&
                             <BottombarMenu onPress={openPage}
                                 style={{
                                     marginLeft: isIOS && !portrait ? -statusBarHeight : 0,
