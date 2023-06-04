@@ -410,7 +410,11 @@ export default ({
                                     : isMD ? (portrait ? s.px3 : s.px4)
                                     : (portrait ? s.px4 : s.px5)
                                 ),
-                                !homePage && route !== 'ViewBook' && s.mb1
+                                !homePage && route !== 'ViewBook' && s.mb1,
+                                route === 'ViewBook' && isIOS && (
+                                    portrait ? {marginBottom: -statusBarHeight}
+                                    : {width: vw100, marginLeft: -statusBarHeight}
+                                )
                             ]}
                         >
                             { children }
@@ -418,7 +422,7 @@ export default ({
 
                         { /* Bottom Menu Start */ }
                         {
-                            !homePage && (!playingMedia || portrait) && ((isIOS && portrait) || route !== 'ViewBook') &&
+                            !homePage && (!playingMedia || portrait) && route !== 'ViewBook' &&
                             <BottombarMenu onPress={openPage}
                                 style={{
                                     marginLeft: isIOS && !portrait ? -statusBarHeight : 0,
