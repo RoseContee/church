@@ -344,7 +344,8 @@ export default ({
                                                         {
                                                             fontSize: isSM ? 18 : isMD ? 21 : 33,
                                                             flexShrink: 1,
-                                                            flexWrap: 'wrap'
+                                                            flexWrap: 'wrap',
+                                                            height: 'auto'
                                                         },
                                                         styles.testBorder
                                                     ]}>
