@@ -347,7 +347,7 @@ export default ({
                                                             height: 'auto'
                                                         },
                                                         styles.testBorder
-                                                    ]}>
+                                                    ]} adjustsFontSizeToFit={true}>
                                                         { title }
                                                     </Text>
                                                 </View>
