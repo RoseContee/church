@@ -3,7 +3,7 @@ import { Dimensions, Platform, StatusBar } from 'react-native'
 const { width: w, height: h } = Dimensions.get('window'),
     vw = Math.min(w, h)
 
-const GetStatusBarHeight = (W_WIDTH, W_HEIGHT) => {
+const IOSStatusBarHeight = (W_WIDTH, W_HEIGHT) => {
     const STATUSBAR_DEFAULT_HEIGHT = 20
     const STATUSBAR_X_HEIGHT = 44
     const STATUSBAR_IP12_HEIGHT = 47
@@ -50,10 +50,11 @@ const GetStatusBarHeight = (W_WIDTH, W_HEIGHT) => {
 
 export const StatusBarHeight = () => {
         const width = w < h ? w : h, height = w < h ? h : w
-        return {
-            portrait: GetStatusBarHeight(width, height),
-            landscape: GetStatusBarHeight(height, width)
-        }
+        return Platform.select({
+            ios: IOSStatusBarHeight(width, height),
+            android: StatusBar.currentHeight,
+            default: 0
+        })
     },
     AndroidStatusBarLandscapeHeight = 28,
     isSM = vw < 249, isMD = vw < 367,
