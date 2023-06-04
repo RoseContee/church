@@ -324,10 +324,9 @@ export default ({
                                     <View style={[
                                         s.flexRow, s.alignItemsCenter,
                                         {
-                                            height: isSM ? (portrait ? 40 : 35)
+                                            minHeight: isSM ? (portrait ? 40 : 35)
                                                     : isMD ? (portrait ? 49 : 42)
-                                                    : (portrait ? 70 : 60),
-                                            height: 100
+                                                    : (portrait ? 70 : 60)
                                         }
                                     ]}>
                                         {
