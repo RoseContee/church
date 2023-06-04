@@ -45,6 +45,7 @@ const GetStatusBarHeight = (W_WIDTH, W_HEIGHT) => {
             statusBarHeight = STATUSBAR_IP14PRO_HEIGHT
         }
     }
+    return statusBarHeight
 }
 
 export const StatusBarHeight = () => {
