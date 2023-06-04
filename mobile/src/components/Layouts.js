@@ -111,12 +111,14 @@ export default ({
         } else {
             titleWidth = vw100 / 2
                         - (
-                            isSM ? (portrait ? c.SPACERS[2] : c.SPACERS[3])
-                            : isMD ? (portrait ? c.SPACERS[3] : c.SPACERS[4])
-                            : (portrait ? c.SPACERS[4] : c.SPACERS[5])
+                            isIOS ? statusBarHeight
+                            : (
+                                isSM ? (portrait ? c.SPACERS[2] : c.SPACERS[3])
+                                : isMD ? (portrait ? c.SPACERS[3] : c.SPACERS[4])
+                                : (portrait ? c.SPACERS[4] : c.SPACERS[5])
+                            )
                         )
                         - (isSM ? 15 : isMD ? 16 : 27)
-                        //- (isIOS ? statusBarHeight : 0)
         }
     }
 
