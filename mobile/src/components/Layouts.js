@@ -360,6 +360,7 @@ export default ({
                                             </View>
                                         }
                                         {
+                                            false &&
                                             ![
                                                 'Downloads', 'Favourites', 'ViewBook', 'About',
                                                 'Contact', 'Support', 'Terms', 'Privacy', 'Settings'
