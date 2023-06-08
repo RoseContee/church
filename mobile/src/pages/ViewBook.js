@@ -17,7 +17,11 @@ export default ({ navigation, route }) => {
     }
 
     const openBookInBrowser = () => {
-        Linking.openURL(url)
+        openURI(url)
+    }
+
+    const openURI = uri => {
+        Linking.openURL(uri)
     }
 
     return (
@@ -29,6 +33,7 @@ export default ({ navigation, route }) => {
                 fitPolicy={0} spacing={3}
                 style={[styles.bgTransparent, {height: height}]}
                 page={page || 1}
+                onPressLink={openURI}
             />
         </Layouts>
     )
