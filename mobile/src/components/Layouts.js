@@ -147,7 +147,6 @@ export default ({
                 <SafeAreaView>
                     <View style={[
                         isIOS && !portrait ? {height: vh100} : s.h100
-                        ,styles.testBorder
                     ]}>
                         { /* Header Start */ }
                         {
