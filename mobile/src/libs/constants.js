@@ -7,6 +7,7 @@ const IOSStatusBarHeight = (W_WIDTH, W_HEIGHT) => {
     const STATUSBAR_DEFAULT_HEIGHT = 20
     const STATUSBAR_X_HEIGHT = 44
     const STATUSBAR_IP12_HEIGHT = 47
+    const STATUSBAR_IP12_HEIGHT_2 = 47
     const STATUSBAR_IP12MAX_HEIGHT = 47
     const STATUSBAR_IP14PRO_HEIGHT = 49
     
@@ -18,6 +19,9 @@ const IOSStatusBarHeight = (W_WIDTH, W_HEIGHT) => {
     
     const IP12_WIDTH = 390
     const IP12_HEIGHT = 844
+
+    const IP12_WIDTH_2 = 320
+    const IP12_HEIGHT_2 = 693
     
     const IP12MAX_WIDTH = 428
     const IP12MAX_HEIGHT = 926
@@ -37,6 +41,8 @@ const IOSStatusBarHeight = (W_WIDTH, W_HEIGHT) => {
             statusBarHeight = STATUSBAR_X_HEIGHT
         } else if (W_WIDTH === IP12_WIDTH && W_HEIGHT === IP12_HEIGHT) {
             statusBarHeight = STATUSBAR_IP12_HEIGHT
+        } else if (W_WIDTH === IP12_WIDTH_2 && W_HEIGHT === IP12_HEIGHT_2) {
+            statusBarHeight = STATUSBAR_IP12_HEIGHT_2
         } else if (W_WIDTH === IP12MAX_WIDTH && W_HEIGHT === IP12MAX_HEIGHT) {
             statusBarHeight = STATUSBAR_IP12MAX_HEIGHT
         } else if (W_WIDTH === IP14PROMAX_WIDTH && W_HEIGHT === IP14PROMAX_HEIGHT) {
