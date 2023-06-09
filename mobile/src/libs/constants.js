@@ -56,6 +56,7 @@ const IOSStatusBarHeight = (W_WIDTH, W_HEIGHT) => {
 
 export const StatusBarHeight = () => {
         const width = w < h ? w : h, height = w < h ? h : w
+        console.log('height = ' , StatusBar.currentHeight)
         return Platform.select({
             ios: IOSStatusBarHeight(width, height),
             android: StatusBar.currentHeight,
