@@ -80,8 +80,7 @@ export default ({ navigation, route, curriculum, book, deleteBook }) => {
         <View>
             <Hr style={[isSM && s.my2]} />
             <View style={[s.flexRow, s.justifyContentBetween, s.mb1]}>
-                <Text
-                    style={[
+                <Text style={[
                         styles.fontGilroyExtraBold, styles.textActive,
                         {fontSize: 17 + fs_step},
                         {width: titleWidth},
@@ -119,22 +118,28 @@ export default ({ navigation, route, curriculum, book, deleteBook }) => {
                 book.category_id == 1 &&
                 <View>
                     <Text style={[
-                        styles.fontGilroySemiBold, s.textWhite,
-                        {fontSize: 14 + fs_step}
-                    ]}>
+                            styles.fontGilroySemiBold, s.textWhite,
+                            {fontSize: 14 + fs_step}
+                        ]}
+                        onPress={openBook}
+                    >
                         Chapter: { curriculum.chapter }
                     </Text>
                     <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentBetween, s.mb3]}>
                         <Text style={[
-                            styles.fontGilroySemiBold, s.textWhite,
-                            {fontSize: 14 + fs_step}
-                        ]}>
+                                styles.fontGilroySemiBold, s.textWhite,
+                                {fontSize: 14 + fs_step}
+                            ]}
+                            onPress={openBook}
+                        >
                             Section: { curriculum.section }
                         </Text>
                         <Text style={[
-                            styles.fontGilroySemiBold, s.textWhite,
-                            {fontSize: 14 + fs_step}
-                        ]}>
+                                styles.fontGilroySemiBold, s.textWhite,
+                                {fontSize: 14 + fs_step}
+                            ]}
+                            onPress={openBook}
+                        >
                             Page#: { curriculum.real_page }
                         </Text>
                     </View>
@@ -144,35 +149,43 @@ export default ({ navigation, route, curriculum, book, deleteBook }) => {
                     {
                         favouritePage &&
                         <Text style={[
-                            styles.fontGilroySemiBold, s.textWhite,
-                            {fontSize: 14 + fs_step},
-                            s.mb3
-                        ]}>
+                                styles.fontGilroySemiBold, s.textWhite,
+                                {fontSize: 14 + fs_step},
+                                s.mb3
+                            ]}
+                            onPress={openBook}
+                        >
                             { curriculum.chapter }
                         </Text>
                     }
                     <Text style={[
-                        styles.fontGilroySemiBold, s.textWhite,
-                        {fontSize: 14 + fs_step},
-                        s.mb3
-                    ]}>
+                            styles.fontGilroySemiBold, s.textWhite,
+                            {fontSize: 14 + fs_step},
+                            s.mb3
+                        ]}
+                        onPress={openBook}
+                    >
                         { curriculum.section }
                     </Text>
                 </View>
             }
             <Text style={[
-                styles.fontGilroyMedium, styles.textActive,
-                {fontSize: 14 + fs_step},
-            ]}>
+                    styles.fontGilroyMedium, styles.textActive,
+                    {fontSize: 14 + fs_step},
+                ]}
+                onPress={openBook}
+            >
                 { formatParagraph(curriculum.paragraph) }
             </Text>
             {
                 book.category_id != 1 &&
                 <Text style={[
-                    styles.fontGilroySemiBold, s.textWhite,
-                    {fontSize: 14 + fs_step},
-                    s.mt3
-                ]}>
+                        styles.fontGilroySemiBold, s.textWhite,
+                        {fontSize: 14 + fs_step},
+                        s.mt3
+                    ]}
+                    onPress={openBook}
+                >
                     Page#: { curriculum.real_page }
                 </Text>
             }

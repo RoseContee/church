@@ -69,6 +69,10 @@ export default ({
         }
     }, [])
 
+    const goHome = () => {
+        navigation.navigate('Home')
+    }
+
     const toggleSidebarMenu = async () => {
         let step = -27 * 5, position = sidebarPosition
         if (sidebarPosition) step = -step
@@ -214,6 +218,7 @@ export default ({
                                     ]}>
                                         <ScalableImage source={logo}
                                             width={isSM || isMD ? (portrait ? 80 : 55) : 95}
+                                            onPress={goHome}
                                         />
                                     </View>
                                     <View style={[s.w100, s.flexRow, s.justifyContentBetween, s.alignItemsCenter]}>

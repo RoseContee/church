@@ -88,8 +88,7 @@ export default ({ navigation, route, colouring, onDelete }) => {
                 <View style={[
                     s.col6, s.dFlex, s.flexColumn, s.pl1, s.pr1
                 ]}>
-                    <Text
-                        style={[
+                    <Text style={[
                             styles.fontGilroyExtraBold, styles.textActive,
                             {fontSize: (isSM ? (portrait ? 14 : 20) : isMD ? (portrait ? 15 : 24) : (portrait ? 16 : 28)) + fs_step},
                             s.mb0
@@ -99,22 +98,28 @@ export default ({ navigation, route, colouring, onDelete }) => {
                         { colouring.lesson }
                     </Text>
                     <Text style={[
-                        styles.fontGilroySemiBold, s.textWhite,
-                        {fontSize: (portrait ? 10 : (isSM ? 14 : isMD ? 17 : 20)) + fs_step}
-                    ]}>
+                            styles.fontGilroySemiBold, s.textWhite,
+                            {fontSize: (portrait ? 10 : (isSM ? 14 : isMD ? 17 : 20)) + fs_step}
+                        ]}
+                        onPress={openBook}
+                    >
                         { colouring.book }
                     </Text>
                     <Text style={[
-                        styles.fontGilroySemiBold, s.textWhite,
-                        {fontSize: (portrait ? 12 : (isSM ? 16 : isMD ? 20 : 24)) + fs_step},
-                        s.mtAuto
-                    ]}>
+                            styles.fontGilroySemiBold, s.textWhite,
+                            {fontSize: (portrait ? 12 : (isSM ? 16 : isMD ? 20 : 24)) + fs_step},
+                            s.mtAuto
+                        ]}
+                        onPress={openBook}
+                    >
                         { colouring.chapter }
                     </Text>
                     <Text style={[
-                        styles.fontGilroySemiBold, s.textWhite,
-                        {fontSize: (portrait ? 12 : (isSM ? 16 : isMD ? 20 : 24)) + fs_step}
-                    ]}>
+                            styles.fontGilroySemiBold, s.textWhite,
+                            {fontSize: (portrait ? 12 : (isSM ? 16 : isMD ? 20 : 24)) + fs_step}
+                        ]}
+                        onPress={openBook}
+                    >
                         { colouring.section }
                     </Text>
                 </View>
@@ -146,10 +151,12 @@ export default ({ navigation, route, colouring, onDelete }) => {
                         }
                     </View>
                     <Text style={[
-                        styles.fontGilroySemiBold, s.textWhite, styles.textRight,
-                        {fontSize: (isSM ? (portrait ? 10 : 12) : isMD ? (portrait ? 11 : 16) : (portrait ? 12 : 20)) + fs_step},
-                        s.mtAuto
-                    ]}>
+                            styles.fontGilroySemiBold, s.textWhite, styles.textRight,
+                            {fontSize: (isSM ? (portrait ? 10 : 12) : isMD ? (portrait ? 11 : 16) : (portrait ? 12 : 20)) + fs_step},
+                            s.mtAuto
+                        ]}
+                        onPress={openBook}
+                    >
                         Page#: { colouring.real_page }
                     </Text>
                 </View>
