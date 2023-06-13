@@ -4,7 +4,6 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack'
 
 import Home from './src/pages/Home'
 import Book from './src/pages/Book'
-import ViewBook from './src/pages/ViewBook'
 import Colouring from './src/pages/Colouring'
 import Songs from './src/pages/Songs'
 import Videos from './src/pages/Videos'
@@ -26,7 +25,6 @@ export default () => {
             <Stack.Navigator initialRouteName="Home">
                 <Stack.Screen name="Home" component={Home} options={{ headerShown: false }} />
                 <Stack.Screen name="Book" component={Book} options={{ headerShown: false }} />
-                <Stack.Screen name="ViewBook" component={ViewBook} options={{ headerShown: false }} />
                 <Stack.Screen name="Colouring" component={Colouring} options={{ headerShown: false }} />
                 <Stack.Screen name="Songs" component={Songs} options={{ headerShown: false }} />
                 <Stack.Screen name="Videos" component={Videos} options={{ headerShown: false }} />
