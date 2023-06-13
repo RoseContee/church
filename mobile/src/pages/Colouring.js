@@ -31,6 +31,7 @@ export default ({ navigation, route }) => {
     const [keyword, setKeywordVal] = useState('')
     const [number, setNumberVal] = useState(0)
     const [results, setResultsVal] = useState([])
+    const [selectedBook, setSelectedBook] = useState(null)
 
     useEffect(() => {
         initPage()
@@ -81,15 +82,27 @@ export default ({ navigation, route }) => {
         }
     }
 
+    const onBack = () => {
+        if (selectedBook) setSelectedBook(null)
+        else navigation.goBack()
+    }
+
+    const openBook = book => {
+        setSelectedBook(book)
+    }
+
     const deleteColouring = id => {
         colourings = colourings.filter(el => el.id != id)
         searchColouring(keyword)
     }
 
     return (
-        <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={title}
-            loading={loading} onScroll={onScroll}
+        <Layouts navigation={navigation} route={route.name}
+            titleIcon={titleIcon} title={title} selectedBook={selectedBook}
+            loading={loading}
+            onScroll={onScroll}
             hideSearchBox={favouritePage && !colourings.length}
+            onBack={onBack}
             onSubmit={!favouritePage && searchColouring}
             onChangeText={favouritePage && searchColouring}
         >
@@ -124,7 +137,7 @@ export default ({ navigation, route }) => {
                 results.map((result, index) => {
                     return (
                         <SearchResultItem key={index} navigation={navigation} route={route.name}
-                            colouring={result} onDelete={deleteColouring}
+                            colouring={result} onOpen={openBook} onDelete={deleteColouring}
                         />
                     )
                 })

@@ -24,7 +24,7 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
-export default ({ navigation, route, colouring, onDelete }) => {
+export default ({ navigation, route, colouring, onOpen, onDelete }) => {
     const fs_step = store.getState().setting.font_size * FS_STEP,
         {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
         favouritePage = route && route.indexOf('Favourite') === 0
@@ -42,7 +42,7 @@ export default ({ navigation, route, colouring, onDelete }) => {
     }, [])
 
     const openBook = () => {
-        navigation.navigate('ViewBook', {
+        onOpen({
             path: path,
             page: colouring.page,
             url: colouring.link

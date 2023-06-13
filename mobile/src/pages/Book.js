@@ -10,7 +10,7 @@ import Layouts from '../components/Layouts'
 import Button from '../components/Button'
 import Hr from '../components/Hr'
 import Grade from '../components/curriculum/Grade'
-import SearchResultItem from '../components/search/Curriculum'
+import SearchResultItem from '../components/search/Book'
 import SearchEmpty from '../components/search/Empty'
 import store from '../store'
 import bookDB from '../models/book'
@@ -71,6 +71,7 @@ export default ({ navigation, route }) => {
     const [searched, setSearchedVal] = useState(false)
     const [results, setResultsVal] = useState([])
     const [number, setNumberVal] = useState(0)
+    const [selectedBook, setSelectedBook] = useState(null)
 
     useEffect(() => {
         initPage()
@@ -173,6 +174,11 @@ export default ({ navigation, route }) => {
         }
     }
 
+    const onBack = () => {
+        if (selectedBook) setSelectedBook(null)
+        else navigation.goBack()
+    }
+
     const yearWarning = () => {
         alert('Please input year.')
         return yearRef.current.focus()
@@ -193,6 +199,10 @@ export default ({ navigation, route }) => {
         }
     }
 
+    const openBook = book => {
+        setSelectedBook(book)
+    }
+
     const deleteFavouriteBook = id => {
         setBooksVal(books.filter(el => el.id != id))
     }
@@ -203,10 +213,14 @@ export default ({ navigation, route }) => {
     }
 
     return (
-        <Layouts navigation={navigation} route={route.name} titleIcon={titleIcon} title={title} curriculum={page}
-            loading={(category != 1 || page == 'search' || favouritePage) && loading} scrollRef={scrollRef} onScroll={onScroll}
+        <Layouts navigation={navigation} route={route.name}
+            titleIcon={titleIcon} title={title} curriculum={page} selectedBook={selectedBook}
+            loading={(category != 1 || page == 'search' || favouritePage) && loading}
+            scrollRef={scrollRef}
+            onScroll={onScroll}
             openCurriculum={page => setPageVal(page)}
             hideSearchBox={(category == 1 && page === 'list') || (favouritePage && !curriculums.length)}
+            onBack={onBack}
             onSubmit={!favouritePage && searchBook}
             onChangeText={favouritePage && searchFavouriteBook}
         >
@@ -348,6 +362,7 @@ export default ({ navigation, route }) => {
                         <Grade key={i} navigation={navigation} favouritePage={favouritePage} book={book}
                             page={page} index={index} year={year} type={type}
                             selectedOne={selectedOne} selectedMulti={selectedMulti}
+                            onOpen={openBook}
                             onWarning={yearWarning}
                             onSelect={() => selectBook(book.id)}
                             onDelete={() => deleteFavouriteBook(book.id)}
@@ -411,7 +426,8 @@ export default ({ navigation, route }) => {
                                                 downloaded: result.downloaded
                                             }
                                     }
-                                    deleteBook={deleteFavouriteCurriculum}
+                                    onOpen={openBook}
+                                    onDelete={deleteFavouriteCurriculum}
                                 />
                             )
                         })

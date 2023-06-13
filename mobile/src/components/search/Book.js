@@ -24,7 +24,7 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
-export default ({ navigation, route, curriculum, book, deleteBook }) => {
+export default ({ navigation, route, curriculum, book, onOpen, onDelete }) => {
     const fs_step = store.getState().setting.font_size * FS_STEP,
         {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
         favouritePage = route && route.indexOf('Favourite') === 0
@@ -34,7 +34,7 @@ export default ({ navigation, route, curriculum, book, deleteBook }) => {
         let path = book.downloaded
         if (await download.fileExists(path)) path = `file://${path}`
         else path = book.default_path
-        navigation.navigate('ViewBook', {
+        onOpen({
             path: path,
             page: curriculum.page,
             url: book.link
@@ -48,7 +48,7 @@ export default ({ navigation, route, curriculum, book, deleteBook }) => {
 
     const removeBook = () => {
         db.update({id: curriculum.id}, {favourite: 0})
-            .then(() => deleteBook(curriculum.id))
+            .then(() => onDelete(curriculum.id))
     }
 
     const formatParagraph = paragraph => {

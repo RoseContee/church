@@ -26,7 +26,7 @@ import styles from '../../libs/styles'
 export default ({
     navigation, favouritePage, book,
     page, index, year, type, selectedOne, selectedMulti,
-    onWarning, onSelect, onDelete
+    onOpen, onWarning, onSelect, onDelete
 }) => {
     const fs_step = store.getState().setting.font_size * FS_STEP
     const [favourite, setFavouriteVal] = useState(!!book.favourite)
@@ -48,7 +48,7 @@ export default ({
         let path = book.downloaded
         if (await download.fileExists(path)) path = `file://${path}`
         else path = book.default_path
-        navigation.navigate('ViewBook', {
+        onOpen({
             path: path,
             page: number,
             url: book.link

@@ -8,11 +8,13 @@ import {
     Text,
     Image,
     TextInput,
+    Linking,
     Platform
 } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { ConfirmProvider } from 'react-native-confirm-dialog'
 import ScalableImage from 'react-native-scalable-image'
+import Pdf from 'react-native-pdf'
 import SidebarMenu from './menu/SidebarMenu'
 import Loading from './Loading'
 import BottombarMenu from './menu/BottombarMenu'
@@ -43,10 +45,10 @@ const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
 
 export default ({
-    children, navigation, route, titleIcon, title, curriculum,
-    loading, scrollRef, onScroll, setScrollHeight,
+    children, navigation, route, titleIcon, title, curriculum, selectedBook,
+    loading, scrollRef, onScroll,
     hideSearchBox, playingMedia,
-    onBack, openCurriculum, onOpenBrowser,
+    onBack, openCurriculum,
     onChangeText, onSubmit, changeVersion,
 }) => {
     const fs_step = store.getState().setting.font_size * FS_STEP,
@@ -73,6 +75,14 @@ export default ({
         navigation.navigate('Home')
     }
 
+    const openBookInBrowser = () => {
+        openLinkinBrowser(selectedBook.url)
+    }
+
+    const openLinkinBrowser = uri => {
+        Linking.openURL(uri)
+    }
+
     const toggleSidebarMenu = async () => {
         let step = -27 * 5, position = sidebarPosition
         if (sidebarPosition) step = -step
@@ -89,6 +99,7 @@ export default ({
         openPage(page)
         setSidebarPositionVal(-SidebarWidth)
     }
+
     const openPage = page => {
         if (page == 'Curriculum') navigation.navigate('Book', {category: 1})
         else navigation.navigate(page)
@@ -234,10 +245,10 @@ export default ({
                                                 />
                                             </TouchableOpacity>
                                             {
-                                                route === 'ViewBook' &&
+                                                selectedBook &&
                                                 <ScalableImage source={browserIcon}
                                                     height={isSM ? 20 : isMD ? 27 : 35}
-                                                    onPress={onOpenBrowser}
+                                                    onPress={openBookInBrowser}
                                                 />
                                             }
                                         </View>
@@ -271,7 +282,7 @@ export default ({
                                                 </TouchableOpacity>
                                             }
                                             {
-                                                route === 'ViewBook' &&
+                                                selectedBook &&
                                                 <ScalableImage source={heartIcon}
                                                     height={isSM ? 20 : isMD ? 27 : 35}
                                                     style={isSM || isMD ? s.mr3 : s.mr4}
@@ -286,7 +297,7 @@ export default ({
                                     </View>
                                 </View>
                                 {
-                                    portrait && route !== 'ViewBook' &&
+                                    !selectedBook && portrait &&
                                     <View style={[s.flexRow, s.alignItemsCenter, s.justifyContentBetween]}>
                                         <View style={[s.flexRow, s.alignItemsCenter]}>
                                             <ScalableImage source={titleIcon}
@@ -331,14 +342,15 @@ export default ({
                                     </View>
                                 }
                                 {
-                                    !playingMedia && route != 'ViewBook' &&
+                                    !playingMedia &&
                                     <View style={[
                                         s.flexRow, s.alignItemsCenter,
                                         {
                                             minHeight: isSM ? (portrait ? 40 : 35)
                                                     : isMD ? (portrait ? 49 : 42)
                                                     : (portrait ? 70 : 60)
-                                        }
+                                        },
+                                        selectedBook && {display: 'none'}
                                     ]}>
                                         {
                                             !portrait &&
@@ -362,8 +374,8 @@ export default ({
                                         }
                                         {
                                             ![
-                                                'Downloads', 'Favourites', 'ViewBook', 'About',
-                                                'Contact', 'Support', 'Terms', 'Privacy', 'Settings'
+                                                'Downloads', 'Favourites', 'About', 'Contact',
+                                                'Support', 'Terms', 'Privacy', 'Settings'
                                             ].includes(route) && !hideSearchBox &&
                                             <View style={[
                                                 (
@@ -406,22 +418,29 @@ export default ({
                         }
                         { /* Header End */ }
 
+                        {
+                            selectedBook &&
+                            <Pdf source={{uri: selectedBook.path}}
+                                fitPolicy={0} spacing={3}
+                                style={[styles.bgTransparent, s.h100]}
+                                page={selectedBook.page || 1}
+                                onPressLink={openLinkinBrowser}
+                            />
+                        }
+
                         <ScrollView ref={scrollRef}
                             scrollEventThrottle={400}
                             onScroll={e => onScroll && onScroll(e.nativeEvent)}
-                            onLayout={e => setScrollHeight && setScrollHeight(e.nativeEvent.layout.height)}
                             style={[
                                 s.w100, s.h100,
-                                (!isIOS || portrait) && route !== 'ViewBook' && (
+                                (!isIOS || portrait) &&
+                                (
                                     isSM ? (portrait ? s.px2 : s.px3)
                                     : isMD ? (portrait ? s.px3 : s.px4)
                                     : (portrait ? s.px4 : s.px5)
                                 ),
-                                !homePage && route !== 'ViewBook' && s.mb1,
-                                route === 'ViewBook' && isIOS && (
-                                    portrait ? {marginBottom: -statusBarHeight}
-                                    : {width: vw100, marginLeft: -statusBarHeight}
-                                )
+                                !homePage && s.mb1,
+                                selectedBook && {display: 'none'}
                             ]}
                         >
                             { children }
@@ -429,7 +448,7 @@ export default ({
 
                         { /* Bottom Menu Start */ }
                         {
-                            !homePage && (!playingMedia || portrait) && route !== 'ViewBook' &&
+                            !homePage && (!playingMedia || portrait) && !selectedBook &&
                             <BottombarMenu onPress={openPage}
                                 style={{
                                     marginLeft: isIOS && !portrait ? -statusBarHeight : 0,

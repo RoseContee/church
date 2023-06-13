@@ -9,7 +9,7 @@ import styles from '../libs/styles'
 
 export default ({ navigation, route }) => {
     const {path, page, url} = route.params
-
+console.log(path)
     const [height, setHeightVal] = useState(0)
 
     const setScrollHeight = height => {
