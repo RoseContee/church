@@ -82,8 +82,8 @@ export default ({ navigation, route }) => {
             }
             console.log('Check Changes = ', changes)
             if (!changes) return
-            console.log('Starting to get change');
             const state = await NetInfo.fetch()
+            console.log(state)
             if (state.type != 'wifi' || !state.isConnected || !state.isInternetReachable) {
                 confirm({
                     title: 'ALERT!',
