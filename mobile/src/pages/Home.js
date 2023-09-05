@@ -98,6 +98,7 @@ export default ({ navigation, route }) => {
                 })
                 return
             }
+            console.log('Starting to get change');
             getChanges(changes)
         })
     }
