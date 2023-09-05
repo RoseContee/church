@@ -82,6 +82,7 @@ export default ({ navigation, route }) => {
             }
             console.log('Check Changes = ', changes)
             if (!changes) return
+            console.log('Starting to get change');
             const state = await NetInfo.fetch()
             if (state.type != 'wifi' || !state.isConnected || !state.isInternetReachable) {
                 confirm({
@@ -98,7 +99,6 @@ export default ({ navigation, route }) => {
                 })
                 return
             }
-            console.log('Starting to get change');
             getChanges(changes)
         })
     }
