@@ -182,13 +182,6 @@ export default ({ navigation, route, sermonette, updateSermonette, deleteSermone
                     ]}>
                         { sermonette.title }
                     </Text>
-                    <Text style={[
-                        styles.fontGilroySemiBold, s.textWhite,
-                        {fontSize: (isSM ? 12 : 14) + fs_step},
-                        s.mtAuto, s.mb0
-                    ]}>
-                        { sermonette.created_at }
-                    </Text>
                 </View>
                 <View style={[s.col2]}>
                     <View style={[
