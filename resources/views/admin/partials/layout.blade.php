@@ -49,8 +49,8 @@
     <aside class="main-sidebar sidebar-dark-primary elevation-4">
         <!-- Brand Logo -->
         <a href="{{ route('admin') }}" class="brand-link">
-            <img src="{{ asset('public/assets/admin/dist/img/AdminLTELogo.png') }}" alt="AdminLTE Logo" class="brand-image img-circle elevation-3">
-            <span class="brand-text font-weight-light">Administrator</span>
+            <img src="{{ asset('public/assets/admin/dist/img/logo.png') }}" alt="AdminLTE Logo" class="brand-image img-circle elevation-3">
+            <span class="brand-text font-weight-light">Coptic SSC</span>
         </a>
 
         <!-- Sidebar -->
@@ -71,44 +71,51 @@
                         <ul class="nav nav-treeview">
                             <li class="nav-item">
                                 <a href="{{ route('admin.books.index', 1) }}"
-                                   class="nav-link @if(($submenu ?? '') == '1') active @endif">
+                                   class="nav-link @if(($submenu ?? '') == 1) active @endif">
                                     <i class="fas fa-server nav-icon"></i>
                                     <p>Sunday School</p>
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a href="{{ route('admin.books.index', 2) }}"
-                                   class="nav-link @if(($submenu ?? '') == '2') active @endif">
+                                   class="nav-link @if(($submenu ?? '') == 2) active @endif">
                                     <i class="fas fa-server nav-icon"></i>
                                     <p>Servant's Prep</p>
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a href="{{ route('admin.books.index', 3) }}"
-                                   class="nav-link @if(($submenu ?? '') == '3') active @endif">
+                                   class="nav-link @if(($submenu ?? '') == 3) active @endif">
                                     <i class="fas fa-server nav-icon"></i>
                                     <p>Hymns of Praise</p>
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a href="{{ route('admin.books.index', 4) }}"
-                                   class="nav-link @if(($submenu ?? '') == '4') active @endif">
+                                   class="nav-link @if(($submenu ?? '') == 4) active @endif">
                                     <i class="fas fa-server nav-icon"></i>
                                     <p>Contemporary Issues</p>
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a href="{{ route('admin.books.index', 5) }}"
-                                   class="nav-link @if(($submenu ?? '') == '5') active @endif">
+                                   class="nav-link @if(($submenu ?? '') == 5) active @endif">
                                     <i class="fas fa-server nav-icon"></i>
                                     <p>Church Agape Sessions</p>
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a href="{{ route('admin.books.index', 6) }}"
-                                   class="nav-link @if(($submenu ?? '') == '6') active @endif">
+                                   class="nav-link @if(($submenu ?? '') == 6) active @endif">
                                     <i class="fas fa-server nav-icon"></i>
                                     <p>Spiritual Subjects</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('admin.books.index', 7) }}"
+                                   class="nav-link @if(($submenu ?? '') == 7) active @endif">
+                                    <i class="fas fa-server nav-icon"></i>
+                                    <p>Patrology</p>
                                 </a>
                             </li>
                         </ul>

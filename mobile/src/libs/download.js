@@ -242,7 +242,6 @@ class Download {
                                 }, {
                                     title: item.title,
                                     link: item.link,
-                                    created_at: item.created_at,
                                 })
                             ) {
                                 error = true

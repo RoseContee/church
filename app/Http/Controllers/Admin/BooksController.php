@@ -14,7 +14,13 @@ use Illuminate\Support\Facades\View;
 class BooksController extends Controller
 {
     private $categories = [
-        '', 'Sunday School', 'Servant\'s Prep', 'Hymns of Praise', 'Contemporary Issues', 'Church Agape Sessions', 'Spiritual Subjects'
+        1 => 'Sunday School',
+        2 => "Servant's Prep",
+        3 => 'Hymns of Praise',
+        4 => 'Contemporary Issues',
+        5 => 'Church Agape Sessions',
+        6 => 'Spiritual Subjects',
+        7 => 'Patrology',
     ];
 
     public function __construct() {
@@ -22,10 +28,12 @@ class BooksController extends Controller
     }
 
     public function index($category_id = 1) {
-        if ($category_id < 1 || $category_id > 6) {
+        if ($category_id < 1 || 7 < $category_id) {
             return back()->with('error_message', 'Cannot find book category.');
         }
-        $books = Book::where('category_id', $category_id)->get();
+        $books = Book::query()
+            ->where('category_id', $category_id)
+            ->get();
         return view('admin.books.index', [
             'submenu'   => $category_id,
             'books'     => $books,
@@ -34,7 +42,7 @@ class BooksController extends Controller
     }
 
     public function create($category_id) {
-        if ($category_id < 1 || $category_id > 6) {
+        if ($category_id < 1 || 7 < $category_id) {
             return back()->with('error_message', 'Cannot find book category.');
         }
         return view('admin.books.add', [
@@ -44,7 +52,7 @@ class BooksController extends Controller
     }
 
     public function store($category_id, Request $request) {
-        if ($category_id < 1 || $category_id > 6) {
+        if ($category_id < 1 || 7 < $category_id) {
             return back()->with('error_message', 'Cannot find book category.');
         }
         $rule = [
@@ -56,12 +64,14 @@ class BooksController extends Controller
         }
         $validator = Validator::make($request->all(), $rule);
         if ($validator->fails()) {
-            return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
+            return back()->withErrors($validator)->withInput()
+                ->with('error_message', 'Make sure all validation rules.');
         }
         $file = $request->file('pdf');
         $filename = $file->getClientOriginalName();
         if (!($filename = Storage::putFileAs('pdfs', $file, $filename))) {
-            return back()->withInput()->with('error_message', 'Cannot upload file');
+            return back()->withInput()
+                ->with('error_message', 'Cannot upload file');
         }
         $book                = new Book();
         $book['category_id'] = $category_id;
@@ -73,12 +83,13 @@ class BooksController extends Controller
         $now = date('Y-m-d H:i:s');
         Setting::saveSetting('books_update', $now);
         Setting::saveSetting('curriculums_update', $now);
-        return redirect()->route('admin.books.index', $category_id)->with('success_message', 'Successfully added!');
+        return redirect()->route('admin.books.index', $category_id)
+            ->with('success_message', 'Successfully added!');
     }
 
     public function edit($book_id) {
-        $book = Book::find($book_id);
-        if (empty($book)) {
+        $book = Book::query()->find($book_id);
+        if (!$book) {
             return back()->with('error_message', 'Cannot find book data.');
         }
         return view('admin.books.add', [
@@ -88,8 +99,8 @@ class BooksController extends Controller
     }
 
     public function update($book_id, Request $request) {
-        $book = Book::find($book_id);
-        if (empty($book)) {
+        $book = Book::query()->find($book_id);
+        if (!$book) {
             return back()->with('error_message', 'Cannot find book data.');
         }
         $rule = [
@@ -103,7 +114,8 @@ class BooksController extends Controller
         }
         $validator = Validator::make($request->all(), $rule);
         if ($validator->fails()) {
-            return back()->withErrors($validator)->withInput()->with('error_message', 'Make sure all validation rules.');
+            return back()->withErrors($validator)->withInput()
+                ->with('error_message', 'Make sure all validation rules.');
         }
         $updated = false;
         /*if ($book['title'] != $request['title']) {
@@ -131,13 +143,14 @@ class BooksController extends Controller
             Setting::saveSetting('books_update', $now);
             Setting::saveSetting('curriculums_update', $now);
         }
-        return redirect()->route('admin.books.index', $book['category_id'])->with('success_message', 'Successfully updated!');
+        return redirect()->route('admin.books.index', $book['category_id'])
+            ->with('success_message', 'Successfully updated!');
     }
 
     public function destroy(Request $request) {
         $book_id = $request['book_id'];
-        Book::where('id', $book_id)->delete();
-        Curriculum::where('book_id', $book_id)->delete();
+        Book::query()->where('id', $book_id)->delete();
+        Curriculum::query()->where('book_id', $book_id)->delete();
         $now = date('Y-m-d H:i:s');
         Setting::saveSetting('books_update', $now);
         Setting::saveSetting('curriculums_update', $now);
@@ -159,7 +172,7 @@ class BooksController extends Controller
         unlink($file);
         $pages = explode($PAGE_SEPARATOR, $content);
 
-        Curriculum::where('book_id', $book_id)->delete();
+        Curriculum::query()->where('book_id', $book_id)->delete();
         ////Year::where('book_id', $book_id)->delete();
 
         $menu = $menu_temp = [];

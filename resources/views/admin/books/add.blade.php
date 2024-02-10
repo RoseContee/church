@@ -103,10 +103,10 @@
 @endsection
 
 @section('script')
-    <script type="text/javascript">
-        /*$(function() {
+    {{--<script type="text/javascript">
+        $(function() {
             $(".custom-file-input").on("change", function () {
-                var title, fileName = $(this).val().split("\\").pop()
+                let title, fileName = $(this).val().split("\\").pop()
                 if (fileName == '') {
                     fileName = 'Choose file'
                     title = ''
@@ -122,6 +122,6 @@
             return string.toLowerCase().replace(/\b[a-z]/g, function(letter) {
                 return letter.toUpperCase()
             })
-        }*/
-    </script>
+        }
+    </script>--}}
 @endsection

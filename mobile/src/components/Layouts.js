@@ -46,6 +46,7 @@ import styles from '../libs/styles'
 
 export default ({
     children, navigation, route, titleIcon, title, curriculum, selectedBook,
+    homeScreen, onHomeBack,
     loading, scrollRef, onScroll,
     hideSearchBox, playingMedia,
     onBack, openCurriculum,
@@ -167,7 +168,7 @@ export default ({
                         {
                             homePage &&
                             <View style={[
-                                    s.flexRow, s.justifyContentEnd, s.alignItemsCenter,
+                                    s.flexRow, s.justifyContentBetween, s.alignItemsCenter,
                                     {position: 'absolute', width: '100%', zIndex: 1},
                                     (isSM ? s.pt2 : isMD ? s.pt3 : s.pt4),
                                     (
@@ -177,15 +178,30 @@ export default ({
                                     ),
                                     isIOS && !portrait && {paddingRight: 0}
                                 ]}>
-                                <ScalableImage source={heartIcon}
-                                    style={isSM || isMD ? s.mr3 : s.mr4}
-                                    height={isSM ? 20 : isMD ? 27 : 35}
-                                    onPress={() => openPage('Favourites')}
-                                />
-                                <ScalableImage source={menuIcon}
-                                    height={isSM ? 18 : isMD ? 22 : 30}
-                                    onPress={toggleSidebarMenu}
-                                />
+                                <View style={[
+                                        s.flexRow, s.justifyContentStart, s.alignItemsCenter
+                                    ]}>
+                                    {
+                                        homeScreen > 0 &&
+                                        <ScalableImage source={backIcon}
+                                            height={isSM ? 18 : isMD ? 22 : 30}
+                                            onPress={() => onHomeBack()}
+                                        />
+                                    }
+                                </View>
+                                <View style={[
+                                        s.flexRow, s.justifyContentEnd, s.alignItemsCenter
+                                    ]}>
+                                    <ScalableImage source={heartIcon}
+                                        style={isSM || isMD ? s.mr3 : s.mr4}
+                                        height={isSM ? 20 : isMD ? 27 : 35}
+                                        onPress={() => openPage('Favourites')}
+                                    />
+                                    <ScalableImage source={menuIcon}
+                                        height={isSM ? 18 : isMD ? 22 : 30}
+                                        onPress={toggleSidebarMenu}
+                                    />
+                                </View>
                             </View>
                             ||
                             <View style={[
@@ -399,6 +415,7 @@ export default ({
                                                     ]}
                                                     returnKeyType="search" returnKeyLabel="search"
                                                     placeholder="What Topic Are You Looking for?"
+                                                    placeholderTextColor={'#AEAFB3'}
                                                     onChangeText={text => onChangeText && onChangeText(text)}
                                                     onSubmitEditing={({nativeEvent: {text}}) => onSubmit && onSubmit(text)}
                                                 />

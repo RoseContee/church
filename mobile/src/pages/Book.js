@@ -45,6 +45,7 @@ export default ({ navigation, route }) => {
                 : category == 3 ? hymnsOfPraiseIcon
                 : category == 4 ? contemporaryIcon
                 : category == 5 ? churchAgapeIcon
+                : category == 6 ? spiritualSubjectsIcon
                 : spiritualSubjectsIcon,
         title = favouritePage ? 'FAVOURITES'
             : category == 1 ? 'CURRICULUM'
@@ -52,7 +53,8 @@ export default ({ navigation, route }) => {
             : category == 3 ? 'HYMNS OF PRAISE'
             : category == 4 ? 'CONTEMPORARY ISSUES'
             : category == 5 ? 'CHURCH AGAPE'
-            : 'SPIRITUAL SUBJECTS',
+            : category == 6 ? 'SPIRITUAL SUBJECTS'
+            : 'Patrology',
         currentYear = new Date().getFullYear().toString(),
         scrollRef = useRef(),
         yearRef = useRef()

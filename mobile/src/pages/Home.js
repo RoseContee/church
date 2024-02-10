@@ -39,6 +39,7 @@ export default ({ navigation, route }) => {
     const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
         confirm = useConfirm()
 
+    const [screen, setScreenVal] = useState(0)
     const [version, setVersionVal] = useState('')
 
     useEffect(() => {
@@ -109,7 +110,9 @@ export default ({ navigation, route }) => {
     const openPage = (page, category) => navigation.navigate(page, {category: category})
 
     return (
-        <Layouts navigation={navigation} route={route.name} changeVersion={setVersionVal}>
+        <Layouts navigation={navigation} route={route.name} changeVersion={setVersionVal}
+            homeScreen={screen} onHomeBack={() => setScreenVal(0)}
+        >
             <View style={[
                 s.alignItemsCenter, s.mt1,
                 {
@@ -136,34 +139,40 @@ export default ({ navigation, route }) => {
                 s.flexRow, s.flexWrap, s.justifyContentCenter,
             ]}>
                 <MenuItem route={route.name} icon={curriculumIcon} text={'Curriculum'}
-                    onPress={() => openPage('Book', 1)}
+                    onPress={() => openPage('Book', 1)} hidden={screen > 0}
                 />
                 <MenuItem route={route.name} icon={servantsPrepIcon} text={"Servant's Prep"}
-                    onPress={() => openPage('Book', 2)}
+                    onPress={() => openPage('Book', 2)} hidden={screen > 0}
                 />
                 <MenuItem route={route.name} icon={hymnsOfPraiseIcon} text={'Hymns of Praise'}
-                    onPress={() => openPage('Book', 3)}
+                    onPress={() => openPage('Book', 3)} hidden={screen > 0}
                 />
                 <MenuItem route={route.name} icon={contemporaryIcon} text={'Contemporary'}
-                    onPress={() => openPage('Book', 4)}
+                    onPress={() => openPage('Book', 4)} hidden={screen > 0}
                 />
                 <MenuItem route={route.name} icon={churchAgapeIcon} text={'Church Agape'}
-                    onPress={() => openPage('Book', 5)}
+                    onPress={() => openPage('Book', 5)} hidden={screen > 0}
                 />
                 <MenuItem route={route.name} icon={spiritualSubjectsIcon} text={'Spiritual Subjects'}
-                    onPress={() => openPage('Book', 6)}
+                    onPress={() => openPage('Book', 6)} hidden={screen > 0}
+                />
+                <MenuItem route={route.name} icon={spiritualSubjectsIcon} text={'Patrology'}
+                    onPress={() => openPage('Book', 7)} hidden={screen > 0}
+                />
+                <MenuItem route={route.name} icon={spiritualSubjectsIcon} text={'Special'}
+                    onPress={() => setScreenVal(1)} hidden={screen > 0}
                 />
                 <MenuItem route={route.name} icon={colouringIcon} text={'Colouring'}
-                    onPress={() => openPage('Colouring')}
+                    onPress={() => openPage('Colouring')} hidden={screen != 1}
                 />
                 <MenuItem route={route.name} icon={hymnsSongsIcon} text={'Hymns & Songs'}
-                    onPress={() => openPage('Songs')}
+                    onPress={() => openPage('Songs')} hidden={screen != 1}
                 />
                 <MenuItem route={route.name} icon={videosIcon} text={'Videos'}
-                    onPress={() => openPage('Videos')}
+                    onPress={() => openPage('Videos')} hidden={screen != 1}
                 />
                 <MenuItem route={route.name} icon={sermonettesIcon} text={'Sermonettes'}
-                    onPress={() => openPage('Sermonettes')}
+                    onPress={() => openPage('Sermonettes')} hidden={screen != 1}
                 />
             </View>
             <View style={[

@@ -12,7 +12,7 @@ const bootstrapStyleSheet = new BootstrapStyleSheet()
 const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../../libs/styles'
 
-export default ({ route, icon, text, number, onPress }) => {
+export default ({ route, icon, text, number, onPress, hidden }) => {
     const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
         mainPage = route === 'Home',
         favouritePage = route === 'Favourites',
@@ -38,7 +38,8 @@ export default ({ route, icon, text, number, onPress }) => {
             style={[
                 s.alignItemsCenter,
                 (isSM || isMD ? s.mt2 : s.mt3),
-                {width: (vw100 - paddingSpace) / cols}
+                {width: (vw100 - paddingSpace) / cols},
+                hidden && s.dNone
             ]}
         >
             <ScalableImage source={icon} height={iconSize} />
