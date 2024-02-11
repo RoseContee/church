@@ -24,6 +24,7 @@ import hymnsOfPraiseIcon from '../assets/images/icons/header/hymns-of-praise.png
 import contemporaryIcon from '../assets/images/icons/header/contemporary.png'
 import churchAgapeIcon from '../assets/images/icons/header/church-agape.png'
 import spiritualSubjectsIcon from '../assets/images/icons/header/spiritual-subjects.png'
+import patrologyIcon from '../assets/images/icons/header/patrology.png'
 import favouriteIcon from '../assets/images/icons/header/favourite.png'
 
 import BootstrapStyleSheet from 'react-native-bootstrap-styles'
@@ -46,7 +47,7 @@ export default ({ navigation, route }) => {
                 : category == 4 ? contemporaryIcon
                 : category == 5 ? churchAgapeIcon
                 : category == 6 ? spiritualSubjectsIcon
-                : spiritualSubjectsIcon,
+                : patrologyIcon,
         title = favouritePage ? 'FAVOURITES'
             : category == 1 ? 'CURRICULUM'
             : category == 2 ? "SERVANT'S PREP"

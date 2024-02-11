@@ -24,6 +24,8 @@ import hymnsOfPraiseIcon from '../assets/images/icons/main-menu/hymns-of-praise.
 import contemporaryIcon from '../assets/images/icons/main-menu/contemporary.png'
 import churchAgapeIcon from '../assets/images/icons/main-menu/church-agape.png'
 import spiritualSubjectsIcon from '../assets/images/icons/main-menu/spiritual-subjects.png'
+import patrologyIcon from '../assets/images/icons/main-menu/patrology.png'
+import specialIcon from '../assets/images/icons/main-menu/special.png'
 import colouringIcon from '../assets/images/icons/main-menu/colouring.png'
 import hymnsSongsIcon from '../assets/images/icons/main-menu/hymns-songs.png'
 import videosIcon from '../assets/images/icons/main-menu/videos.png'
@@ -156,10 +158,10 @@ export default ({ navigation, route }) => {
                 <MenuItem route={route.name} icon={spiritualSubjectsIcon} text={'Spiritual Subjects'}
                     onPress={() => openPage('Book', 6)} hidden={screen > 0}
                 />
-                <MenuItem route={route.name} icon={spiritualSubjectsIcon} text={'Patrology'}
+                <MenuItem route={route.name} icon={patrologyIcon} text={'Patrology'}
                     onPress={() => openPage('Book', 7)} hidden={screen > 0}
                 />
-                <MenuItem route={route.name} icon={spiritualSubjectsIcon} text={'Special'}
+                <MenuItem route={route.name} icon={specialIcon} text={'Special'}
                     onPress={() => setScreenVal(1)} hidden={screen > 0}
                 />
                 <MenuItem route={route.name} icon={colouringIcon} text={'Colouring'}
