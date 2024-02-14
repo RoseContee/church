@@ -11,7 +11,8 @@ import {
     Linking,
     Platform
 } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
+import { getStatusBarHeight } from 'react-native-status-bar-height'
 import { ConfirmProvider } from 'react-native-confirm-dialog'
 import ScalableImage from 'react-native-scalable-image'
 import Pdf from 'react-native-pdf'
@@ -56,8 +57,9 @@ export default ({
         isIOS = Platform.OS === 'ios',
         {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
         statusBarHeight = StatusBarHeight(),
+        insets = useSafeAreaInsets(),
         homePage = route === 'Home'
-
+console.log(inserts)
     const [version, setVersionVal] = useState('')
     const [sidebarPosition, setSidebarPositionVal] = useState(-SidebarWidth)
 
@@ -214,7 +216,7 @@ export default ({
                                 <View style={[
                                     styles.headerBackground,
                                     {
-                                        top: isIOS && portrait ? (console.log(statusBarHeight), -statusBarHeight) : 0,
+                                        top: isIOS && portrait ? -statusBarHeight : 0,
                                         left: isIOS && !portrait ? -statusBarHeight : 0,
                                         width: vw100,
                                         height: (isSM ? (portrait ? 41 + 20 + 35 : 33 + 30)

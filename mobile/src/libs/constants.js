@@ -1,11 +1,9 @@
 import { Dimensions, Platform, StatusBar } from 'react-native'
-import { getStatusBarHeight } from 'react-native-status-bar-height'
 
 const { width: w, height: h } = Dimensions.get('window'),
     vw = Math.min(w, h)
 
 const IOSStatusBarHeight = (W_WIDTH, W_HEIGHT) => {
-    //return getStatusBarHeight();
     const STATUSBAR_DEFAULT_HEIGHT = 20
     const STATUSBAR_X_HEIGHT = 44
     const STATUSBAR_IP12_HEIGHT = 47
