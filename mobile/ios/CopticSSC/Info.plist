@@ -36,11 +36,9 @@
 		</dict>
 	</dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string></string>
+	<string/>
 	<key>UIAppFonts</key>
 	<array>
-		<string>bellarina.otf</string>
-		<string>gilroy-extrabold.otf</string>
 		<string>gilroy-black.ttf</string>
 		<string>gilroy-bold.ttf</string>
 		<string>gilroy-extrabold.ttf</string>
@@ -48,6 +46,7 @@
 		<string>gilroy-medium.ttf</string>
 		<string>gilroy-regular.ttf</string>
 		<string>gilroy-semibold.ttf</string>
+		<string>bellarina.ttf</string>
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>
