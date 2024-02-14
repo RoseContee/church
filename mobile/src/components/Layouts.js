@@ -59,7 +59,7 @@ export default ({
         statusBarHeight = StatusBarHeight(),
         insets = useSafeAreaInsets(),
         homePage = route === 'Home'
-console.log(inserts)
+console.log(insets)
     const [version, setVersionVal] = useState('')
     const [sidebarPosition, setSidebarPositionVal] = useState(-SidebarWidth)
 
