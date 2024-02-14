@@ -9,7 +9,7 @@ export const isSM = vw < 249, isMD = vw < 367,
                 : 270,
     BottombarPortraitHeight = isSM ? 50
                             : isMD ? 65
-                            : 65,
+                            : 60,
     BottombarLandscapeHeight = isSM ? 40
                             : isMD ? 50
                             : 60,
