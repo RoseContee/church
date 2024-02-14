@@ -2,8 +2,8 @@
   "migIndex": 1,
   "data": [
     {
-      "path": "src/assets/fonts/bellarina.ttf",
-      "sha1": "463830b7e5638d8f1c4f825f56dd55ec766ddf5c"
+      "path": "src/assets/fonts/bellarina.otf",
+      "sha1": "2d46ca376381a1380090edb0345cd3557af7e47a"
     },
     {
       "path": "src/assets/fonts/gilroy-black.ttf",
@@ -12,6 +12,10 @@
     {
       "path": "src/assets/fonts/gilroy-bold.ttf",
       "sha1": "7fe4d8cf5325dd47363d0f80fefb40ac7df5d5a6"
+    },
+    {
+      "path": "src/assets/fonts/gilroy-extrabold.otf",
+      "sha1": "ebd136c81542a067830d5852b785d069403c4a15"
     },
     {
       "path": "src/assets/fonts/gilroy-extrabold.ttf",
