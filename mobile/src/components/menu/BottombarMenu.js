@@ -52,7 +52,7 @@ export default ({ style, onPress }) => {
                 width: vw100,
                 height: bottombarHeight,
             },
-            isIOS && !portrait && {marginLeft: insets.left},
+            isIOS && !portrait && {marginLeft: -insets.left},
             style
         ]}>
             <MenuItem icon={homeIcon} text={'Home'}
