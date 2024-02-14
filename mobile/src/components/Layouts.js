@@ -12,7 +12,6 @@ import {
     Platform
 } from 'react-native'
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
-import { getStatusBarHeight } from 'react-native-status-bar-height'
 import { ConfirmProvider } from 'react-native-confirm-dialog'
 import ScalableImage from 'react-native-scalable-image'
 import Pdf from 'react-native-pdf'
@@ -59,7 +58,7 @@ export default ({
         statusBarHeight = StatusBarHeight(),
         insets = useSafeAreaInsets(),
         homePage = route === 'Home'
-console.log(insets)
+
     const [version, setVersionVal] = useState('')
     const [sidebarPosition, setSidebarPositionVal] = useState(-SidebarWidth)
 
@@ -129,7 +128,7 @@ console.log(insets)
         } else {
             titleWidth = vw100 / 2
                         - (
-                            isIOS ? statusBarHeight
+                            isIOS ? insets.left
                             : (
                                 isSM ? (portrait ? c.SPACERS[2] : c.SPACERS[3])
                                 : isMD ? (portrait ? c.SPACERS[3] : c.SPACERS[4])
@@ -216,13 +215,13 @@ console.log(insets)
                                 <View style={[
                                     styles.headerBackground,
                                     {
-                                        top: isIOS && portrait ? -statusBarHeight : 0,
-                                        left: isIOS && !portrait ? -statusBarHeight : 0,
+                                        top: isIOS && portrait ? -insets.top : 0,
+                                        left: isIOS && !portrait ? -insets.left : 0,
                                         width: vw100,
                                         height: (isSM ? (portrait ? 41 + 20 + 35 : 33 + 30)
                                                 : isMD ? (portrait ? 50 + 27 + 40 : 33 + 35)
                                                 : (portrait ? 70 + 35 + 60 : 55 + 50))
-                                            + (isIOS && portrait ? statusBarHeight : 0)
+                                            + (isIOS && portrait ? insets.top : 0)
                                     }
                                 ]}>
                                     <Image source={portrait ? backgroundPortraitHeader : backgroundLandscapeHeader}
@@ -470,8 +469,8 @@ console.log(insets)
                             !homePage && (!playingMedia || portrait) && !selectedBook &&
                             <BottombarMenu onPress={openPage}
                                 style={{
-                                    marginLeft: isIOS && !portrait ? -statusBarHeight : 0,
-                                    marginBottom: isIOS && portrait ? -statusBarHeight : 0
+                                    marginLeft: isIOS && !portrait ? -insets.bottom : 0,
+                                    marginBottom: isIOS && portrait ? -insets.bottom : 0
                                 }}
                             />
                         }
