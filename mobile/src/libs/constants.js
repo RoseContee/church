@@ -10,7 +10,7 @@ const IOSStatusBarHeight = (W_WIDTH, W_HEIGHT) => {
     const STATUSBAR_X_HEIGHT = 44
     const STATUSBAR_IP12_HEIGHT = 47
     const STATUSBAR_IP12MAX_HEIGHT = 47
-    const STATUSBAR_IP14PRO_HEIGHT = 49
+    const STATUSBAR_IP14PRO_HEIGHT = 56
     
     const X_WIDTH = 375
     const X_HEIGHT = 812
