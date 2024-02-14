@@ -7,9 +7,9 @@ export const isSM = vw < 249, isMD = vw < 367,
     SidebarWidth = isSM ? 180
                 : isMD ? 250
                 : 270,
-    BottombarPortraitHeight = isSM ? 30
-                            : isMD ? 45
-                            : 60,
+    BottombarPortraitHeight = isSM ? 50
+                            : isMD ? 65
+                            : 80,
     BottombarLandscapeHeight = isSM ? 40
                             : isMD ? 50
                             : 60,
