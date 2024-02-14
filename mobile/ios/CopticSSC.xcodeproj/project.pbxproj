@@ -42,8 +42,8 @@
 		9177B05A20704A82AE9B6F2D /* gilroy-medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DC5550CF62484F6CA7383F39 /* gilroy-medium.ttf */; };
 		950D7352E24B40DBA40BF26C /* gilroy-heavy.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4F0A7E11E23044B8B6A25577 /* gilroy-heavy.ttf */; };
 		96BC39A045144A61ABDBC20E /* gilroy-bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A292FEE91FFE49D3906F7DD4 /* gilroy-bold.ttf */; };
-		EEB203F441A4423FACB416B9 /* gilroy-black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FC52F8E2F136446F9BF7DC08 /* gilroy-black.ttf */; };
 		DAD9949F8FB64EE382E2F896 /* bellarina.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8A1BA00D5A2C4FA3BDC6B76C /* bellarina.ttf */; };
+		EEB203F441A4423FACB416B9 /* gilroy-black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FC52F8E2F136446F9BF7DC08 /* gilroy-black.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -98,13 +98,13 @@
 		5DCACB8F33CDC322A6C60F78 /* libPods-CopticSSC.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-CopticSSC.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = CopticSSC/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-CopticSSC-CopticSSCTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-CopticSSC-CopticSSCTests.release.xcconfig"; path = "Target Support Files/Pods-CopticSSC-CopticSSCTests/Pods-CopticSSC-CopticSSCTests.release.xcconfig"; sourceTree = "<group>"; };
+		8A1BA00D5A2C4FA3BDC6B76C /* bellarina.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = bellarina.ttf; path = ../src/assets/fonts/bellarina.ttf; sourceTree = "<group>"; };
 		A292FEE91FFE49D3906F7DD4 /* gilroy-bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "gilroy-bold.ttf"; path = "../src/assets/fonts/gilroy-bold.ttf"; sourceTree = "<group>"; };
 		B66DD0670E27464BB5215F44 /* gilroy-regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "gilroy-regular.ttf"; path = "../src/assets/fonts/gilroy-regular.ttf"; sourceTree = "<group>"; };
 		DC5550CF62484F6CA7383F39 /* gilroy-medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "gilroy-medium.ttf"; path = "../src/assets/fonts/gilroy-medium.ttf"; sourceTree = "<group>"; };
 		EAF0C0AC788045B991FDB0D7 /* gilroy-semibold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "gilroy-semibold.ttf"; path = "../src/assets/fonts/gilroy-semibold.ttf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		FC52F8E2F136446F9BF7DC08 /* gilroy-black.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "gilroy-black.ttf"; path = "../src/assets/fonts/gilroy-black.ttf"; sourceTree = "<group>"; };
-		8A1BA00D5A2C4FA3BDC6B76C /* bellarina.ttf */ = {isa = PBXFileReference; name = "bellarina.ttf"; path = "../src/assets/fonts/bellarina.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -626,7 +626,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 2.0;
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
@@ -658,7 +658,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1;
+				MARKETING_VERSION = 2.0;
 				ONLY_ACTIVE_ARCH = NO;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
