@@ -20,7 +20,7 @@ import Loading from './Loading'
 import BottombarMenu from './menu/BottombarMenu'
 import store from '../store'
 import {
-    StatusBarHeight, SidebarWidth, APP_VERSION, isSM, isMD, FS_STEP
+    SidebarWidth, APP_VERSION, isSM, isMD, FS_STEP
 } from '../libs/constants'
 import { sleep } from '../libs/utils'
 
@@ -55,7 +55,6 @@ export default ({
     const fs_step = store.getState().setting.font_size * FS_STEP,
         isIOS = Platform.OS === 'ios',
         {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
-        statusBarHeight = StatusBarHeight(),
         insets = useSafeAreaInsets(),
         homePage = route === 'Home'
 
