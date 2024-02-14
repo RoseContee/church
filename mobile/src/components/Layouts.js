@@ -52,10 +52,10 @@ export default ({
     onBack, openCurriculum,
     onChangeText, onSubmit, changeVersion,
 }) => {
-    const fs_step = store.getState().setting.font_size * FS_STEP,
+    const insets = useSafeAreaInsets(),
+        fs_step = store.getState().setting.font_size * FS_STEP,
         isIOS = Platform.OS === 'ios',
         {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
-        insets = useSafeAreaInsets(),
         homePage = route === 'Home'
 
     const [version, setVersionVal] = useState('')

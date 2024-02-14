@@ -5,6 +5,7 @@ import {
     TouchableOpacity,
     Text
 } from 'react-native'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import ScalableImage from 'react-native-scalable-image'
 import {
     BottombarPortraitHeight, BottombarLandscapeHeight, isSM, isMD
@@ -37,8 +38,9 @@ const MenuItem = ({ onPress, icon, text, style }) => {
 }
 
 export default ({ style, onPress }) => {
-    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
-        bottombarHeight = (portrait ? BottombarPortraitHeight : BottombarLandscapeHeight)
+    const insets = useSafeAreaInsets(),
+        {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
+        bottombarHeight = (portrait ? BottombarPortraitHeight : BottombarLandscapeHeight) + insets.bottom * 2
 
     return (
         <View style={[

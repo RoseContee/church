@@ -54,9 +54,9 @@ const MenuItem = ({ onPress, icon, text, portrait }) => {
 }
 
 export default ({ style, version, onCloseMenu, onPressSidebarMenu }) => {
-    const isIOS = Platform.OS === 'ios',
-        {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
-        insets = useSafeAreaInsets()
+    const insets = useSafeAreaInsets(),
+        isIOS = Platform.OS === 'ios',
+        {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100
 
     const [height, setHeightVal] = useState(vh100)
 
