@@ -3,10 +3,8 @@ import {
     useWindowDimensions,
     View,
     TouchableOpacity,
-    Text,
-    Platform
+    Text
 } from 'react-native'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import ScalableImage from 'react-native-scalable-image'
 import {
     BottombarPortraitHeight, BottombarLandscapeHeight, isSM, isMD
@@ -39,20 +37,13 @@ const MenuItem = ({ onPress, icon, text, style }) => {
 }
 
 export default ({ style, onPress }) => {
-    const isIOS = Platform.OS === 'ios',
-        {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
-        bottombarHeight = (portrait ? BottombarPortraitHeight : BottombarLandscapeHeight),
-        insets = useSafeAreaInsets()
+    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
+        bottombarHeight = (portrait ? BottombarPortraitHeight : BottombarLandscapeHeight)
 
     return (
         <View style={[
             styles.bottomBar,
-            {
-                justifyContent: portrait ? 'space-around' : 'center',
-                width: vw100,
-                height: bottombarHeight,
-            },
-            isIOS && !portrait && {marginLeft: -insets.left},
+            {width: vw100, height: bottombarHeight, justifyContent: portrait ? 'space-around' : 'center'},
             style
         ]}>
             <MenuItem icon={homeIcon} text={'Home'}

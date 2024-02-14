@@ -469,7 +469,7 @@ export default ({
                             !homePage && (!playingMedia || portrait) && !selectedBook &&
                             <BottombarMenu onPress={openPage}
                                 style={{
-                                    marginLeft: isIOS && !portrait ? -insets.bottom : 0,
+                                    marginLeft: isIOS && !portrait ? -insets.left : 0,
                                     marginBottom: isIOS && portrait ? -insets.bottom : 0
                                 }}
                             />
