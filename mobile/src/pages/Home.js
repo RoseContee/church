@@ -178,7 +178,7 @@ export default ({ navigation, route }) => {
                         onPress={() => openPage('Sermonettes')} hidden={screen != 1}
                     />
                 </View>
-                <View style={[s.mtAuto, portrait ? s.pb4 : s.pb3]}>
+                <View style={[s.mtAuto, portrait && !isIOS && s.pb3, !portrait && s.pb3]}>
                     <Text style={[styles.copyright]}>
                         { version }
                     </Text>
