@@ -125,10 +125,7 @@ export default ({ style, version, onCloseMenu, onPressSidebarMenu }) => {
                             onPress={() => onPressSidebarMenu('Settings')}
                         />
                     </View>
-                    <View style={[
-                        s.mtAuto,
-                        portrait ? s.pb4 : s.pb3
-                    ]}>
+                    <View style={[s.mtAuto, portrait ? s.pb4 : s.pb3]}>
                         <Text style={[styles.copyright]}>
                             { version }
                         </Text>

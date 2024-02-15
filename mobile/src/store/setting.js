@@ -3,7 +3,7 @@ import { createSlice } from '@reduxjs/toolkit'
 const settingSlice = createSlice({
     name: 'setting',
     initialState: {
-        version: 'CPSSC V1.0',
+        version: 'CPSSC V2.0',
         developer: 'ECCENTRIC BUSINESS INTELLIGENCE',
         about_updated: '',
         about: '',

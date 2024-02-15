@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react'
 import {
     useWindowDimensions,
     View,
-    Text
+    Text,
+    Platform
 } from 'react-native'
 import NetInfo from '@react-native-community/netinfo'
 import { useConfirm } from 'react-native-confirm-dialog'
@@ -37,8 +38,9 @@ const { styles: s, constants: c } = bootstrapStyleSheet
 import styles from '../libs/styles'
 
 export default ({ navigation, route }) => {
-    const fs_step = store.getState().setting.font_size * FS_STEP
-    const {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
+    const fs_step = store.getState().setting.font_size * FS_STEP,
+        isIOS = Platform.OS === 'ios',
+        {width: vw100, height: vh100} = useWindowDimensions(), portrait = vh100 > vw100,
         confirm = useConfirm()
 
     const [screen, setScreenVal] = useState(0)
@@ -115,78 +117,75 @@ export default ({ navigation, route }) => {
         <Layouts navigation={navigation} route={route.name} changeVersion={setVersionVal}
             homeScreen={screen} onHomeBack={() => setScreenVal(0)}
         >
-            <View style={[
-                s.alignItemsCenter, s.mt1,
-                {
-                    paddingTop: c.SPACER * (
-                                    isSM ? (portrait ? 1 : .25)
-                                    : isMD ? (portrait ? 1.5 : .5)
-                                    : (portrait ? 2.5 : 1.5)
-                                )
-                                + ( isSM ? 20 : isMD ? 27 : 35 ),
-                    marginBottom: isSM ? c.SPACERS[1]
-                                : isMD ? c.SPACERS[2]
-                                : c.SPACERS[3]
-                }
-            ]}>
-                <ScalableImage source={logo}
-                    width={
-                        isSM ? (portrait ? 140 : 80)
-                        : isMD ? (portrait ? 170 : 100)
-                        : (portrait ? 200 : 120)
+            <View style={[{minHeight: '100%'}]}>
+                <View style={[
+                    s.alignItemsCenter, s.mt1,
+                    {
+                        paddingTop: c.SPACER * (
+                                        isSM ? (portrait ? 1 : .25)
+                                        : isMD ? (portrait ? 1.5 : .5)
+                                        : (portrait ? 2.5 : 1.5)
+                                    )
+                                    + ( isSM ? 20 : isMD ? 27 : 35 ),
+                        marginBottom: isSM ? c.SPACERS[1]
+                                    : isMD ? c.SPACERS[2]
+                                    : c.SPACERS[3]
                     }
-                />
-            </View>
-            <View style={[
-                s.flexRow, s.flexWrap, s.justifyContentCenter,
-            ]}>
-                <MenuItem route={route.name} icon={curriculumIcon} text={'Curriculum'}
-                    onPress={() => openPage('Book', 1)} hidden={screen > 0}
-                />
-                <MenuItem route={route.name} icon={servantsPrepIcon} text={"Servant's Prep"}
-                    onPress={() => openPage('Book', 2)} hidden={screen > 0}
-                />
-                <MenuItem route={route.name} icon={hymnsOfPraiseIcon} text={'Hymns of Praise'}
-                    onPress={() => openPage('Book', 3)} hidden={screen > 0}
-                />
-                <MenuItem route={route.name} icon={contemporaryIcon} text={'Contemporary'}
-                    onPress={() => openPage('Book', 4)} hidden={screen > 0}
-                />
-                <MenuItem route={route.name} icon={churchAgapeIcon} text={'Church Agape'}
-                    onPress={() => openPage('Book', 5)} hidden={screen > 0}
-                />
-                <MenuItem route={route.name} icon={spiritualSubjectsIcon} text={'Spiritual Subjects'}
-                    onPress={() => openPage('Book', 6)} hidden={screen > 0}
-                />
-                <MenuItem route={route.name} icon={patrologyIcon} text={'Patrology'}
-                    onPress={() => openPage('Book', 7)} hidden={screen > 0}
-                />
-                <MenuItem route={route.name} icon={specialIcon} text={'Special'}
-                    onPress={() => setScreenVal(1)} hidden={screen > 0}
-                />
-                <MenuItem route={route.name} icon={colouringIcon} text={'Colouring'}
-                    onPress={() => openPage('Colouring')} hidden={screen != 1}
-                />
-                <MenuItem route={route.name} icon={hymnsSongsIcon} text={'Hymns & Songs'}
-                    onPress={() => openPage('Songs')} hidden={screen != 1}
-                />
-                <MenuItem route={route.name} icon={videosIcon} text={'Videos'}
-                    onPress={() => openPage('Videos')} hidden={screen != 1}
-                />
-                <MenuItem route={route.name} icon={sermonettesIcon} text={'Sermonettes'}
-                    onPress={() => openPage('Sermonettes')} hidden={screen != 1}
-                />
-            </View>
-            <View style={[
-                isSM || isMD ? [s.mt3, s.mb2]
-                : (portrait ? [s.mt5, s.mb4] : [s.mt4, s.mb3])
-            ]}>
-                <Text style={[styles.copyright]}>
-                    { version }
-                </Text>
-                <Text style={[styles.copyright]}>
-                    © { new Date().getFullYear() } Coptic SSC. All Rights Reserved.
-                </Text>
+                ]}>
+                    <ScalableImage source={logo}
+                        width={
+                            isSM ? (portrait ? 140 : 80)
+                            : isMD ? (portrait ? 170 : 100)
+                            : (portrait ? 200 : 120)
+                        }
+                    />
+                </View>
+                <View style={[s.flexRow, s.flexWrap, s.justifyContentCenter, s.mb4]}>
+                    <MenuItem route={route.name} icon={curriculumIcon} text={'Curriculum'}
+                        onPress={() => openPage('Book', 1)} hidden={screen > 0}
+                    />
+                    <MenuItem route={route.name} icon={servantsPrepIcon} text={"Servant's Prep"}
+                        onPress={() => openPage('Book', 2)} hidden={screen > 0}
+                    />
+                    <MenuItem route={route.name} icon={hymnsOfPraiseIcon} text={'Hymns of Praise'}
+                        onPress={() => openPage('Book', 3)} hidden={screen > 0}
+                    />
+                    <MenuItem route={route.name} icon={contemporaryIcon} text={'Contemporary'}
+                        onPress={() => openPage('Book', 4)} hidden={screen > 0}
+                    />
+                    <MenuItem route={route.name} icon={churchAgapeIcon} text={'Church Agape'}
+                        onPress={() => openPage('Book', 5)} hidden={screen > 0}
+                    />
+                    <MenuItem route={route.name} icon={spiritualSubjectsIcon} text={'Spiritual Subjects'}
+                        onPress={() => openPage('Book', 6)} hidden={screen > 0}
+                    />
+                    <MenuItem route={route.name} icon={patrologyIcon} text={'Patrology'}
+                        onPress={() => openPage('Book', 7)} hidden={screen > 0}
+                    />
+                    <MenuItem route={route.name} icon={specialIcon} text={'Special'}
+                        onPress={() => setScreenVal(1)} hidden={screen > 0}
+                    />
+                    <MenuItem route={route.name} icon={colouringIcon} text={'Colouring'}
+                        onPress={() => openPage('Colouring')} hidden={screen != 1}
+                    />
+                    <MenuItem route={route.name} icon={hymnsSongsIcon} text={'Hymns & Songs'}
+                        onPress={() => openPage('Songs')} hidden={screen != 1}
+                    />
+                    <MenuItem route={route.name} icon={videosIcon} text={'Videos'}
+                        onPress={() => openPage('Videos')} hidden={screen != 1}
+                    />
+                    <MenuItem route={route.name} icon={sermonettesIcon} text={'Sermonettes'}
+                        onPress={() => openPage('Sermonettes')} hidden={screen != 1}
+                    />
+                </View>
+                <View style={[s.mtAuto, portrait ? s.pb4 : s.pb3]}>
+                    <Text style={[styles.copyright]}>
+                        { version }
+                    </Text>
+                    <Text style={[styles.copyright]}>
+                        © { new Date().getFullYear() } Coptic SSC. All Rights Reserved.
+                    </Text>
+                </View>
             </View>
         </Layouts>
     )

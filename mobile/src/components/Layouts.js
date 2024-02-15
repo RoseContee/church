@@ -457,8 +457,9 @@ export default ({
                                     : (portrait ? s.px4 : s.px5)
                                 ),
                                 !homePage && s.mb1,
-                                selectedBook && {display: 'none'}
+                                selectedBook && {display: 'none'},
                             ]}
+                            contentContainerStyle={[{minHeight: '100%'}]}
                         >
                             { children }
                         </ScrollView>
