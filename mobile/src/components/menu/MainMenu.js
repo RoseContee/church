@@ -17,7 +17,7 @@ export default ({ route, icon, text, number, onPress, hidden }) => {
         mainPage = route === 'Home',
         favouritePage = route === 'Favourites',
         downloadPage = route === 'Downloads',
-        portraitCols = isSM || isMD ? 2 : 3,
+        portraitCols = 2,
         landscapeCols = isSM || isMD ? 4 : 5,
         cols = portrait ? portraitCols : landscapeCols,
         portraitIconSize = isSM ? 50
