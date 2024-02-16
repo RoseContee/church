@@ -149,7 +149,7 @@
 
                                     <div class="col-sm-9 @error('contact_email') has-error @enderror">
                                         <input type="email" name="contact_email" id="contact_email" class="form-control" placeholder="Contact Email" required
-                                            value="{{ old('contact_email', $setting['contact_email']) }}">
+                                            value="{{ old('contact_email', $setting['contact_email'] ?? '') }}">
                                         @error('contact_email')
                                             <span class="w-100 ml-2 small error">{{ $message }}</span>
                                         @enderror
@@ -161,7 +161,7 @@
 
                                     <div class="col-sm-9 @error('video_tutorial') has-error @enderror">
                                         <input type="text" name="video_tutorial" id="video_tutorial" class="form-control" placeholder="Video Tutorial Link" required
-                                            value="{{ old('video_tutorial', $setting['video_tutorial']) }}">
+                                            value="{{ old('video_tutorial', $setting['video_tutorial'] ?? '') }}">
                                         @error('video_tutorial')
                                             <span class="w-100 ml-2 small error">{{ $message }}</span>
                                         @enderror
@@ -173,7 +173,7 @@
 
                                     <div class="col-sm-9 @error('twitter_link') has-error @enderror">
                                         <input type="url" name="twitter_link" id="twitter_link" class="form-control" placeholder="Twitter Link"
-                                            value="{{ old('twitter_link', $setting['twitter_link']) }}">
+                                            value="{{ old('twitter_link', $setting['twitter_link'] ?? '') }}">
                                         @error('twitter_link')
                                             <span class="w-100 ml-2 small error">{{ $message }}</span>
                                         @enderror
@@ -185,7 +185,7 @@
 
                                     <div class="col-sm-9 @error('facebook_link') has-error @enderror">
                                         <input type="url" name="facebook_link" id="facebook_link" class="form-control" placeholder="Facebook Link"
-                                            value="{{ old('facebook_link', $setting['facebook_link']) }}">
+                                            value="{{ old('facebook_link', $setting['facebook_link'] ?? '') }}">
                                         @error('facebook_link')
                                             <span class="w-100 ml-2 small error">{{ $message }}</span>
                                         @enderror
@@ -197,8 +197,37 @@
 
                                     <div class="col-sm-9 @error('instagram_link') has-error @enderror">
                                         <input type="url" name="instagram_link" id="instagram_link" class="form-control" placeholder="Instagram Link"
-                                            value="{{ old('instagram_link', $setting['instagram_link']) }}">
+                                            value="{{ old('instagram_link', $setting['instagram_link'] ?? '') }}">
                                         @error('instagram_link')
+                                            <span class="w-100 ml-2 small error">{{ $message }}</span>
+                                        @enderror
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /.card-body -->
+
+                        <div class="card-body">
+                            <div class="form-group">
+                                <div class="row">
+                                    <label for="google_play_link" class="col-sm-2 control-label">Google Play:</label>
+
+                                    <div class="col-sm-9 @error('google_play_link') has-error @enderror">
+                                        <input type="url" name="google_play_link" id="google_play_link" class="form-control" placeholder="Google Play"
+                                            value="{{ old('google_play_link', $setting['google_play_link'] ?? '') }}">
+                                        @error('google_play_link')
+                                            <span class="w-100 ml-2 small error">{{ $message }}</span>
+                                        @enderror
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <label for="app_store_link" class="col-sm-2 control-label">App Store:</label>
+
+                                    <div class="col-sm-9 @error('app_store_link') has-error @enderror">
+                                        <input type="url" name="app_store_link" id="app_store_link" class="form-control" placeholder="App Store"
+                                            value="{{ old('app_store_link', $setting['app_store_link'] ?? '') }}">
+                                        @error('app_store_link')
                                             <span class="w-100 ml-2 small error">{{ $message }}</span>
                                         @enderror
                                     </div>

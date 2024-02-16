@@ -16,6 +16,9 @@
     <h1 class="page-title text-uppercase">
         Curriculum
     </h1>
+    <div class="position-relative mt-4">
+        @include('partials.app-links')
+    </div>
 @endsection
 
 @section('content')
@@ -92,47 +95,64 @@
                         <div class="col-sm-6">
                             <label class="d-block page-title text-danger">Servant's Prep Curriculum</label>
                             @if (count($books[2]) > 1)
-                                <h5 class="my-3">E-Book | PDF</h5>
+                                <h5 class="my-1">E-Book | PDF</h5>
                             @endif
                             @foreach ($books[2] as $book)
-                                <h5 class="my-3">
+                                <h5 class="my-1">
                                     @if (!empty($book['e_book']))
                                         <a href="{{ $book['e_book'] }}" target="_blank">
                                             {{ count($books[2]) == 1 ? 'E-Book' : $book['title'] }}
                                         </a>
                                     @else
-                                        <a href="#">&nbsp;</a>
+                                        <a href="#" style="display: inline-block; width: 71px;">&nbsp;</a></a>
                                     @endif |
                                     @if (!empty($book['pdf']) && file_exists(public_path('uploads/'.$book['pdf'])))
                                         <a href="javascript:void(0);" data-href="{{ asset('public/uploads/'.$book['pdf']) }}" data-id="{{ $book['id'] }}"
                                            class="pdf-book">
                                             {{ count($books[2]) == 1 ? 'PDF' : $book['title'] }}
                                         </a>
-                                    @else
-                                        <a href="#">&nbsp;</a>
                                     @endif
                                 </h5>
                             @endforeach
                             <label class="d-block page-title text-danger">Hymns of Praise Book</label>
                             @if (count($books[3]) > 1)
-                                <h5 class="my-3">E-Book | PDF</h5>
+                                <h5 class="my-1">E-Book | PDF</h5>
                             @endif
                             @foreach ($books[3] as $book)
-                                <h5 class="my-3">
+                                <h5 class="my-1">
                                     @if (!empty($book['e_book']))
                                         <a href="{{ $book['e_book'] }}" target="_blank">
                                             {{ count($books[3]) == 1 ? 'E-Book' : $book['title'] }}
                                         </a>
                                     @else
-                                        <a href="#">&nbsp;</a>
+                                        <a href="#" style="display: inline-block; width: 71px;">&nbsp;</a>
                                     @endif |
                                     @if (!empty($book['pdf']) && file_exists(public_path('uploads/'.$book['pdf'])))
                                         <a href="javascript:void(0);" data-href="{{ asset('public/uploads/'.$book['pdf']) }}" data-id="{{ $book['id'] }}"
                                            class="pdf-book">
                                             {{ count($books[3]) == 1 ? 'PDF' : $book['title'] }}
                                         </a>
+                                    @endif
+                                </h5>
+                            @endforeach
+                            <label class="d-block page-title text-danger">Patrology</label>
+                            @if (count($books[7]) > 1)
+                                <h5 class="my-1">E-Book | PDF</h5>
+                            @endif
+                            @foreach ($books[7] as $book)
+                                <h5 class="my-1">
+                                    @if (!empty($book['e_book']))
+                                        <a href="{{ $book['e_book'] }}" target="_blank">
+                                            {{ count($books[7]) == 1 ? 'E-Book' : $book['title'] }}
+                                        </a>
                                     @else
-                                        <a href="#">&nbsp;</a>
+                                        <a href="#" style="display: inline-block; width: 71px;">&nbsp;</a>
+                                    @endif |
+                                    @if (!empty($book['pdf']) && file_exists(public_path('uploads/'.$book['pdf'])))
+                                        <a href="javascript:void(0);" data-href="{{ asset('public/uploads/'.$book['pdf']) }}" data-id="{{ $book['id'] }}"
+                                           class="pdf-book">
+                                            {{ count($books[7]) == 1 ? 'PDF' : $book['title'] }}
+                                        </a>
                                     @endif
                                 </h5>
                             @endforeach
@@ -140,24 +160,22 @@
                         <div class="col-sm-6">
                             <label class="d-block page-title text-danger">Contemporary Issues</label>
                             @if (count($books[4]) > 1)
-                                <h5 class="my-3">E-Book | PDF</h5>
+                                <h5 class="my-1">E-Book | PDF</h5>
                             @endif
                             @foreach ($books[4] as $book)
-                                <h5 class="my-3">
+                                <h5 class="my-1">
                                     @if (!empty($book['e_book']))
                                         <a href="{{ $book['e_book'] }}" target="_blank">
                                             {{ count($books[4]) == 1 ? 'E-Book' : $book['title'] }}
                                         </a>
                                     @else
-                                        <a href="#">&nbsp;</a>
+                                        <a href="#" style="display: inline-block; width: 71px;">&nbsp;</a>
                                     @endif |
                                     @if (!empty($book['pdf']) && file_exists(public_path('uploads/'.$book['pdf'])))
                                         <a href="javascript:void(0);" data-href="{{ asset('public/uploads/'.$book['pdf']) }}" data-id="{{ $book['id'] }}"
                                            class="pdf-book">
                                             {{ count($books[4]) == 1 ? 'PDF' : $book['title'] }}
                                         </a>
-                                    @else
-                                        <a href="#">&nbsp;</a>
                                     @endif
                                 </h5>
                             @endforeach
@@ -174,15 +192,13 @@
                                             {{ count($books[5]) == 1 ? 'E-Book' : $book['title'] }}
                                         </a>
                                     @else
-                                        <a href="#">&nbsp;</a>
+                                        <a href="#" style="display: inline-block; width: 71px;">&nbsp;</a>
                                     @endif |
                                     @if (!empty($book['pdf']) && file_exists(public_path('uploads/'.$book['pdf'])))
                                         <a href="javascript:void(0);" data-href="{{ asset('public/uploads/'.$book['pdf']) }}" data-id="{{ $book['id'] }}"
                                            class="pdf-book">
                                             {{ count($books[5]) == 1 ? 'PDF' : $book['title'] }}
                                         </a>
-                                    @else
-                                        <a href="#">&nbsp;</a>
                                     @endif
                                 </h5>
                             @endforeach

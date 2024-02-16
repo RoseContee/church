@@ -65,6 +65,8 @@ class HomeController extends Controller
             'twitter_link' => $request['twitter_link'],
             'facebook_link' => $request['facebook_link'],
             'instagram_link' => $request['instagram_link'],
+            'google_play_link' => $request['google_play_link'],
+            'app_store_link' => $request['app_store_link'],
         ]);
 
         $env_path = base_path('.env');

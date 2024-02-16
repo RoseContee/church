@@ -16,6 +16,9 @@
         New!<br> Advanced custom search
     </h1>
     <p>Advanced Custom search engine now available for all Sunday School Curriculum.</p>
+    <div class="position-relative mt-4">
+        @include('partials.app-links')
+    </div>
 @endsection
 
 @section('content')
@@ -375,9 +378,12 @@
         });
 
         function openURL(url) {
-            $('<a href="'+ url +'" target="_blank"></a>')[0].click();
+            @if (Browser::isSafari() && (Browser::isMobile() || Browser::isTablet()))
+                $('<a href="'+ url +'" target="_blank"></a>')[0].click();
+            @else
+                window.open(url);
+            @endif
             //window.location.assign(url);
-            //window.open(url);
         }
 
         function showError(type) {

@@ -22,7 +22,7 @@ class HomeController extends Controller
     }
 
     public function curriculum() {
-        $books = Book::where('category_id', '<', 6)->get();
+        $books = Book::query()->get();
         $result = [[], [], [], [], [], []];
         foreach ($books as $book) {
             $result[$book['category_id']][] = $book;
@@ -34,7 +34,8 @@ class HomeController extends Controller
     }
 
     public function getPage(Request $request) {
-        $year = Year::where('book_id', $request['book'])
+        $year = Year::query()
+            ->where('book_id', $request['book'])
             ->where('years', 'like', '%,'.$request['year'].',%')
             ->first();
         if ($year) {
@@ -44,7 +45,9 @@ class HomeController extends Controller
     }
 
     public function spiritualSubjects() {
-        $book = Book::where('category_id', 6)->first();
+        $book = Book::query()
+            ->where('category_id', 6)
+            ->first();
         return view('spiritual-subjects')->with([
             'menu' => 'spiritual-subjects',
             'book' => $book,
@@ -52,7 +55,7 @@ class HomeController extends Controller
     }
 
     public function search() {
-        $books = Book::get();
+        $books = Book::query()->get();
         return view('search')->with([
             'menu'  => 'search',
             'books' => $books,
@@ -132,7 +135,7 @@ class HomeController extends Controller
         }
         //dd(DB::getQueryLog());
 
-        $books = Book::get();
+        $books = Book::query()->get();
 
         $suggestions = [];
         $keywords = preg_split('/[^a-zA-Z0-9\']+/', $keyword);

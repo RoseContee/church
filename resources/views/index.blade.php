@@ -22,9 +22,15 @@
         Coptic Sunday<br>School Curriculum
     </h1>
     <p>By Father Rueiss Awad of St. George & St. Rueiss Coptic Orthodox Church</p>
-    <div class="mt-4">
-        <a href="{{ route('curriculum.html') }}" class="btn btn-lg btn-danger mr-2">Curriculum</a>
-        <a href="{{ route('search.html') }}" class="btn btn-lg btn-default">Search</a>
+    <div class="position-relative mt-4">
+        <a href="{{ route('curriculum.html') }}" class="btn btn-lg btn-danger mr-2" style="width: 120px;">
+            Curriculum
+        </a>
+        <a href="{{ route('search.html') }}" class="btn btn-lg btn-default" style="width: 120px;">
+            Search
+        </a>
+
+        @include('partials.app-links')
     </div>
 @endsection
 
