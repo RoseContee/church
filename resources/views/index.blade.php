@@ -23,10 +23,10 @@
     </h1>
     <p>By Father Rueiss Awad of St. George & St. Rueiss Coptic Orthodox Church</p>
     <div class="position-relative mt-4">
-        <a href="{{ route('curriculum.html') }}" class="btn btn-lg btn-danger mr-2" style="width: 120px;">
+        <a href="{{ route('curriculum.html') }}" class="btn btn-lg btn-danger m-1" style="width: 120px;">
             Curriculum
         </a>
-        <a href="{{ route('search.html') }}" class="btn btn-lg btn-default" style="width: 120px;">
+        <a href="{{ route('search.html') }}" class="btn btn-lg btn-default m-1" style="width: 120px;">
             Search
         </a>
 
