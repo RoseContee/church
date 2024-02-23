@@ -162,7 +162,7 @@ export default ({ navigation, route }) => {
                     <MenuItem route={route.name} icon={patrologyIcon} text={'Patrology'}
                         onPress={() => openPage('Book', 7)} hidden={screen > 0}
                     />
-                    <MenuItem route={route.name} icon={specialIcon} text={'Special'}
+                    <MenuItem route={route.name} icon={specialIcon} text={"Kids' Corner"}
                         onPress={() => setScreenVal(1)} hidden={screen > 0}
                     />
                     <MenuItem route={route.name} icon={colouringIcon} text={'Colouring'}
